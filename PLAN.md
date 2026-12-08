@@ -2211,11 +2211,12 @@ Three source-watch issues, cleared in one change. No customer text changed.
 - **The Marketplace.** Veeam's new offer `veeam/veeam-software-appliance` is a backup
   appliance: the catalog calls it "Veeam Software Appliance for Microsoft Azure", a hardened,
   pre-configured appliance that runs Veeam Data Platform in Azure. It is now in Veeam's offers.
-  **Not decided:** the publisher `quantumemotionamerica`. Azure gives one offer,
-  `eshieldq-gateway`, with one SKU (`full-access`) and no image version in East US or West
-  Europe, and the catalog has no product for it (no title, no description). With no evidence
-  of what it is, it is not in `vendors`, `reviewed` or `notVendors`; the weekly check reports
-  it again until the owner decides.
+  The publisher `quantumemotionamerica` is not a storage or backup vendor. Azure gives one
+  offer, `eshieldq-gateway`, with one SKU (`full-access`) and no image version in East US or
+  West Europe, and the catalog has no product for it (no title, no description). A VM cannot
+  be made from an offer with no image, so the offer is in `reviewed` and the publisher in
+  `notVendors` (both are needed to clear the weekly line). If the publisher later adds an
+  appliance, take it out of `notVendors`.
 - **Migrate from Azure Disk Encryption to encryption at host.** Microsoft reworded one sentence
   and added a paragraph about post-quantum cryptography. The retirement date (September 15,
   2028), and "The migration process requires creating new disks and VMs", are the same. The
