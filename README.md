@@ -7,7 +7,7 @@ A community tool. Not affiliated with or endorsed by Microsoft.
 
 **Open the tool:** https://chrislittle.github.io/azure-vm-lifecycle-planner/
 
-**Status:** beta (version <!-- fact:version -->0.9.9-beta<!-- /fact -->). The results are advice. They are not a check
+**Status:** beta (version <!-- fact:version -->0.9.10-beta<!-- /fact -->). The results are advice. They are not a check
 that a VM is ready to move.
 
 ## How to use it
@@ -341,7 +341,7 @@ work in that open tab. (It does not load again while you are offline.)
 
 ## Sources
 
-- **Size facts:** a table of <!-- fact:sizes -->1,604 Azure VM sizes, read from Azure on 20 November 2026<!-- /fact -->
+- **Size facts:** a table of <!-- fact:sizes -->1,622 Azure VM sizes, read from Azure on 8 December 2026<!-- /fact -->
   ([data/sizes.js](data/sizes.js)). The page does not connect to Azure.
 - **Lifecycle stages and retirement dates:** the Microsoft
   [lifecycle overview](https://learn.microsoft.com/azure/virtual-machines/sizes/lifecycle/lifecycle-overview),

@@ -21,7 +21,7 @@ export default {
     { "vendor": "Dell (APEX, Data Domain)", "publisher": "dell-canada-inc", "offers": ["apexfilestorage*", "dell-datadomain-virtual-edition*"] },
     { "vendor": "Cohesity (DataPlatform Cloud Edition)", "publisher": "cohesity", "offers": ["cohesity-cloudtd-tool"] },
     { "vendor": "Cohesity (DataPlatform Cloud Edition)", "publisher": "cohesitydev1592001764720", "offers": ["sol-4471-ixk"] },
-    { "vendor": "Veeam", "publisher": "veeam", "offers": ["veeam-backup-replication*", "veeamcloudconnect", "veeam-cloud-connect-enterprise", "azure_backup*", "veeamhubimage"] },
+    { "vendor": "Veeam", "publisher": "veeam", "offers": ["veeam-backup-replication*", "veeamcloudconnect", "veeam-cloud-connect-enterprise", "azure_backup*", "veeamhubimage", "veeam-software-appliance"] },
     { "vendor": "Commvault", "publisher": "commvault", "offers": ["*"] },
     { "vendor": "CTERA", "publisher": "cteranetworksltd1651947437632", "offers": ["ctera-*"] },
     { "vendor": "Druva", "publisher": "druvainc1738665083385", "offers": ["*"] },
