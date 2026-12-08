@@ -197,7 +197,7 @@ proven on a real Marketplace managed application (only those have a plan).
 | Dell | `dellemceisi123456` | `apex_block_storage*`, `apexfilestorage*`, `ddve*` |
 | Cohesity DataPlatform Cloud Edition | `cohesity` | `cohesity-cloudtd-tool` (its SKU is `cohesity-dataplatform-cloud-edition-2021`: the appliance) |
 | Cohesity DataPlatform Cloud Edition | `cohesitydev1592001764720` | `sol-4471-ixk` |
-| Veeam | `veeam` | `veeam-backup-replication*`, `veeamcloudconnect`, `veeam-cloud-connect-enterprise`, `azure_backup*` (Veeam Backup for Azure), `veeamhubimage` |
+| Veeam | `veeam` | `veeam-backup-replication*`, `veeamcloudconnect`, `veeam-cloud-connect-enterprise`, `azure_backup*` (Veeam Backup for Azure), `veeamhubimage`, `veeam-software-appliance` (Veeam Software Appliance for Microsoft Azure) |
 | Commvault | `commvault` | all |
 | CTERA | `cteranetworksltd1651947437632` | `ctera-*` |
 | Druva | `druvainc1738665083385` | all |

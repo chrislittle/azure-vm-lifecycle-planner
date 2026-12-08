@@ -21,7 +21,7 @@ export default {
     { "vendor": "Dell (APEX, Data Domain)", "publisher": "dell-canada-inc", "offers": ["apexfilestorage*", "dell-datadomain-virtual-edition*"] },
     { "vendor": "Cohesity (DataPlatform Cloud Edition)", "publisher": "cohesity", "offers": ["cohesity-cloudtd-tool"] },
     { "vendor": "Cohesity (DataPlatform Cloud Edition)", "publisher": "cohesitydev1592001764720", "offers": ["sol-4471-ixk"] },
-    { "vendor": "Veeam", "publisher": "veeam", "offers": ["veeam-backup-replication*", "veeamcloudconnect", "veeam-cloud-connect-enterprise", "azure_backup*", "veeamhubimage"] },
+    { "vendor": "Veeam", "publisher": "veeam", "offers": ["veeam-backup-replication*", "veeamcloudconnect", "veeam-cloud-connect-enterprise", "azure_backup*", "veeamhubimage", "veeam-software-appliance"] },
     { "vendor": "Commvault", "publisher": "commvault", "offers": ["*"] },
     { "vendor": "CTERA", "publisher": "cteranetworksltd1651947437632", "offers": ["ctera-*"] },
     { "vendor": "Druva", "publisher": "druvainc1738665083385", "offers": ["*"] },
@@ -59,7 +59,8 @@ export default {
     "veeam/test_jan_azure_backup_2", "veeam/veeam-direct-restore-to-microsoft-azure", "veeam/veeam_service_provider_console",
     "cubebackupinc1662619479161/cubebackup_for_google_workspace_image", "cubebackupinc1662619479161/cubebackup_for_google_workspace_image_linux",
     "cubebackupinc1662619479161/cubebackup_for_microsoft_365_image_linux", "cubebackupinc1662619479161/cubebackup_for_microsoft_365_image_windows",
-    "dell_software/remotescan", "dell_software/uccs", "pacteratechnologiesinc/intelligenttrainvm", "quantumaiinc1765274899639/qai-ckfcmlfmicrok8sjuju"
+    "dell_software/remotescan", "dell_software/uccs", "pacteratechnologiesinc/intelligenttrainvm", "quantumaiinc1765274899639/qai-ckfcmlfmicrok8sjuju",
+    "quantumemotionamerica/eshieldq-gateway"
   ],
   // Publishers whose name looks like a storage or backup vendor, but that have no
   // storage or backup appliance image (extensions, other products, no VM images),
@@ -70,7 +71,7 @@ export default {
     "Microsoft.CloudBackup.Workload.Extension", "Microsoft.CloudBackup.Workload.Extension.Edp", "Microsoft.Edge.Backup",
     "Microsoft.StorageSync", "PureStorage.Extensions", "arctera", "cubebackup",
     "cubebackupinc1662619479161", "dell_software", "hitachi-solutions", "minio", "nasuni", "pacteratechnologiesinc",
-    "quantumaiinc1765274899639", "storage_made_easy"
+    "quantumaiinc1765274899639", "quantumemotionamerica", "storage_made_easy"
   ],
   // Checked and not on the list: Cohesity and WEKA were missed on 2026-10-10 (Cohesity's
   // offer name hides that it is the appliance; WEKA is not in the Marketplace).

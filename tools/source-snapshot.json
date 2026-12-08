@@ -705,12 +705,13 @@
   "disk-encryption": {
     "name": "Migrate from Azure Disk Encryption to encryption at host",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-migrate",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-08",
     "pageUpdatedUtc": "2026-07-15",
     "facts": [
+      "(top) :: Azure Disk Encryption (ADE) has no planned support for post-quantum cryptography (PQC). If you require PQC protection, plan to migrate from ADE rather than wait for a PQC upgrade. Before your PQC requirements take effect, migrate to a supported encryption and key-management configuration that you have validated against your specific PQC requirements. Complete your migration before ADE retires on September 15, 2028.",
       "(top) :: Azure Disk Encryption is scheduled for retirement on September 15, 2028. Until that date, you can continue to use Azure Disk Encryption without disruption. On September 15, 2028, ADE-enabled workloads will continue to run, but encrypted disks will fail to unlock after VM reboots, resulting in service disruption.",
       "(top) :: This article provides step-by-step guidance for migrating your virtual machines from Azure Disk Encryption (ADE) to encryption at host. The migration process requires creating new disks and VMs because in-place conversion isn't supported.",
-      "(top) :: Use encryption at host for new VMs, or consider Confidential VM sizes with OS disk encryption for confidential computing workloads. All ADE-enabled VMs (including backups) must migrate to encryption at host before the retirement date to avoid service disruption. See Migrate from Azure Disk Encryption to encryption at host for details.",
+      "(top) :: Use encryption at host for new VMs, or consider Confidential VM sizes with OS disk encryption for confidential computing workloads. All ADE-enabled VMs (including backups) must migrate to encryption at host before the retirement date to avoid service disruption. For more information, see Migrate from Azure Disk Encryption to encryption at host.",
       "Cleanup :: After successful migration and verification:",
       "Cleanup :: Delete old VM: Remove the original ADE-encrypted VM.",
       "Cleanup :: Delete old disks: Remove the original encrypted disks.",

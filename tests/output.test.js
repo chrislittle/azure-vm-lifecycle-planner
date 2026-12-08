@@ -139,8 +139,10 @@ test('item 10: on the page, a size of a VM that needs no move is for reference, 
 });
 
 test('item 12: the page gives the capacity growth restrictions with the time since they started, as the report does', () => {
+    // The page counts from the day it runs (new Date() in js/page.js); the report from NOW.
     const t = doc.getElementById('sources').textContent;
-    assert.ok(t.includes('From July 2026 (4 months ago)'), t);
+    assert.ok(t.includes(`From July 2026 (${W.countdownWords('2026-07-01', new Date())})`), t);
+    assert.match(t, /From July 2026 \(\d+ months ago\)/);
     assert.ok(report.includes('From July 2026 (4 months ago)'));
 });
 

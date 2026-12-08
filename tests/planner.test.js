@@ -242,6 +242,22 @@ test('no machine that must move is left "not checked" just because its family ha
     assert.equal(byName(p, 'contoso-dc01').outcome, 'Must move - outside the scope of this tool');
 });
 
+test('the sizes new in the table of 2026-12-08 read as their siblings: modern, no move, never a target', async () => {
+    const { currentStage } = await import('../js/planner.js');
+    // M-series v4 (ls, lds) and the NC RTX PRO 6000 v6 sizes: on neither of Microsoft's lists,
+    // so Current or Extended (no lifecycle stage is made up for them).
+    for (const n of ['Standard_M16ls_v4', 'Standard_M192lds_v4', 'Standard_NC336ds_xl_RTXPRO6000BSE_v6', 'Standard_NC336lds_xl_RTXPRO6000BSE_v6']) {
+        assert.ok(table.has(n), `${n} is in the table`);
+        assert.deepEqual(currentStage(n, table, NOW), { stage: 'Current or Extended', retiresUtc: null, mustMove: false, basis: "not on Microsoft's End of Life or retirement lists" }, n);
+    }
+    const p = run('Machine name,Current size,Generation\ncontoso-m01,Standard_M16ls_v4,2\ncontoso-m02,Standard_M64lds_v4,2\ncontoso-gpu01,Standard_NC336ds_xl_RTXPRO6000BSE_v6,2\n').plan;
+    for (const [name, why] of [['contoso-m01', 'No - no size in this family'], ['contoso-m02', 'No - no size in this family'], ['contoso-gpu01', 'No - GPU out of scope']]) {
+        const m = byName(p, name);
+        assert.equal(m.outcome, 'No move required', name);
+        assert.deepEqual([m.short.v5, m.short.v6, m.short.v7], [why, why, why], name);
+    }
+});
+
 // ---- Microsoft's retired-sizes guide (owner, 2026-10-09: follow it) ----
 
 test('F, Fs and Fsv2 machines may choose Falsv6, which is Current', async () => {
@@ -353,6 +369,9 @@ test('a storage or backup appliance is a hard gate', async () => {
     assert.equal(isStorageApplianceImage('purestorageinc1578960262525', 'cloud_block_store_azure_beta_image'), true);
     assert.equal(isStorageApplianceImage('veeam', 'office365backup'), false, 'only the appliance offers');
     assert.equal(isStorageApplianceImage('', 'veeam-backup-replication'), false, 'a custom image cannot tell');
+    // 0.9.10-beta: the Veeam Software Appliance (the Marketplace: "Hardened, pre-configured
+    // software appliance to run Veeam Data Platform in Azure").
+    assert.equal(isStorageApplianceImage('veeam', 'veeam-software-appliance'), true);
     // 0.9.9-beta: the sample keeps four appliances; contoso-rbk01 is the storage appliance (Rubrik).
     const m = byName(run(sample).plan, 'contoso-rbk01');
     assert.equal(F.groupOf(m), 'gate');

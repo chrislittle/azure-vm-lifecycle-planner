@@ -2183,6 +2183,49 @@ the rest is words and layout.
   of vm-summary.csv, the Burstable answer of a D VM, the doubled asterisk, and the sample VMs
   that went.
 
+## 0.9.10-beta (2026-12-08): the sources of the weekly check of 2026-12-07
+
+Three source-watch issues, cleared in one change. No customer text changed.
+
+- **The size table** (`node tools/azure-sources.mjs --update`, 65 physical regions): 1,622 sizes
+  (was 1,604). 18 new sizes: Standard_M16ls_v4 to Standard_M256ls_v4 and Standard_M16lds_v4 to
+  Standard_M256lds_v4 (16), and Standard_NC336ds_xl_RTXPRO6000BSE_v6 and
+  Standard_NC336lds_xl_RTXPRO6000BSE_v6. None removed. They need no new row in
+  `data/families.js` or `data/end-of-life.js`: as their siblings (the other M v4 sizes and the
+  other NC RTX PRO 6000 v6 sizes), they are on neither of Microsoft's lists, so they read
+  "Current or Extended" with no move, and they are never a target (M: no size in this family;
+  NC: GPU out of scope). No lifecycle stage is made up for them.
+- **Lower cached limits for the Arm64 v7 sizes.** The regions now disagree on
+  CombinedTempDiskAndCachedIOPS and the cached read and write bytes per second of the 36 sizes
+  of Dpsv7, Dpdsv7, Dplsv7, Dpldsv7, Epsv7 and Epdsv7 (for example Standard_D128ps_v7: 576000
+  -> 50000 IOPS, 8 GB/s -> 2 GB/s). The tool keeps the safer value (the lower one), as before,
+  and lists the 36 sizes in `differsByRegion` of `data/sizes.js` (it was empty in 0.9.8-beta).
+  These values show only in the size comparison of a VM with a suggested size, and in the
+  disk-limit notes of a suggested size. An Arm64 size is never suggested (Microsoft lists only
+  Intel and AMD sizes as targets), so no output changes. **Answer changes:** none. The three
+  sample lists (every file: page, report, the three CSV files and the about file) and the
+  made-up list of 4,000 VMs (seed 7) give the same results as 0.9.9-beta, except the size
+  count and the read date of the size table in the about file and on the page. A made-up VM on
+  each Arm64 v7 size with cached disk values also gives the same output. The NVA policy read
+  the same (1.4.0); only its read date changed.
+- **The Marketplace.** Veeam's new offer `veeam/veeam-software-appliance` is a backup
+  appliance: the catalog calls it "Veeam Software Appliance for Microsoft Azure", a hardened,
+  pre-configured appliance that runs Veeam Data Platform in Azure. It is now in Veeam's offers.
+  The publisher `quantumemotionamerica` is not a storage or backup vendor. Azure gives one
+  offer, `eshieldq-gateway`, with one SKU (`full-access`) and no image version in East US or
+  West Europe, and the catalog has no product for it (no title, no description). A VM cannot
+  be made from an offer with no image, so the offer is in `reviewed` and the publisher in
+  `notVendors` (both are needed to clear the weekly line). If the publisher later adds an
+  appliance, take it out of `notVendors`.
+- **Migrate from Azure Disk Encryption to encryption at host.** Microsoft reworded one sentence
+  and added a paragraph about post-quantum cryptography. The retirement date (September 15,
+  2028), and "The migration process requires creating new disks and VMs", are the same. The
+  words of the tool that cite the page (`js/extras.js`, `js/reasons.js`) still agree, so they do
+  not change; the tool adds no text about post-quantum cryptography. Only the snapshot changed
+  (`node tools/watch-sources.mjs --update`; no other page had a changed line).
+- Tests: the new sizes read as their siblings; the Veeam appliance is a storage or backup
+  appliance.
+
 ## Next
 
 - Before each release: `node tools/set-version.mjs <version>`, then check the screen
