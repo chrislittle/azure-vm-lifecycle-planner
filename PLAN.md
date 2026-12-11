@@ -550,7 +550,7 @@ with the session host; Azure ML nodes are in no table of the customer's subscrip
    | SQL Server VM (SQL IaaS Agent) | SQL Server Developer edition (free licence), small VM, registered, stopped | ~$0.10 |
    | Failover cluster (shared managed disk) | a shared disk on a small VM, stopped | ~$0.20 |
    | Azure ML compute not in the VM list | a compute cluster with 0 minimum nodes | $0 |
-   Total under ~$1, in one resource group, in the owner's ChrisLittle subscription.
+   Total under ~$1, in one resource group, in the owner's test subscription.
    Not built (documented from Microsoft's docs, marked "untested"): ARO (6 VMs, about
    40 minutes), HDInsight, Service Fabric managed cluster (3 nodes, about $1 - optional),
    availability groups (need a domain), Batch, CycleCloud, Citrix, Horizon.
@@ -800,13 +800,13 @@ Resource Manager with a token from the Azure CLI):
 - **Sign-in (owner approved the commands, 2026-10-16):** an app registration
   "vm-lifecycle-planner-source-reader" with no secret or certificate; a federated
   credential for the subject that GitHub sends, with the owner's and the repo's
-  numeric IDs: `repo:chrislittle@11097012/azure-vm-lifecycle-planner@1411898953:environment:azure-read`
+  numeric IDs: `repo:<owner>@<owner-id>/<repo>@<repo-id>:environment:azure-read`
   (the first run on 2026-10-17 showed that GitHub no longer sends the name-only form
   `repo:chrislittle/azure-vm-lifecycle-planner:environment:azure-read`; the credential
   was changed, and the IDs do not change when a repo is renamed);
   a custom role "VM Lifecycle Planner source reader" with 5 read actions (VM sizes,
   Marketplace publishers and offers, policy definitions, regions), assignable and
-  assigned only on the ChrisLittle subscription. The IDs are GitHub environment secrets,
+  assigned only on the owner's subscription. The IDs are GitHub environment secrets,
   never in the repo. The `azure-read` environment allows only `main`. The workflow job
   uses `azure/login` v3.1.0 (pinned), `id-token: write`, and a failed sign-in becomes a
   "cannot read" issue.
