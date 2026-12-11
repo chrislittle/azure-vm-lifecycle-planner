@@ -72,10 +72,17 @@ function base(m) {
 // The note columns of vm-target-sizes.csv up to 0.9.7-beta, in their place.
 const NOTE_COLUMNS = ['NVMe', 'Disk encryption', 'Temporary disk', 'Accelerated networking', 'NICs', 'Data disks', 'Hibernation',
     'Scale set / AKS / AVD', 'SAP', 'Unmanaged disks', 'Ephemeral OS disk', 'Identity', 'Availability set', 'Network virtual appliance', 'Storage or backup appliance', 'Zone'];
+// The placement notes (1.0.0): a dedicated host, a capacity reservation group and a proximity
+// placement group. Their columns are the last of vm-target-sizes.csv.
+const PLACEMENT_TOPICS = ['Dedicated host', 'Capacity reservation', 'Proximity placement group'];
 // Each topic of the notes, in the order that the page and the report show them. "Disk limits"
-// (0.9.8-beta, disks.js) comes after the data disks; its column is the last of
-// vm-target-sizes.csv, so that the other columns keep their place.
-export const CAVEAT_TOPICS = [...NOTE_COLUMNS.slice(0, 6), 'Disk limits', ...NOTE_COLUMNS.slice(6)];
+// (0.9.8-beta, disks.js) comes after the data disks, and the placement notes after the
+// availability set; their columns are at the end of vm-target-sizes.csv, so that the other
+// columns keep their place.
+const AV_SET = NOTE_COLUMNS.indexOf('Availability set') + 1;
+// The topics whose "Check:" is a note only: it does not change the result group.
+const NOTE_ONLY_CHECKS = ['Disk limits', ...PLACEMENT_TOPICS];
+export const CAVEAT_TOPICS = [...NOTE_COLUMNS.slice(0, 6), 'Disk limits', ...NOTE_COLUMNS.slice(6, AV_SET), ...PLACEMENT_TOPICS, ...NOTE_COLUMNS.slice(AV_SET)];
 
 // The option a VM would most likely take: a burstable size for a burstable VM
 // (Microsoft recommends Bsv2 and Basv2 as the replacement, and it is a resize),
@@ -159,7 +166,9 @@ export function groupOf(m) {
             if (POOL_PATTERNS.includes(m.pattern)) return 'pool';
             const s = signals(m);
             // A disk "Check:" is a note only: it does not change the readiness (owner, 2026-11-20).
-            return s.actions.length || s.checks.some((c) => c.topic !== 'Disk limits') ? 'first' : 'ready';
+            // The same for a placement "Check:" (1.0.0): a list from an older query does not have
+            // the placement columns, and its VMs keep their readiness. The check still shows.
+            return s.actions.length || s.checks.some((c) => !NOTE_ONLY_CHECKS.includes(c.topic)) ? 'first' : 'ready';
         }
     }
 }
@@ -262,7 +271,9 @@ export const TARGET_COLUMNS = ['VM name', 'Region', 'Subscription ID', 'Resource
     // Added in 0.9.5-beta at the end: does the resize need the preview feature VMTempDiskResizePreview?
     'Preview feature',
     // Added in 0.9.8-beta at the end: the note when the new size lowers the disk ceiling of the VM.
-    'Disk limits'];
+    'Disk limits',
+    // Added in 1.0.0 at the end: the placement notes.
+    ...PLACEMENT_TOPICS];
 
 // The note column of each reason that blocks a series (extras.js, extraBlockers).
 const BLOCKER_TOPICS = { 'disk-encryption-present': 'Disk encryption', 'sap-needs-a-certified-size': 'SAP', 'unmanaged-os-disk': 'Unmanaged disks', 'ephemeral-os-disk': 'Ephemeral OS disk',

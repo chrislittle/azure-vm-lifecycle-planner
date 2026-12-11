@@ -90,7 +90,9 @@ export const FACT_GROUPS = [
     ['Security', ['Security type', 'Azure Disk Encryption', 'System-assigned identity']],
     ['Workload', ['Resource type', 'Instances', 'Scale set', 'Managed by', 'Azure Virtual Desktop', 'AVD host pool type', 'SQL Server', 'SQL availability group', 'SAP', 'SAP sign']],
     ['Image and Marketplace', ['Image publisher', 'Image offer', 'Image SKU', 'Image ID', 'Plan publisher', 'Plan product', 'Managed application', 'Application plan publisher', 'Application plan product']],
-    ['Location and IDs', ['VM name', 'Region', 'Zone', 'Availability set', 'Resource ID']],
+    ['Location and IDs', ['VM name', 'Region', 'Zone', 'Availability set',
+        // Placement (1.0.0): the values behind the placement notes.
+        'Dedicated host', 'Host group', 'Proximity placement group', 'Capacity reservation group', 'Resource ID']],
 ];
 export const NOT_IN_LIST = 'Not in the list';
 export const NO_VALUE = 'No value';

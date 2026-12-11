@@ -2272,14 +2272,61 @@ test build: its entry goes in this section.
   the zip, with nothing taken out first. The snapshot entry of the v6 and v7 plan page is
   read again (2026-12-11, same lines), so the read date in `js/extras.js` agrees with it.
   6 mutation checks, all caught.
+- **Step 2: placement** (owner, 2026-12-11, after a test build). Four query columns at the
+  end, no new join or mv-expand (still 3 and 2): "Dedicated host" (Yes when the VM has
+  `properties.host.id` or `properties.hostGroup.id`), "Host group" (the host group, or the
+  group of the host), "Proximity placement group" and "Capacity reservation group" (the
+  IDs, from the VM or the scale set model). An empty value is No or None, so a blank cell
+  means "not checked". Three new note topics, after "Availability set" on the page, and three
+  new columns at the end of `vm-target-sizes.csv` (Dedicated host, Capacity reservation,
+  Proximity placement group). Each is a step "Before the move", in the words of each way:
+  v5 and Burstable a resize, a pool a new VM, v6 and v7 both (one box each), as the
+  availability set note. The words:
+  - Dedicated host: '"Dedicated host" is Yes. A host runs only VMs of one size series. The
+    new size needs a host of its series. If you do not have one, create one.' Then "Deploy
+    the new VM on that host." or "To move the VM to another host, stop (deallocate) the VM
+    first." When the new size needs accelerated networking: "Microsoft says that you cannot
+    create a VM with accelerated networking on a dedicated host. The new size needs
+    accelerated networking." Sources: `dedicated-hosts` ("as long as they are from the same
+    size series"; a different size or type needs a new host) and `dedicated-hosts-how-to`
+    (reassign: "Stop\Deallocated"; no accelerated networking on a dedicated host).
+  - Capacity reservation: '"Capacity reservation group" is <name>. A capacity reservation
+    is for one VM size, region and zone.' Then "To reserve capacity for the new VM, create a
+    reservation for the new size." or "Before the resize, the group must have a reservation
+    for the new size. If it does not, create one, or remove the VM from the group." Sources:
+    `retirements` ("ODCRs reserve capacity for a specific VM size, region, and zone.") and
+    `capacity-reservation-modify`.
+  - Proximity placement group, the same for each way: '"Proximity placement group" is
+    <name>. It is possible that the data center of the group does not have the new size. If
+    it does not, the move fails with the error OverconstrainedAllocationRequest. Microsoft
+    recommends that you put the sizes in the intent of the group. To change the intent, stop
+    (deallocate) all the VMs in the group first.' Source: `proximity-placement-groups`.
+  - A list without the columns gives a "Check:" for each. As a disk "Check:", it does not
+    change the result group: the VMs of a list from an older query keep their readiness.
+  - The type of the host is not read: it needs a fourth join, every move changes the series
+    (so every move needs a new host anyway), and the host types on Microsoft's retirement
+    page (Dsv3 and Esv3 Type 1 and 2) retired on 30 June 2023.
+  - A conflict that the tool shows, not solves: a dedicated host and a new size that needs
+    accelerated networking. Both notes show; the owner decides if this is a team review.
+  - Test build (2026-12-11, two subscriptions): one VM placed on a host, one in a proximity
+    placement group, one in a capacity reservation group. The final query gave each its
+    value; 18 other VMs No and None, every other column as before. The test VMs are on
+    v5 (no move: no notes); with their size changed to a v3 size, each got its note on the
+    page, the report and both CSV files.
+  - Samples: contoso-dh01, contoso-ppg01 and contoso-crg01 in `contoso-from-azure.csv`; the
+    other rows get No and None. The template has the four columns.
+  - Tests: `tests/placement.test.js` (each note, each way, a pool, Generation 1, AMD without
+    accelerated networking, a list without the columns, the CSV columns, the query, the
+    sources). The STE check reads each case. 25 mutation checks, all caught.
 
 ## Next
 
 - Before each release: `node tools/set-version.mjs <version>`, then check the screen
   widths (step 6) and the STE check of all customer text.
 - Refresh the size table and Microsoft's lists when the owner asks.
-- Agreed with the owner 2026-11-13, not built. (Step 3, the disk limits, is in 0.9.8-beta.)
+- Agreed with the owner 2026-11-13. (Step 3, the disk limits, is in 0.9.8-beta.)
   Owner, 2026-12-11: step 2 goes into 1.0.0, after a test build, before the release.
+  Built in 1.0.0 (see above).
   - Step 2: three query fields. A dedicated host (properties.host.id,
     properties.hostGroup.id): a host runs one size series; also the dedicated host type
     retirements from Microsoft's retirement page. A capacity reservation group

@@ -38,6 +38,9 @@ export function readExtras(cell) {
         ephemeralOsDisk: yes('Ephemeral OS disk'),
         systemIdentity: yes('System-assigned identity'),
         availabilitySet: yes('Availability set'),
+        // Placement (query 1.0.0 and later): a dedicated host, a proximity placement group, a
+        // capacity reservation group. Each is null when the list does not say.
+        ...placement(cell),
         zone: zone ? zone : null,
         // The workload pattern (patterns.js).
         resourceType: /^scale ?set$/i.test(resourceType) ? 'Scale set' : /^vm$/i.test(resourceType) ? 'VM' : null,
@@ -63,6 +66,32 @@ export function readExtras(cell) {
         diskIopsCached: cell('Disk IOPS (cached disks)') || null,
         diskMbpsCached: cell('Disk MBps (cached disks)') || null,
         disks: cell('Disks') || null,
+    };
+}
+
+// A group column (query 1.0.0 and later): the resource ID of the group, or None.
+// { in: true | false | null, name }. A hand-made list can say Yes or No: no name then.
+function group(text) {
+    const t = String(text ?? '').trim();
+    if (!t) return { in: null, name: '' };
+    if (/^none$/i.test(t)) return { in: false, name: '' };
+    const yn = readYesNo(t);
+    if (yn !== null) return { in: yn, name: '' };
+    return { in: true, name: t.replace(/\/+$/, '').split('/').pop() };
+}
+
+// The placement facts of one row. A host is always in a host group, so a host group says
+// that the VM is on a dedicated host (also with automatic placement, where the VM gives only
+// the host group), and "None" as the host group says that it is not.
+function placement(cell) {
+    const host = readYesNo(cell('Dedicated host'));
+    const hostGroup = group(cell('Host group'));
+    const ppg = group(cell('Proximity placement group'));
+    const crg = group(cell('Capacity reservation group'));
+    return {
+        dedicatedHost: host === true || hostGroup.in === true ? true : host === false || hostGroup.in === false ? false : null,
+        proximityPlacementGroup: ppg.in, proximityPlacementGroupName: ppg.name,
+        capacityReservationGroup: crg.in, capacityReservationGroupName: crg.name,
     };
 }
 
@@ -465,6 +494,60 @@ export function caveats(vm, x, option, pool = false) {
             // v5 and Burstable: only a resize, also with the preview feature (0.9.5-beta), in
             // the words of the resize method.
             : upper(avInPlace)}`) : check('Check: the list does not say if the VM is in an availability set.');
+
+    // Placement (1.0.0, owner 2026-12-11). Each is a step before the move, in the words of the
+    // way to move: a new VM (deploy in parallel, or a pool or a service, which makes new VMs)
+    // or a change of the size of this VM. v5 and Burstable are a resize; v6 and v7 have both
+    // ways (as the availability set), except a pool and Generation 1 (a new VM).
+    // Unknown is never a pass: a list without the columns gives a check (query 1.0.0).
+    const both = isNvme && vm.gen !== 'V1' && !pool;
+    const newVm = pool || (isNvme && !both);
+    // base: the fact and what it means; parallel and resize: the step of each way; tail: a
+    // sentence for both ways. The CSV text of a VM with two ways has each step after the words
+    // of its way, as the availability set.
+    const lower = (t) => `${t[0].toLowerCase()}${t.slice(1)}`;
+    const placed = (base, parallel, resize, tail = '') => (both
+        ? withWays(problem(`${base} If you deploy a new VM in parallel: ${lower(parallel)} If you change the size of the current VM: ${lower(resize)}${tail}`),
+            `${base} ${parallel}${tail}`, `${base} ${resize}${tail}`)
+        : problem(`${base} ${newVm ? parallel : resize}${tail}`));
+    // A dedicated host. Microsoft, "Overview of Azure Dedicated Hosts" (dedicated-hosts in
+    // tools/sources.mjs): "Each host can host multiple VMs, of different sizes, as long as
+    // they are from the same size series." "If you need a different size of type, you will
+    // need to create a new host." "Deploy Azure dedicated hosts" (dedicated-hosts-how-to):
+    // to reassign a VM to a different host, "the VM must first be Stop\Deallocated", and
+    // "Users would not be able to create VMs/VMSS with accelerated networking enabled on a
+    // dedicated host." (both read 2026-12-11). Every move changes the size series, so every
+    // move needs a host of the new series. The host type (its hardware generation) is not in
+    // the list: the query would need a fourth join to read it.
+    if (x.dedicatedHost === true && hasTarget) {
+        const base = `${said('Dedicated host')} A host runs only VMs of one size series. The new size needs a host of its series. If you do not have one, create one.`;
+        const an = option.acceleratedNetworking && option.acceleratedNetworking.required === true
+            ? ' Microsoft says that you cannot create a VM with accelerated networking on a dedicated host. The new size needs accelerated networking.' : '';
+        out['Dedicated host'] = placed(base, 'Deploy the new VM on that host.', 'To move the VM to another host, stop (deallocate) the VM first.', an);
+    } else out['Dedicated host'] = x.dedicatedHost === true ? none : x.dedicatedHost === false ? fine('Not on a dedicated host.') : check('Check: the list does not say if the VM is on a dedicated host.');
+    // A capacity reservation group. Microsoft, the retirements page (retirements): "ODCRs
+    // reserve capacity for a specific VM size, region, and zone." "Modify a capacity
+    // reservation in Azure" (capacity-reservation-modify): "You must do one of the following
+    // options if the VM being resized is currently attached to a capacity reservation group
+    // and that group doesn't have a reservation for the target size: Create a new reservation
+    // for that size. Remove the VM from the reservation group before you resize." (read
+    // 2026-12-11).
+    if (x.capacityReservationGroup === true && hasTarget) {
+        const base = `${said('Capacity reservation group', x.capacityReservationGroupName || 'Yes')} A capacity reservation is for one VM size, region and zone.`;
+        out['Capacity reservation'] = placed(base, 'To reserve capacity for the new VM, create a reservation for the new size.',
+            'Before the resize, the group must have a reservation for the new size. If it does not, create one, or remove the VM from the group.');
+    } else out['Capacity reservation'] = x.capacityReservationGroup === true ? none : x.capacityReservationGroup === false ? fine('Not in a capacity reservation group.') : check('Check: the list does not say if the VM is in a capacity reservation group.');
+    // A proximity placement group, the same for each way. Microsoft, "Proximity placement
+    // groups" (proximity-placement-groups): "a second request for a different VM size, may
+    // fail if it doesn't exist in that data center. In this case, an
+    // OverconstrainedAllocationRequest error is returned." "In order to avoid landing on
+    // hardware that doesn't support all the VM SKUs and sizes you require, use intent for
+    // proximity placement groups." The intent "can be added/modified while updating a
+    // proximity placement group after deallocating all of the VMs." (read 2026-12-11).
+    out['Proximity placement group'] = x.proximityPlacementGroup === true
+        ? (hasTarget ? problem(`${said('Proximity placement group', x.proximityPlacementGroupName || 'Yes')} It is possible that the data center of the group does not have the new size. If it does not, the move fails with the error OverconstrainedAllocationRequest. Microsoft recommends that you put the sizes in the intent of the group. To change the intent, stop (deallocate) all the VMs in the group first.`) : none)
+        : x.proximityPlacementGroup === false ? fine('Not in a proximity placement group.') : check('Check: the list does not say if the VM is in a proximity placement group.');
+
     // Only on an appliance: on any other VM this note says nothing (owner, 2026-10-09).
     const nva = applianceSign(x);
     out['Network virtual appliance'] = nva

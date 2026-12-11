@@ -28,7 +28,7 @@ const HEAD = COLUMNS.map((c) => c.name);
 const BASE = { 'Region': 'eastus2', 'Current size': 'Standard_DS3_v2', 'Generation': 'V2', 'OS': 'Linux', 'NIC count': '1', 'Data-disk count': '2', 'Security type': 'TrustedLaunch',
     'Image publisher': 'Canonical', 'Image offer': 'ubuntu-24_04-lts', 'Image SKU': 'server', 'Disk controller': 'SCSI', 'Accelerated NICs': '1', 'Primary NIC accelerated': 'Yes',
     'Azure Disk Encryption': 'No', 'Hibernation': 'No', 'Scale set': 'No', 'Azure Virtual Desktop': 'No', 'SAP': 'No', 'Unmanaged disks': 'No', 'Ephemeral OS disk': 'No', 'System-assigned identity': 'No',
-    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No' };
+    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No', 'Dedicated host': 'No', 'Host group': 'None', 'Proximity placement group': 'None', 'Capacity reservation group': 'None' };
 const DISKS = { 'Disk types': 'Premium_LRS', 'Disk IOPS (uncached disks)': '20000', 'Disk MBps (uncached disks)': '100', 'Disk IOPS (cached disks)': '500', 'Disk MBps (cached disks)': '100',
     'Disks': 'OS disk: Premium_LRS P10, 128 GiB, 500 IOPS, 100 MBps, caching ReadWrite' };
 const cell = (v) => (/[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
@@ -147,10 +147,10 @@ test('disk limits: the new columns are read; a blank or an unreadable value is n
     assert.equal(diskTotals(one({ ...DISKS, 'Disk IOPS (uncached disks)': '1,00' }).extra).uncached.iops, null);
     // The columns are optional, at the end, in the order of the query; "Facts from your list" shows them.
     const names = COLUMNS.map((c) => c.name);
-    assert.deepEqual(names.slice(-7), ['Disk types', 'Disk types (uncached disks)', 'Disk IOPS (uncached disks)', 'Disk MBps (uncached disks)', 'Disk IOPS (cached disks)', 'Disk MBps (cached disks)', 'Disks']);
-    assert.ok(COLUMNS.slice(-7).every((c) => !c.required));
+    assert.deepEqual(names.slice(-11, -4), ['Disk types', 'Disk types (uncached disks)', 'Disk IOPS (uncached disks)', 'Disk MBps (uncached disks)', 'Disk IOPS (cached disks)', 'Disk MBps (cached disks)', 'Disks']);
+    assert.ok(COLUMNS.slice(-11, -4).every((c) => !c.required));
     const disksGroup = FACT_GROUPS.find(([g]) => g === 'Disks and network')[1];
-    for (const c of names.slice(-7)) assert.ok(disksGroup.includes(c), c);
+    for (const c of names.slice(-11, -4)) assert.ok(disksGroup.includes(c), c);
 });
 
 // ---------------------------------------------------------------------------
@@ -350,9 +350,9 @@ test('disk limits: numbers in words, with no locale', () => {
 test('disk limits: the note is a note of the VM: the page, the report, vm-target-sizes.csv and vm-summary.csv', () => {
     // A new topic after "Data disks"; its column is the last of vm-target-sizes.csv, so that the other columns keep their place.
     assert.equal(F.CAVEAT_TOPICS[F.CAVEAT_TOPICS.indexOf('Data disks') + 1], 'Disk limits');
-    assert.equal(F.TARGET_COLUMNS.at(-1), 'Disk limits');
-    assert.equal(F.TARGET_COLUMNS.indexOf('Disk limits'), F.TARGET_COLUMNS.length - 1);
-    assert.deepEqual(F.TARGET_COLUMNS.slice(0, -1).slice(-4), ['Notes', 'Resource ID', 'SAP sign', 'Preview feature']);
+    // 1.0.0 adds the three placement columns after it.
+    assert.deepEqual(F.TARGET_COLUMNS.slice(-4), ['Disk limits', 'Dedicated host', 'Capacity reservation', 'Proximity placement group']);
+    assert.deepEqual(F.TARGET_COLUMNS.slice(0, -4).slice(-4), ['Notes', 'Resource ID', 'SAP sign', 'Preview feature']);
     assert.deepEqual(F.TARGET_COLUMNS.slice(25, 41), ['NVMe', 'Disk encryption', 'Temporary disk', 'Accelerated networking', 'NICs', 'Data disks', 'Hibernation',
         'Scale set / AKS / AVD', 'SAP', 'Unmanaged disks', 'Ephemeral OS disk', 'Identity', 'Availability set', 'Network virtual appliance', 'Storage or backup appliance', 'Zone']);
     const p = run(list([{ 'VM name': 'contoso-db01', ...DISKS }]));

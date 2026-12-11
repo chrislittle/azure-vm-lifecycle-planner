@@ -63,6 +63,12 @@ export const COLUMNS = [
     { name: 'Disk IOPS (cached disks)' },
     { name: 'Disk MBps (cached disks)' },
     { name: 'Disks' },
+    // Placement (query 1.0.0 and later). Optional. "Dedicated host" is Yes or No. The three
+    // groups give the resource ID of the group, or None.
+    { name: 'Dedicated host' },
+    { name: 'Host group' },
+    { name: 'Proximity placement group' },
+    { name: 'Capacity reservation group' },
 ];
 
 // A header as it is compared: case, spaces, dashes, underscores and dots ignored.

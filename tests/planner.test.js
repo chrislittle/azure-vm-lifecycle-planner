@@ -1231,7 +1231,7 @@ test('no rebuild anywhere: no customer text recommends one, and the Rebuild colu
     }
     assert.ok(rows > 100, `${rows} rows with a size`);
     // 0.9.8-beta adds "Disk limits" after it, at the end.
-    assert.deepEqual(F.TARGET_COLUMNS.slice(-3, -1), ['SAP sign', 'Preview feature'], 'the new column at the end');
+    assert.deepEqual(F.TARGET_COLUMNS.slice(-6, -4), ['SAP sign', 'Preview feature'], 'the new column at the end');
     assert.ok(F.TARGET_COLUMNS.includes('Rebuild'), 'the column stays');
     // The page.
     assert.doesNotMatch(read('index.html').replace(/<head>[\s\S]*?<\/head>/, ''), /rebuild/i);
@@ -1732,7 +1732,7 @@ const LAYOUT_HEAD = COLUMNS.map((c) => c.name);
 const LAYOUT_BASE = { 'Region': 'eastus2', 'Current size': 'Standard_D4s_v3', 'Generation': 'V2', 'OS': 'Windows', 'NIC count': '1', 'Data-disk count': '1', 'Security type': 'TrustedLaunch',
     'Image publisher': 'MicrosoftWindowsServer', 'Image offer': 'WindowsServer', 'Image SKU': '2022-datacenter-g2', 'Disk controller': 'SCSI', 'Accelerated NICs': '1', 'Primary NIC accelerated': 'Yes',
     'Azure Disk Encryption': 'No', 'Hibernation': 'No', 'Scale set': 'No', 'Azure Virtual Desktop': 'No', 'SAP': 'No', 'Unmanaged disks': 'No', 'Ephemeral OS disk': 'No', 'System-assigned identity': 'No',
-    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No' };
+    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No', 'Dedicated host': 'No', 'Host group': 'None', 'Proximity placement group': 'None', 'Capacity reservation group': 'None' };
 const layoutCell = (v) => (/[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 const layoutList = (rows) => [LAYOUT_HEAD.join(','), ...rows.map((r) => LAYOUT_HEAD.map((h) => layoutCell(String(h in r ? r[h] : LAYOUT_BASE[h] ?? ''))).join(','))].join('\n') + '\n';
 const layoutOne = (row) => run(layoutList([{ 'VM name': 'contoso-l1', ...row }])).plan.machines[0];

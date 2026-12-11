@@ -28,7 +28,7 @@ const HEAD = COLUMNS.map((c) => c.name);
 const BASE = { 'Region': 'eastus2', 'Current size': 'Standard_D4s_v3', 'Generation': 'V2', 'OS': 'Windows', 'NIC count': '1', 'Data-disk count': '1', 'Security type': 'TrustedLaunch',
     'Image publisher': 'MicrosoftWindowsServer', 'Image offer': 'WindowsServer', 'Image SKU': '2022-datacenter-g2', 'Disk controller': 'SCSI', 'Accelerated NICs': '1', 'Primary NIC accelerated': 'Yes',
     'Azure Disk Encryption': 'No', 'Hibernation': 'No', 'Scale set': 'No', 'Azure Virtual Desktop': 'No', 'SAP': 'No', 'Unmanaged disks': 'No', 'Ephemeral OS disk': 'No', 'System-assigned identity': 'No',
-    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No' };
+    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No', 'Dedicated host': 'No', 'Host group': 'None', 'Proximity placement group': 'None', 'Capacity reservation group': 'None' };
 const cell = (v) => (/[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 function list(rows, head = HEAD) {
     return [head.join(','), ...rows.map((r) => head.map((h) => cell(String(h in r ? r[h] : BASE[h] ?? ''))).join(','))].join('\n') + '\n';
@@ -261,8 +261,8 @@ test('query: the managed application columns are the last three; Resource Graph 
     const project = /\| project\n([\s\S]*?)\n\| order by/.exec(q)[1];
     const names = [...project.matchAll(/^\s{4}(?:\['([^']+)'\]|([A-Za-z]+)) =/gm)].map((x) => x[1] || x[2]);
     assert.deepEqual(names, COLUMNS.map((c) => c.name), 'the query writes the columns in the order of the template');
-    // 0.9.8-beta adds the six disk columns after them, at the end.
-    assert.deepEqual(names.slice(-10, -7), ['Managed application', 'Application plan publisher', 'Application plan product']);
+    // 0.9.8-beta adds the seven disk columns after them, and 1.0.0 the four placement columns.
+    assert.deepEqual(names.slice(-14, -11), ['Managed application', 'Application plan publisher', 'Application plan product']);
     const code = q.split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n');
     assert.ok((code.match(/\|\s*(join|union)\b/g) || []).length <= 3, 'at most three join or union');
     assert.ok((code.match(/\|\s*mv-expand\b/g) || []).length <= 3, 'at most three mv-expand');

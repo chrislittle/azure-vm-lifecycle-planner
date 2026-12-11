@@ -50,7 +50,7 @@ const HEAD = COLUMNS.map((c) => c.name);
 const BASE = { 'Region': 'eastus2', 'Current size': 'Standard_D4s_v3', 'Generation': 'V2', 'OS': 'Linux', 'NIC count': '1', 'Data-disk count': '0', 'Security type': 'TrustedLaunch',
     'Image publisher': 'Canonical', 'Image offer': 'ubuntu-24_04-lts', 'Image SKU': 'server', 'Disk controller': 'SCSI', 'Accelerated NICs': '1', 'Primary NIC accelerated': 'Yes',
     'Azure Disk Encryption': 'No', 'Hibernation': 'No', 'Scale set': 'No', 'Azure Virtual Desktop': 'No', 'SAP': 'No', 'Unmanaged disks': 'No', 'Ephemeral OS disk': 'No', 'System-assigned identity': 'No',
-    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No',
+    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No', 'Dedicated host': 'No', 'Host group': 'None', 'Proximity placement group': 'None', 'Capacity reservation group': 'None',
     'Disk types': 'Premium_LRS', 'Disk types (uncached disks)': 'Premium_LRS', 'Disk IOPS (uncached disks)': '500', 'Disk MBps (uncached disks)': '100', 'Disk IOPS (cached disks)': '500', 'Disk MBps (cached disks)': '100' };
 const cell = (v) => (/[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 const csv = (rows) => [HEAD.join(','), ...rows.map((r) => HEAD.map((h) => cell(String(h in r ? r[h] : BASE[h] ?? ''))).join(','))].join('\n') + '\n';
