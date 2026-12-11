@@ -96,6 +96,13 @@ Resources
     identityType = anyif(tostring(identity.type), (isVm or isVmss) and tolower(id) == key),
     availabilitySet = anyif(tostring(properties.availabilitySet.id), (isVm) and tolower(id) == key),
     zones = anyif(tostring(zones), (isVm or isVmss) and tolower(id) == key),
+    // Placement (planner 1.0.0): the dedicated host (a VM placed on a host gives the host; a
+    // VM or scale set with automatic placement gives the host group), the proximity
+    // placement group and the capacity reservation group.
+    hostId = anyif(tostring(properties.host.id), (isVm) and tolower(id) == key),
+    hostGroupId = anyif(tostring(properties.hostGroup.id), (isVm or isVmss) and tolower(id) == key),
+    ppgId = anyif(tostring(properties.proximityPlacementGroup.id), (isVm or isVmss) and tolower(id) == key),
+    crgId = anyif(tostring(vmp.capacityReservation.capacityReservationGroup.id), (isVm or isVmss) and tolower(id) == key),
     sqlEdition = anyif(tostring(properties.sqlImageSku), t == 'microsoft.sqlvirtualmachine/sqlvirtualmachines'),
     sqlGroup = anyif(tostring(properties.sqlVirtualMachineGroupResourceId), t == 'microsoft.sqlvirtualmachine/sqlvirtualmachines'),
     diskShared = max(toint(t == 'microsoft.compute/disks' and toint(properties.maxShares) > 1)),
@@ -168,6 +175,10 @@ Resources
     identityType = take_anyif(identityType, self == 1),
     availabilitySet = take_anyif(availabilitySet, self == 1),
     zones = take_anyif(zones, self == 1),
+    hostId = take_anyif(hostId, self == 1),
+    hostGroupId = take_anyif(hostGroupId, self == 1),
+    ppgId = take_anyif(ppgId, self == 1),
+    crgId = take_anyif(crgId, self == 1),
     sqlEdition = take_anyif(sqlEdition, self == 1),
     sqlGroup = take_anyif(sqlGroup, self == 1),
     sharedDisk = max(toint(self == 0 and diskShared == 1)),
@@ -283,7 +294,7 @@ Resources
     ['Managed application'] = appName,
     ['Application plan publisher'] = appPlanPublisher,
     ['Application plan product'] = appPlanProduct,
-    // The managed disks (planner 0.9.8-beta): the disk types (all, and of the uncached disks), the IOPS and MBps that the
+    // The managed disks (planner 0.9.8): the disk types (all, and of the uncached disks), the IOPS and MBps that the
     // uncached and the cached disks can do in total, and each disk. A total is blank when a
     // disk of the VM gives no value or no caching setting, for unmanaged disks, and for a
     // scale set (its model has no disk values). 0 means no disk of that kind.
@@ -293,5 +304,11 @@ Resources
     ['Disk MBps (uncached disks)'] = iff(isVmss == 1 or unmanaged or unknownDisks > 0 or uMbpsN < uDisks, '', tostring(uMbps)),
     ['Disk IOPS (cached disks)'] = iff(isVmss == 1 or unmanaged or unknownDisks > 0 or cIopsN < cDisks, '', tostring(cIops)),
     ['Disk MBps (cached disks)'] = iff(isVmss == 1 or unmanaged or unknownDisks > 0 or cMbpsN < cDisks, '', tostring(cMbps)),
-    ['Disks'] = iff(isVmss == 1, '', strcat_array(array_sort_asc(diskList), '; '))
+    ['Disks'] = iff(isVmss == 1, '', strcat_array(array_sort_asc(diskList), '; ')),
+    // Placement (planner 1.0.0). A VM placed on a host has no host group of its own: the
+    // host group is the parent of the host. None: the VM is not in one.
+    ['Dedicated host'] = iff(isempty(hostId) and isempty(hostGroupId), 'No', 'Yes'),
+    ['Host group'] = coalesce(hostGroupId, extract(@'(?i)^(.*/hostgroups/[^/]+)/hosts/', 1, hostId), 'None'),
+    ['Proximity placement group'] = iff(isempty(ppgId), 'None', ppgId),
+    ['Capacity reservation group'] = iff(isempty(crgId), 'None', crgId)
 | order by ['VM name'] asc

@@ -550,7 +550,7 @@ with the session host; Azure ML nodes are in no table of the customer's subscrip
    | SQL Server VM (SQL IaaS Agent) | SQL Server Developer edition (free licence), small VM, registered, stopped | ~$0.10 |
    | Failover cluster (shared managed disk) | a shared disk on a small VM, stopped | ~$0.20 |
    | Azure ML compute not in the VM list | a compute cluster with 0 minimum nodes | $0 |
-   Total under ~$1, in one resource group, in the owner's ChrisLittle subscription.
+   Total under ~$1, in one resource group, in the owner's test subscription.
    Not built (documented from Microsoft's docs, marked "untested"): ARO (6 VMs, about
    40 minutes), HDInsight, Service Fabric managed cluster (3 nodes, about $1 - optional),
    availability groups (need a domain), Batch, CycleCloud, Citrix, Horizon.
@@ -800,13 +800,13 @@ Resource Manager with a token from the Azure CLI):
 - **Sign-in (owner approved the commands, 2026-10-16):** an app registration
   "vm-lifecycle-planner-source-reader" with no secret or certificate; a federated
   credential for the subject that GitHub sends, with the owner's and the repo's
-  numeric IDs: `repo:chrislittle@11097012/azure-vm-lifecycle-planner@1411898953:environment:azure-read`
+  numeric IDs: `repo:<owner>@<owner-id>/<repo>@<repo-id>:environment:azure-read`
   (the first run on 2026-10-17 showed that GitHub no longer sends the name-only form
   `repo:chrislittle/azure-vm-lifecycle-planner:environment:azure-read`; the credential
   was changed, and the IDs do not change when a repo is renamed);
   a custom role "VM Lifecycle Planner source reader" with 5 read actions (VM sizes,
   Marketplace publishers and offers, policy definitions, regions), assignable and
-  assigned only on the ChrisLittle subscription. The IDs are GitHub environment secrets,
+  assigned only on the owner's subscription. The IDs are GitHub environment secrets,
   never in the repo. The `azure-read` environment allows only `main`. The workflow job
   uses `azure/login` v3.1.0 (pinned), `id-token: write`, and a failed sign-in becomes a
   "cannot read" issue.
@@ -1691,10 +1691,10 @@ and words change only: no result, group, size, reason code or note changes.
   stacking). The STE check reads every new word. 49 mutation checks, all caught (14 only
   after new tests; one condition that could never change an answer was removed).
   Review fixes: 5 new tests; 8 mutation checks, all caught (one only after a new test).
-- Not changed (needs the owner, it would change a CSV text): on a pool or a scale set
-  that moves to v5 with Azure Disk Encryption, the note says "Use a resize: a resize keeps
-  Azure Disk Encryption." In the box of the pool it shows as it is. No sample and no VM of
-  the 4,000-VM list has it.
+- Not changed then (it needed the owner, it changes a CSV text): on a pool or a scale set
+  that moves to v5 with Azure Disk Encryption, the note said "Use a resize: a resize keeps
+  Azure Disk Encryption." In the box of the pool it showed as it was. No sample and no VM
+  of the 4,000-VM list has it. Fixed in 1.0.0 (owner, 2026-12-11): see "1.0.0" below.
 
 ## 0.9.7-beta (2026-11-13): the Trusted launch upgrade by the OS of a Generation 1 VM
 
@@ -1712,15 +1712,17 @@ anything"): no text names it.
 
 - **The source:** Microsoft Learn, "Upgrade Gen1 VMs to Trusted launch"
   (https://learn.microsoft.com/azure/virtual-machines/trusted-launch-existing-vm-gen-1,
-  updated 2026-09-24, read 2026-11-13). Prerequisites: "Trusted launch supported operating
-  system (OS) version (excluding Windows Server 2016, Debian, Azure Linux)". Unsupported:
+  updated 2026-09-24, read 2026-11-13; read again 2026-12-11, updated 2026-11-27, same
+  lines). Prerequisites: "Trusted launch supported operating system (OS) version
+  (excluding Windows Server 2016, Debian, Azure Linux)". Unsupported:
   "Windows Server 2016, Azure Linux, Debian, and any other operating system not listed";
   "For Windows Server 2016 only, workaround is to update the Guest OS to Windows Server
   2019 or 2022" (the in-place upgrade page,
   https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade, updated
-  2026-07-16). Linux: "only supported for VMs created using supported OS images published
-  in Azure Marketplace". If enabled, Azure Backup must use the
-  Enhanced policy (the Standard policy blocks the upgrade), and Windows OS volume
+  2026-07-16; read again 2026-12-11, updated 2026-11-20, same lines: the page still gives
+  the in-place upgrade to Windows Server 2019 and 2022). Linux: "only supported for VMs
+  created using supported OS images published in Azure Marketplace". If enabled, Azure
+  Backup must use the Enhanced policy (the Standard policy blocks the upgrade), and Windows OS volume
   encryption such as BitLocker and Azure Site Recovery are off before the upgrade. The page
   lists more prerequisites (for example a Trusted launch supported size family). Both
   Learn pages are watched (`tools/sources.mjs`, now 35 pages) and in the snapshot (only
@@ -2226,18 +2228,119 @@ Three source-watch issues, cleared in one change. No customer text changed.
 - Tests: the new sizes read as their siblings; the Veeam appliance is a storage or backup
   appliance.
 
+## 1.0.0 (2026-12-11): no more beta
+
+Agreed with the owner 2026-10-17: 1.0 means that the columns of the CSV files and the
+columns of the Resource Graph query stay the same. The README says so under "Status" (STE).
+The page, the report and the README no longer call the tool beta; the history above keeps
+its beta version numbers. Owner, 2026-12-11: step 2 of "Next" (a dedicated host, a
+proximity placement group and a capacity reservation group) is also part of 1.0.0, after a
+test build: its entry goes in this section.
+
+- **The version** (`node tools/set-version.mjs 1.0.0`): every relative import, the page and
+  the README fact.
+- **Azure Disk Encryption on a pool, a scale set or a service that moves to v5 or Burstable**
+  (owner, 2026-12-11; the gap that 0.9.6-beta recorded). The box of such a VM says to change
+  the size in the service or the pool, so its note no longer says "Use a resize". It says:
+  "Microsoft says that Azure Disk Encryption is not available on the v6 and v7 series. The
+  new size is not in these series. Microsoft retires Azure Disk Encryption on 15 September
+  2028, so also plan the move to encryption at host." The source: Microsoft's v6 and v7
+  modernization plan page (watched as `v6-v7-plan`): "It's not available on the v6 or v7
+  series for either operating system" (read 2026-12-11). The Azure Disk Encryption overview
+  pages for Windows and Linux (updated 2026-07-15) say the same ("isn't available on Basic,
+  A-series VMs, v6 series VMs, v7 series VMs, or newer"). No Microsoft page says in words
+  that v5 supports it, so the note says only what the pages say. A single VM keeps "Use a
+  resize: a resize keeps Azure Disk Encryption." The v6 and v7 rows do not change. This
+  changes a CSV text (the note in "Before the move" of `vm-summary.csv` and in
+  `vm-target-sizes.csv`); no sample and no VM of the 4,000-VM list has it, so their output
+  does not change.
+- **The Generation 1 pages read again** (2026-12-11). Microsoft gave both pages a new
+  "updated" date: "In-place upgrade for VMs running Windows Server in Azure" 2026-11-20 (was
+  2026-07-16) and "Upgrade Gen1 VMs to Trusted launch" 2026-11-27 (was 2026-09-24). Every
+  line that the weekly check reads is the same, so the words of the tool do not change. The
+  in-place upgrade page still lists the upgrade to Windows Server 2019 and 2022, the
+  workaround for Windows Server 2016 that the Trusted launch page names. The snapshot
+  entries of the two pages, `GEN1_PAGES_READ` in `js/words.js` and the read date in the
+  README are new.
+- Tests: Azure Disk Encryption on a single VM, a pooled AVD host and two kinds of scale set
+  that move to v5 (the note, the box, `vm-summary.csv`), and a Burstable scale set; the
+  source line in the snapshot. The STE check reads the new note (a scale set row in its
+  lists). The version is a release version, and the page, the report and the README do
+  not say "beta". 12 mutation checks, all caught.
+- Review fixes: the query comment and the README name old versions without "-beta"
+  (0.9.0, 0.9.4, 0.9.8). The test reads the README, the page, the query and every file of
+  the zip, with nothing taken out first. The snapshot entry of the v6 and v7 plan page is
+  read again (2026-12-11, same lines), so the read date in `js/extras.js` agrees with it.
+  6 mutation checks, all caught.
+- **Step 2: placement** (owner, 2026-12-11, after a test build). Four query columns at the
+  end, no new join or mv-expand (still 3 and 2): "Dedicated host" (Yes when the VM has
+  `properties.host.id` or `properties.hostGroup.id`), "Host group" (the host group, or the
+  group of the host), "Proximity placement group" and "Capacity reservation group" (the
+  IDs, from the VM or the scale set model). An empty value is No or None, so a blank cell
+  means "not checked". Three new note topics, after "Availability set" on the page, and three
+  new columns at the end of `vm-target-sizes.csv` (Dedicated host, Capacity reservation,
+  Proximity placement group). Each is a step "Before the move", in the words of each way:
+  v5 and Burstable a resize, a pool a new VM, v6 and v7 both (one box each), as the
+  availability set note. The words:
+  - Dedicated host: '"Dedicated host" is Yes. A host runs only VMs of one size series. The
+    new size needs a host of its series. The sizes and hardware types of hosts are not the
+    same in all regions.' Then "Deploy the new VM on that host." or "Stop (deallocate) the
+    VM first. Then move it to another host." Sources: `dedicated-hosts` ("as long as they
+    are from the same size series"; a different size or type needs a new host; "The sizes
+    and hardware types vary by region.") and `dedicated-hosts-how-to` (reassign:
+    "Stop\Deallocated").
+  - **Dedicated host and accelerated networking: the lab wins** (owner, 2026-12-11, as with
+    the preview feature of the temporary disk resize in 0.9.3-beta). The Limitations of
+    Microsoft's `dedicated-hosts-how-to` page say: "Users would not be able to create
+    VMs/VMSS with accelerated networking enabled on a dedicated host." Azure does not do
+    this (tested 2026-12-11): on a Dasv6 Type 1 host, a D2as_v6 VM with accelerated
+    networking on was created and ran, with the virtual function of its NIC in the guest; a
+    second VM with accelerated networking off ran too. A first build of 1.0.0 added that
+    sentence to the note when the new size needs accelerated networking; it is removed from
+    the page, the report, the CSV files, the about file and the README. The v6 and v7 sizes
+    stay available for a VM on a dedicated host, with the note "needs a host of its series".
+    The how-to page stays watched (the reassign step comes from it). A test keeps the
+    sentence out of every customer text.
+  - Capacity reservation: '"Capacity reservation group" is <name>. A capacity reservation
+    is for one VM size.' Then "Create a reservation for the new size to reserve capacity for
+    the new VM." or "The group must have a reservation for the new size before the resize.
+    If it does not, create one, or remove the VM from the group." Sources:
+    `capacity-reservation-overview` ("Each reservation is for one virtual machine (VM)
+    size.") and `capacity-reservation-modify`. Review, 2026-12-11: not "region and zone": a
+    group can have no zones.
+  - Proximity placement group, the same for each way: '"Proximity placement group" is
+    <name>. It is possible that the data center of the group does not have the new size. If
+    it does not, the move can fail with the error OverconstrainedAllocationRequest. Microsoft
+    recommends that you put the sizes in the intent of the group. To change the intent, stop
+    (deallocate) all the VMs in the group first.' Source: `proximity-placement-groups`.
+  - A list without the columns gives a "Check:" for each. As a disk "Check:", it does not
+    change the result group: the VMs of a list from an older query keep their readiness.
+  - The type of the host is not read: it needs a fourth join, every move changes the series
+    (so every move needs a new host anyway), and the host types on Microsoft's retirement
+    page (Dsv3 and Esv3 Type 1 and 2) retired on 30 June 2023.
+  - Test build (2026-12-11, two subscriptions): one VM placed on a host, one in a proximity
+    placement group, one in a capacity reservation group. The final query gave each its
+    value; 18 other VMs No and None, every other column as before. The test VMs are on
+    v5 (no move: no notes); with their size changed to a v3 size, each got its note on the
+    page, the report and both CSV files.
+  - Samples: contoso-dh01, contoso-ppg01 and contoso-crg01 in `contoso-from-azure.csv`; the
+    other rows get No and None. The template has the four columns.
+  - Tests: `tests/placement.test.js` (each note, each way, a pool, Generation 1, AMD without
+    accelerated networking, a list without the columns, the CSV columns, the query, the
+    sources, the about file). The STE check reads each case. 25 mutation checks, all caught.
+  - Review fixes (2026-12-11): the words above; with two ways, each step is a full sentence
+    after "If you deploy a new VM in parallel," or "If you change the size of the current
+    VM,"; "can fail" (Microsoft: "may fail"); a PLACEMENT section in
+    `about-these-results.txt` (the three facts, and that their "Check:" never changes the
+    readiness).
+
 ## Next
 
 - Before each release: `node tools/set-version.mjs <version>`, then check the screen
   widths (step 6) and the STE check of all customer text.
 - Refresh the size table and Microsoft's lists when the owner asks.
-- Agreed with the owner 2026-11-13, not built. (Step 3, the disk limits, is in 0.9.8-beta.)
-  - Step 2: three query fields. A dedicated host (properties.host.id,
-    properties.hostGroup.id): a host runs one size series; also the dedicated host type
-    retirements from Microsoft's retirement page. A capacity reservation group
-    (properties.capacityReservation.capacityReservationGroup.id): a reservation is for
-    one size. A proximity placement group (properties.proximityPlacementGroup.id). This
-    needs one test build; the owner sees the cost first.
+- From the peer signals agreed with the owner 2026-11-13, nothing is open: step 3 (the
+  disk limits) is in 0.9.8-beta and step 2 (placement) is in 1.0.0.
   - Dropped, because they do not change the decision: the MANA driver (Microsoft:
     without it, the network goes through the virtual switch), the power state,
     customer-managed keys, Spot and Azure Advisor.

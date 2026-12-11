@@ -2,8 +2,8 @@
 // an appliance, the facts behind a workload type, and every fact as the list gives
 // it. One source for the page, the files and the report.
 
-import { patternFound } from './patterns.js?v=0.9.10-beta';
-import { APPLIANCE_KINDS, PATTERNS } from './words.js?v=0.9.10-beta';
+import { patternFound } from './patterns.js?v=1.0.0';
+import { APPLIANCE_KINDS, PATTERNS } from './words.js?v=1.0.0';
 
 // The workload type of a VM and why: { pattern, name, kind, vendor, lead, evidence }.
 // kind: the kind of appliance in words, or ''. vendor: the vendor of a storage or
@@ -90,7 +90,9 @@ export const FACT_GROUPS = [
     ['Security', ['Security type', 'Azure Disk Encryption', 'System-assigned identity']],
     ['Workload', ['Resource type', 'Instances', 'Scale set', 'Managed by', 'Azure Virtual Desktop', 'AVD host pool type', 'SQL Server', 'SQL availability group', 'SAP', 'SAP sign']],
     ['Image and Marketplace', ['Image publisher', 'Image offer', 'Image SKU', 'Image ID', 'Plan publisher', 'Plan product', 'Managed application', 'Application plan publisher', 'Application plan product']],
-    ['Location and IDs', ['VM name', 'Region', 'Zone', 'Availability set', 'Resource ID']],
+    ['Location and IDs', ['VM name', 'Region', 'Zone', 'Availability set',
+        // Placement (1.0.0): the values behind the placement notes.
+        'Dedicated host', 'Host group', 'Proximity placement group', 'Capacity reservation group', 'Resource ID']],
 ];
 export const NOT_IN_LIST = 'Not in the list';
 export const NO_VALUE = 'No value';

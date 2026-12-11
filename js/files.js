@@ -5,18 +5,18 @@
 //   vm-not-checked.csv      what the tool could not check
 //   about-these-results.txt the columns used, what a result means, where the data came from
 
-import sizes from '../data/sizes.js?v=0.9.10-beta';
-import endOfLife from '../data/end-of-life.js?v=0.9.10-beta';
-import capacity from '../data/capacity.js?v=0.9.10-beta';
-import nvme from '../data/nvme-images.js?v=0.9.10-beta';
-import ultra from '../data/premium-v2-ultra-limits.js?v=0.9.10-beta';
-import { capacityRestricted } from './planner.js?v=0.9.10-beta';
-import { optionReason, reasonFor } from './reasons.js?v=0.9.10-beta';
-import { MBPS_NOTE, GROUPS, GUIDANCE, NOT_FOUND, PATTERNS, POOL_PATTERNS, PROCESSOR_NOTE, poolAdvice, serviceManaged, answerWords, capacityWords, dateWords, datesWords, featureColumn, moveWords, rankWords, stageWords } from './words.js?v=0.9.10-beta';
-import { burstableSource, rankedSizes, sizeProcessor } from './lifecycle.js?v=0.9.10-beta';
-import { generationShown, workloadFound } from './evidence.js?v=0.9.10-beta';
-import { vmDiskNote } from './disks.js?v=0.9.10-beta';
-import { vmNotes } from './extras.js?v=0.9.10-beta';
+import sizes from '../data/sizes.js?v=1.0.0';
+import endOfLife from '../data/end-of-life.js?v=1.0.0';
+import capacity from '../data/capacity.js?v=1.0.0';
+import nvme from '../data/nvme-images.js?v=1.0.0';
+import ultra from '../data/premium-v2-ultra-limits.js?v=1.0.0';
+import { capacityRestricted } from './planner.js?v=1.0.0';
+import { optionReason, reasonFor } from './reasons.js?v=1.0.0';
+import { MBPS_NOTE, GROUPS, GUIDANCE, NOT_FOUND, PATTERNS, POOL_PATTERNS, PROCESSOR_NOTE, poolAdvice, serviceManaged, answerWords, capacityWords, dateWords, datesWords, featureColumn, moveWords, rankWords, stageWords } from './words.js?v=1.0.0';
+import { burstableSource, rankedSizes, sizeProcessor } from './lifecycle.js?v=1.0.0';
+import { generationShown, workloadFound } from './evidence.js?v=1.0.0';
+import { vmDiskNote } from './disks.js?v=1.0.0';
+import { vmNotes } from './extras.js?v=1.0.0';
 
 // The vendor of an appliance and the facts behind the workload type (evidence.js).
 function vendorAndEvidence(m) {
@@ -72,10 +72,17 @@ function base(m) {
 // The note columns of vm-target-sizes.csv up to 0.9.7-beta, in their place.
 const NOTE_COLUMNS = ['NVMe', 'Disk encryption', 'Temporary disk', 'Accelerated networking', 'NICs', 'Data disks', 'Hibernation',
     'Scale set / AKS / AVD', 'SAP', 'Unmanaged disks', 'Ephemeral OS disk', 'Identity', 'Availability set', 'Network virtual appliance', 'Storage or backup appliance', 'Zone'];
+// The placement notes (1.0.0): a dedicated host, a capacity reservation group and a proximity
+// placement group. Their columns are the last of vm-target-sizes.csv.
+const PLACEMENT_TOPICS = ['Dedicated host', 'Capacity reservation', 'Proximity placement group'];
 // Each topic of the notes, in the order that the page and the report show them. "Disk limits"
-// (0.9.8-beta, disks.js) comes after the data disks; its column is the last of
-// vm-target-sizes.csv, so that the other columns keep their place.
-export const CAVEAT_TOPICS = [...NOTE_COLUMNS.slice(0, 6), 'Disk limits', ...NOTE_COLUMNS.slice(6)];
+// (0.9.8-beta, disks.js) comes after the data disks, and the placement notes after the
+// availability set; their columns are at the end of vm-target-sizes.csv, so that the other
+// columns keep their place.
+const AV_SET = NOTE_COLUMNS.indexOf('Availability set') + 1;
+// The topics whose "Check:" is a note only: it does not change the result group.
+const NOTE_ONLY_CHECKS = ['Disk limits', ...PLACEMENT_TOPICS];
+export const CAVEAT_TOPICS = [...NOTE_COLUMNS.slice(0, 6), 'Disk limits', ...NOTE_COLUMNS.slice(6, AV_SET), ...PLACEMENT_TOPICS, ...NOTE_COLUMNS.slice(AV_SET)];
 
 // The option a VM would most likely take: a burstable size for a burstable VM
 // (Microsoft recommends Bsv2 and Basv2 as the replacement, and it is a resize),
@@ -159,7 +166,9 @@ export function groupOf(m) {
             if (POOL_PATTERNS.includes(m.pattern)) return 'pool';
             const s = signals(m);
             // A disk "Check:" is a note only: it does not change the readiness (owner, 2026-11-20).
-            return s.actions.length || s.checks.some((c) => c.topic !== 'Disk limits') ? 'first' : 'ready';
+            // The same for a placement "Check:" (1.0.0): a list from an older query does not have
+            // the placement columns, and its VMs keep their readiness. The check still shows.
+            return s.actions.length || s.checks.some((c) => !NOTE_ONLY_CHECKS.includes(c.topic)) ? 'first' : 'ready';
         }
     }
 }
@@ -262,7 +271,9 @@ export const TARGET_COLUMNS = ['VM name', 'Region', 'Subscription ID', 'Resource
     // Added in 0.9.5-beta at the end: does the resize need the preview feature VMTempDiskResizePreview?
     'Preview feature',
     // Added in 0.9.8-beta at the end: the note when the new size lowers the disk ceiling of the VM.
-    'Disk limits'];
+    'Disk limits',
+    // Added in 1.0.0 at the end: the placement notes.
+    ...PLACEMENT_TOPICS];
 
 // The note column of each reason that blocks a series (extras.js, extraBlockers).
 const BLOCKER_TOPICS = { 'disk-encryption-present': 'Disk encryption', 'sap-needs-a-certified-size': 'SAP', 'unmanaged-os-disk': 'Unmanaged disks', 'ephemeral-os-disk': 'Ephemeral OS disk',
@@ -528,6 +539,21 @@ export function aboutText(p, list, sourceName, now = new Date()) {
         '  https://learn.microsoft.com/azure/virtual-machines/disks-performance',
         '  https://learn.microsoft.com/azure/virtual-machines/disk-bursting',
         '  https://learn.microsoft.com/azure/virtual-machines/disks-types',
+        '',
+        // Placement (1.0.0): extras.js, caveats.
+        'PLACEMENT',
+        '  The query gives four columns: "Dedicated host", "Host group", "Proximity placement group" and "Capacity reservation group".',
+        '  Each fact is a step in "Before the move", in the words of each way to move.',
+        '  A dedicated host runs only VMs of one size series. Every move changes the series, so the new size needs a host of its series.',
+        '  A capacity reservation is for one VM size. A resize needs a reservation for the new size in the group, or the VM must leave the group.',
+        '  It is possible that the data center of a proximity placement group does not have the new size. Then the move can fail.',
+        '  If the list does not have these columns, "To check" says so for each fact.',
+        '  These "Check:" notes never change the readiness of the VM.',
+        '  https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/overview',
+        '  https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/how-to',
+        '  https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview',
+        '  https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-modify',
+        '  https://learn.microsoft.com/azure/virtual-machines/co-location',
         '',
         'CAPACITY GROWTH RESTRICTIONS',
         ...capacityWords(capacity, now).map((l) => `  ${l}`),

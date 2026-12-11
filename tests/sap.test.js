@@ -28,7 +28,7 @@ const HEAD = COLUMNS.map((c) => c.name);
 const BASE = { 'Region': 'eastus2', 'Current size': 'Standard_D4s_v3', 'Generation': 'V2', 'OS': 'Windows', 'NIC count': '1', 'Data-disk count': '1', 'Security type': 'TrustedLaunch',
     'Image publisher': 'MicrosoftWindowsServer', 'Image offer': 'WindowsServer', 'Image SKU': '2022-datacenter-g2', 'Disk controller': 'SCSI', 'Accelerated NICs': '1', 'Primary NIC accelerated': 'Yes',
     'Azure Disk Encryption': 'No', 'Hibernation': 'No', 'Scale set': 'No', 'Azure Virtual Desktop': 'No', 'SAP': 'No', 'Unmanaged disks': 'No', 'Ephemeral OS disk': 'No', 'System-assigned identity': 'No',
-    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No' };
+    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No', 'Dedicated host': 'No', 'Host group': 'None', 'Proximity placement group': 'None', 'Capacity reservation group': 'None' };
 const cell = (v) => (/[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 function list(rows, head = HEAD) {
     return [head.join(','), ...rows.map((r) => head.map((h) => cell(String(h in r ? r[h] : BASE[h] ?? ''))).join(','))].join('\n') + '\n';
@@ -184,8 +184,8 @@ test('vm-summary.csv and vm-target-sizes.csv: "SAP sign" is the last column; "SA
     // 0.9.9-beta adds "What to do uses" after it, at the end of vm-summary.csv.
     assert.deepEqual(F.SUMMARY_COLUMNS.slice(-2), ['SAP sign', 'What to do uses']);
     // 0.9.5-beta adds "Preview feature" after it, at the end.
-    // 0.9.8-beta adds "Disk limits" after them, at the end.
-    assert.deepEqual(F.TARGET_COLUMNS.slice(-3, -1), ['SAP sign', 'Preview feature']);
+    // 0.9.8-beta adds "Disk limits" after them, at the end, and 1.0.0 the three placement notes.
+    assert.deepEqual(F.TARGET_COLUMNS.slice(-6, -4), ['SAP sign', 'Preview feature']);
     assert.deepEqual(F.SUMMARY_COLUMNS.slice(-4, -2), ['Vendor', 'Evidence'], 'the other columns keep their place');
     const p = run(list([
         { 'VM name': 'contoso-s1', 'SAP': 'Yes', 'SAP sign': EXT },
@@ -202,7 +202,7 @@ test('vm-summary.csv and vm-target-sizes.csv: "SAP sign" is the last column; "SA
     for (const n of ['contoso-s2', 'contoso-s3', 'contoso-s4', 'contoso-s5']) assert.deepEqual([v5(n)['SAP'], v5(n)['SAP sign']], ['', '']);
     const summary = F.summaryRows(p);
     assert.deepEqual(summary.map((r) => r['SAP sign']), [EXT, '', '', '', '']);
-    assert.ok(F.toCsv(F.TARGET_COLUMNS, target).split('\r\n')[0].endsWith('"Resource ID","SAP sign","Preview feature","Disk limits"'));
+    assert.ok(F.toCsv(F.TARGET_COLUMNS, target).split('\r\n')[0].endsWith('"Resource ID","SAP sign","Preview feature","Disk limits","Dedicated host","Capacity reservation","Proximity placement group"'));
 });
 
 test('about-these-results.txt: what the SAP note and "SAP sign" mean', () => {

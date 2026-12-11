@@ -1,8 +1,8 @@
 // The reason for each answer, in the customer's words. One sentence or two,
 // with the numbers that matter. Shown to the owner as one list (PLAN.md).
 
-import { mappingFor, sizeGeneration, sizeRetirement } from './lifecycle.js?v=0.9.10-beta';
-import { GUIDANCE, dateWords, namedLink, stageWords } from './words.js?v=0.9.10-beta';
+import { mappingFor, sizeGeneration, sizeRetirement } from './lifecycle.js?v=1.0.0';
+import { GUIDANCE, dateWords, namedLink, stageWords } from './words.js?v=1.0.0';
 
 const SERIES = { v5: 'v5', v6: 'v6', v7: 'v7', gen1Route: 'Generation 2', burstable: 'burstable' };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -20,7 +20,7 @@ export const REASONS = {
     // ---- Not in this tool (on purpose) ----
     // The Generation 1 to 2 row, by the OS of the image (0.9.7-beta, extras.js gen1Upgrade).
     // Microsoft Learn, "Upgrade Gen1 VMs to Trusted launch" (GUIDANCE.gen1Upgrade, updated
-    // 2026-09-24), in its terms. Some of its prerequisites that the list cannot show, each
+    // 2026-11-27), in its terms. Some of its prerequisites that the list cannot show, each
     // "if enabled": Azure Backup with the Enhanced policy ("can't be enabled for VMs
     // configured with Standard policy backup protection"), Windows OS volume encryption
     // such as BitLocker off before the upgrade, Azure Site Recovery off before the upgrade.

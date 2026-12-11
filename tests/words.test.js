@@ -44,7 +44,17 @@ const EXTRA_LISTS = [
     'VM name,Machine name,Current size,Generation\ncontoso-d1,contoso-d2,Standard_D2s_v3,V2\n',
     // A Windows VM on Burstable (the preview feature), Generation 2 and Generation 1; no OS; a pool (0.9.5-beta).
     'VM name,Current size,Generation,OS,System-assigned identity,Availability set,Azure Disk Encryption,Resource type,Managed by\ncontoso-w1,Standard_B2ms,V2,Windows,Yes,Yes,No,VM,None\ncontoso-w2,Standard_B2ms,V1,Windows,Yes,Yes,No,VM,None\n'
-        + 'contoso-w3,Standard_B2ms,V2,,Yes,Yes,No,VM,None\ncontoso-w4,Standard_B2ms,V2,Windows,Yes,Yes,Yes,VM,None\ncontoso-w5,Standard_B2ms,V2,,Yes,Yes,Yes,VM,None\ncontoso-w6,Standard_B2ms,V2,Windows,Yes,Yes,No,Scale set,None\n',
+        + 'contoso-w3,Standard_B2ms,V2,,Yes,Yes,No,VM,None\ncontoso-w4,Standard_B2ms,V2,Windows,Yes,Yes,Yes,VM,None\ncontoso-w5,Standard_B2ms,V2,,Yes,Yes,Yes,VM,None\ncontoso-w6,Standard_B2ms,V2,Windows,Yes,Yes,No,Scale set,None\n'
+        // A scale set with Azure Disk Encryption that moves to v5 (1.0.0): the pool words.
+        + 'contoso-w7,Standard_D4s_v3,V2,Windows,Yes,No,Yes,Scale set,None\n',
+    // Placement (1.0.0): a dedicated host, a capacity reservation group and a proximity
+    // placement group on a VM with two ways (v6), on v5 (AMD: no accelerated networking),
+    // in a scale set; with a hand-made Yes; and a list without the columns (checks).
+    'VM name,Current size,Generation,OS,Dedicated host,Host group,Proximity placement group,Capacity reservation group,Scale set,Resource type\n'
+    + 'contoso-pl1,Standard_D4s_v3,V2,Linux,Yes,/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso/providers/Microsoft.Compute/hostGroups/contoso-hg,/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso/providers/Microsoft.Compute/proximityPlacementGroups/contoso-ppg,/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso/providers/Microsoft.Compute/capacityReservationGroups/contoso-crg,No,VM\n'
+    + 'contoso-pl2,Standard_D4as_v4,V2,Linux,Yes,,Yes,Yes,No,VM\n'
+    + 'contoso-pl3,Standard_D4s_v3,V2,Linux,Yes,,None,Yes,Yes,Scale set\n',
+    'VM name,Current size,Generation,OS\ncontoso-pl4,Standard_D4s_v3,V2,Linux\n',
     // Each kind of SAP sign (0.9.4-beta).
     'VM name,Current size,Generation,OS,SAP,SAP sign\n'
     + 'contoso-sap-x1,Standard_D4s_v3,V2,Windows,Yes,Azure VM extension for SAP solutions (MonitorX64Windows)\n'

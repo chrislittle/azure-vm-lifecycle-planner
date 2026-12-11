@@ -1231,7 +1231,7 @@ test('no rebuild anywhere: no customer text recommends one, and the Rebuild colu
     }
     assert.ok(rows > 100, `${rows} rows with a size`);
     // 0.9.8-beta adds "Disk limits" after it, at the end.
-    assert.deepEqual(F.TARGET_COLUMNS.slice(-3, -1), ['SAP sign', 'Preview feature'], 'the new column at the end');
+    assert.deepEqual(F.TARGET_COLUMNS.slice(-6, -4), ['SAP sign', 'Preview feature'], 'the new column at the end');
     assert.ok(F.TARGET_COLUMNS.includes('Rebuild'), 'the column stays');
     // The page.
     assert.doesNotMatch(read('index.html').replace(/<head>[\s\S]*?<\/head>/, ''), /rebuild/i);
@@ -1732,7 +1732,7 @@ const LAYOUT_HEAD = COLUMNS.map((c) => c.name);
 const LAYOUT_BASE = { 'Region': 'eastus2', 'Current size': 'Standard_D4s_v3', 'Generation': 'V2', 'OS': 'Windows', 'NIC count': '1', 'Data-disk count': '1', 'Security type': 'TrustedLaunch',
     'Image publisher': 'MicrosoftWindowsServer', 'Image offer': 'WindowsServer', 'Image SKU': '2022-datacenter-g2', 'Disk controller': 'SCSI', 'Accelerated NICs': '1', 'Primary NIC accelerated': 'Yes',
     'Azure Disk Encryption': 'No', 'Hibernation': 'No', 'Scale set': 'No', 'Azure Virtual Desktop': 'No', 'SAP': 'No', 'Unmanaged disks': 'No', 'Ephemeral OS disk': 'No', 'System-assigned identity': 'No',
-    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No' };
+    'Availability set': 'No', 'Zone': '1', 'Resource type': 'VM', 'Managed by': 'None', 'SQL Server': 'No', 'SQL availability group': 'No', 'Shared disk': 'No', 'Dedicated host': 'No', 'Host group': 'None', 'Proximity placement group': 'None', 'Capacity reservation group': 'None' };
 const layoutCell = (v) => (/[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 const layoutList = (rows) => [LAYOUT_HEAD.join(','), ...rows.map((r) => LAYOUT_HEAD.map((h) => layoutCell(String(h in r ? r[h] : LAYOUT_BASE[h] ?? ''))).join(','))].join('\n') + '\n';
 const layoutOne = (row) => run(layoutList([{ 'VM name': 'contoso-l1', ...row }])).plan.machines[0];
@@ -1915,7 +1915,7 @@ function notesLost(p, whatToDo, cardNotes = () => []) {
                 .replace(/If you deploy a new VM in parallel[,:] (\w)/g, (_, c) => c.toUpperCase())
                 // The box of the change of the size says it: "The VM keeps its identity, disks and extensions."
                 .replace(/If you change the size of the current VM, the VM keeps its identity\./, '')
-                .replace(/If you change the size of the current VM: (\w)/g, (_, c) => c.toUpperCase());
+                .replace(/If you change the size of the current VM[,:] (\w)/g, (_, c) => c.toUpperCase());
             const missing = rest.split(/(?<=\.)\s+/).filter((s) => s && !parts.includes(s));
             if (!said || !parts.includes(said) || missing.length) lost.push(`${m.read.name}: ${note.topic}: ${note.text}`);
         }
@@ -2152,7 +2152,7 @@ test('review: the README and the about file say where the CSV files have each ki
 });
 
 // ---- 0.9.7-beta: is the Trusted launch upgrade open for the OS of a Generation 1 VM? ----
-// Microsoft Learn, "Upgrade Gen1 VMs to Trusted launch" (updated 2026-09-24).
+// Microsoft Learn, "Upgrade Gen1 VMs to Trusted launch" (updated 2026-11-27).
 
 const GEN1_PAGE = 'https://learn.microsoft.com/azure/virtual-machines/trusted-launch-existing-vm-gen-1';
 const IN_PLACE_PAGE = 'https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade';
@@ -2436,4 +2436,88 @@ test('Generation 1: the sample list has a Windows Server 2016 VM and a Debian VM
     assert.ok(about.includes('  On the page and in the report, the v6 and v7 boxes of a Generation 1 VM give one sentence about it.\r\n'));
     assert.doesNotMatch(about, /registration|aka\.ms/i);
     assert.ok(about.includes(`  ${GEN1_PAGE}\r\n`));
+});
+
+// ---- 1.0.0: Azure Disk Encryption on a pool or a scale set that moves to v5 ----
+// The pool or the service makes new VMs: the box says to change the size there, so the
+// note must not say "Use a resize". A single VM keeps the words of the resize.
+const ADE_RESIZE = '"Azure Disk Encryption" is Yes. Use a resize: a resize keeps Azure Disk Encryption. Microsoft retires Azure Disk Encryption on 15 September 2028, so also plan the move to encryption at host.';
+const ADE_POOL = '"Azure Disk Encryption" is Yes. Microsoft says that Azure Disk Encryption is not available on the v6 and v7 series. The new size is not in these series. Microsoft retires Azure Disk Encryption on 15 September 2028, so also plan the move to encryption at host.';
+
+test('Azure Disk Encryption: a pool and a scale set that move to v5 do not say "Use a resize"; a single VM does', async () => {
+    const { whatToDo } = await import('../js/details.js');
+    const ade = { 'Azure Disk Encryption': 'Yes' };
+    const rows = {
+        single: layoutOne(ade),
+        pooled: layoutOne({ ...ade, 'Azure Virtual Desktop': 'Yes', 'AVD host pool type': 'Pooled' }),
+        scaleSet: layoutOne({ ...ade, 'Scale set': 'Yes' }),
+        scaleSetType: layoutOne({ ...ade, 'Resource type': 'Scale set' }),
+    };
+    assert.deepEqual(Object.values(rows).map((m) => m.pattern), ['E', 'B', 'A', 'A'], 'the fixture: a single VM, a pooled host and two scale sets');
+    for (const [name, m] of Object.entries(rows)) {
+        const r = F.likelyRow(m);
+        assert.equal(r.series, 'v5', `${name}: Azure Disk Encryption moves to v5`);
+        const want = name === 'single' ? ADE_RESIZE : ADE_POOL;
+        assert.deepEqual([r.caveats['Disk encryption'].state, r.caveats['Disk encryption'].text], ['problem', want], name);
+        const steps = whatToDo(m, F.groupOf(m)).ways.flatMap((b) => [...b.steps, ...b.info]).filter((s) => s.topic === 'Disk encryption').map((s) => s.text);
+        assert.deepEqual(steps, [want], `${name}: the box has the note once`);
+        if (name !== 'single') {
+            assert.equal(F.groupOf(m), 'pool', name);
+            assert.doesNotMatch(want, /resize/i, name);
+        }
+    }
+    // The v6 and v7 rows keep their own words (no supported size), also in a pool.
+    for (const m of Object.values(rows)) for (const s of ['v6', 'v7']) assert.equal(rowOf(m, s).option.supported, false);
+    // Burstable in a scale set: the same pool words.
+    const b = run('VM name,Current size,Generation,OS,Azure Disk Encryption,Scale set\ncontoso-bs,Standard_B2s,V2,Linux,Yes,Yes\n').plan.machines[0];
+    assert.equal(rowOf(b, 'burstable').caveats['Disk encryption'].text, ADE_POOL);
+    assert.equal(rowOf(b, 'v5').caveats['Disk encryption'].text, ADE_POOL);
+    // The source: Microsoft's v6 and v7 plan page, watched and in the snapshot, says it in these terms.
+    const snapshot = JSON.parse(read('tools/source-snapshot.json'));
+    assert.ok(snapshot['v6-v7-plan'].facts.some((f) => f.includes("It's not available on the v6 or v7 series for either operating system, and it's scheduled for retirement on 15 September 2028.")));
+    // js/extras.js and PLAN.md say the page was read on 2026-12-11: the snapshot agrees.
+    assert.ok(snapshot['v6-v7-plan'].readUtc >= '2026-12-11', 'the read date of the v6 and v7 plan page');
+});
+
+test('Azure Disk Encryption: vm-summary.csv gives the pool words for a scale set and the resize words for a single VM', () => {
+    const list = layoutList([
+        { 'VM name': 'contoso-ade1', 'Azure Disk Encryption': 'Yes' },
+        { 'VM name': 'contoso-ade2', 'Azure Disk Encryption': 'Yes', 'Scale set': 'Yes' },
+        { 'VM name': 'contoso-ade3', 'Azure Disk Encryption': 'Yes', 'Azure Virtual Desktop': 'Yes', 'AVD host pool type': 'Pooled' },
+    ]);
+    const rows = F.summaryRows(run(list).plan);
+    const before = (name) => rows.find((r) => r['VM name'] === name)['Before the move'];
+    assert.ok(before('contoso-ade1').includes(`Disk encryption: ${ADE_RESIZE}`));
+    for (const name of ['contoso-ade2', 'contoso-ade3']) {
+        assert.ok(before(name).includes(`Disk encryption: ${ADE_POOL}`), name);
+        assert.doesNotMatch(before(name), /Use a resize/, name);
+    }
+});
+
+test('1.0.0: no beta words; the README says that the columns stay the same', async () => {
+    const version = (await import('../js/version.js')).default;
+    assert.match(version, /^\d+\.\d+\.\d+$/, 'a release version, not a beta');
+    const flat = read('README.md').replace(/\r?\n\s*/g, ' ');
+    assert.ok(flat.includes(`**Status:** version <!-- fact:version -->${version}<!-- /fact -->. The results are advice.`));
+    assert.ok(flat.includes('From version 1.0.0, the columns of the CSV files and the columns of the Resource Graph query stay the same.'));
+    // Nothing a customer sees or gets says beta: the README, the page, the query, and every
+    // file of the zip (the history in PLAN.md keeps it).
+    const { reportHtml } = await import('../js/report.js');
+    const { makeZip } = await import('../js/zip.js');
+    const t = new SizeTable(sizes.sizes);
+    const r = run(sample);
+    const files = [
+        { name: 'vm-summary.csv', text: F.toCsv(F.SUMMARY_COLUMNS, F.summaryRows(r.plan)) },
+        { name: 'vm-target-sizes.csv', text: F.toCsv(F.TARGET_COLUMNS, F.targetRows(r.plan, t, NOW)) },
+        { name: 'vm-not-checked.csv', text: F.toCsv(F.NOT_CHECKED_COLUMNS, F.notCheckedRows(r.plan, t, NOW)) },
+        { name: 'vm-lifecycle-report.html', text: reportHtml(r.plan, t, 'sample', NOW) },
+        { name: 'about-these-results.txt', text: F.aboutText(r.plan, r.list, 'sample', NOW) },
+    ];
+    // The zip, stored (no compression), so that its bytes show the text of each file.
+    const saved = globalThis.CompressionStream;
+    let zip;
+    try { globalThis.CompressionStream = undefined; zip = await makeZip(files, NOW); } finally { globalThis.CompressionStream = saved; }
+    const texts = [['README.md', read('README.md')], ['index.html', read('index.html')], ['query.kql', read('query.kql')], ['js/query.js', read('js/query.js')],
+        ...files.map((f) => [f.name, f.text]), ['zip', new TextDecoder().decode(zip)]];
+    for (const [name, text] of texts) assert.doesNotMatch(text, /beta/i, name);
 });

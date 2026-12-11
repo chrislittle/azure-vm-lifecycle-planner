@@ -7,8 +7,9 @@ A community tool. Not affiliated with or endorsed by Microsoft.
 
 **Open the tool:** https://chrislittle.github.io/azure-vm-lifecycle-planner/
 
-**Status:** beta (version <!-- fact:version -->0.9.10-beta<!-- /fact -->). The results are advice. They are not a check
-that a VM is ready to move.
+**Status:** version <!-- fact:version -->1.0.0<!-- /fact -->. The results are advice. They are not a check
+that a VM is ready to move. From version 1.0.0, the columns of the CSV files and the columns
+of the Resource Graph query stay the same.
 
 ## How to use it
 
@@ -224,6 +225,31 @@ For each VM:
     ([Managed disk bursting](https://learn.microsoft.com/azure/virtual-machines/disk-bursting)).
     Standard HDD and Standard SSD give "up to" values
     ([Azure managed disk types](https://learn.microsoft.com/azure/virtual-machines/disks-types)).
+- The placement of a VM (1.0.0). The query gives four columns: "Dedicated host", "Host
+  group", "Proximity placement group" and "Capacity reservation group". Each fact is a
+  step in "Before the move", in the words of each way to move:
+  - A dedicated host. A host runs only VMs of one size series. Every move changes the
+    series, so the new size needs a host of its series. The sizes and hardware types of
+    hosts are not the same in all regions
+    ([Overview of Azure Dedicated Hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/overview)).
+    To move a VM to another host, stop (deallocate) the VM first
+    ([Deploy Azure dedicated hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/how-to)).
+    A VM with accelerated networking can run on a dedicated host: a test on Azure created
+    and ran a v6 VM with accelerated networking on a v6 host (11 December 2026). The v6 and
+    v7 sizes stay available for a VM on a dedicated host.
+    The tool does not read the type of the host.
+  - A capacity reservation group. A capacity reservation is for one VM size
+    ([On-demand capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview)).
+    Before a resize, the group must have a reservation for the new size. If it does not,
+    create one, or remove the VM from the group
+    ([Modify a capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-modify)).
+  - A proximity placement group. It is possible that the data center of the group does
+    not have the new size. If it does not, the move can fail with the error
+    OverconstrainedAllocationRequest. Microsoft recommends that you use the intent of the group
+    ([Proximity placement groups](https://learn.microsoft.com/azure/virtual-machines/co-location)).
+  - A list without these columns (from an earlier query, or made by hand) gives a
+    "Check:" for each. As the note "Disk limits", these checks do not change the
+    readiness of a VM.
 - Network virtual appliances (NVAs). The tool finds them by their marketplace image.
   It uses the Microsoft list in the Azure Policy "Configure Marketplace Network Virtual
   Appliances (NVAs) to add a MANA support tag". Ask the
@@ -256,11 +282,11 @@ For each VM:
   appliance, they give the publisher ID as Azure gives it. The Microsoft list has no
   vendor names. For a managed application, they give the "Managed by" value, the name of
   the application, and the publisher ID and product of its Marketplace plan (columns
-  from the query of 0.9.0-beta and later). For the
+  from the query of 0.9.0 and later). For the
   other types, they give the columns that decided the type, for example "Managed by" is
   AKS, or "SQL availability group" is Yes.
 
-  For SAP, they also give the "SAP sign" column (from the query of 0.9.4-beta and later).
+  For SAP, they also give the "SAP sign" column (from the query of 0.9.4 and later).
   It tells you why "SAP" is Yes: the Azure VM extension for SAP solutions (the standard
   or the new version, with its type), an SAP licence type, or an SAP image. The SAP note
   shows only when "SAP" is Yes. A blank SAP value, or a value that this tool cannot read,
@@ -297,7 +323,7 @@ in Excel:
 |---|---|
 | vm-lifecycle-report.html | The report. Start with this file. It opens in any browser, also offline. To make a PDF, print it and select "Save as PDF". It has a summary, what to do for each result group, and the details of each VM that needs a move. The summary counts the VMs by workload type, region, resource group and generation. The summary has the table "Appliances by vendor": send each vendor the list of its VMs. |
 | vm-summary.csv | One row for each VM, to sort and filter in Excel. Near the end are the columns Vendor (the vendor of a storage or backup appliance, or the publisher ID of a network virtual appliance. For a managed application, it is the publisher ID of the Marketplace plan of the application, else of the purchase plan of the VM, when the list has one) and Evidence (the facts behind the workload type). They are empty for a standalone VM. Then the column SAP sign: the "SAP sign" value from your list, when "SAP" is Yes. The last column is What to do uses: the size that "What to do" uses, as on the page and in the report, for example "Burstable - Standard_B2ls_v2". The columns "Before the move", "Good to know" and "To check" give the notes of that size. "Suggested - Current stage" gives a v6 or v7 size and "Suggested - Extended stage" a v5 size, or why there is none. For a VM that needs no move, these three columns say "Not needed". |
-| vm-target-sizes.csv | One row for each VM and series, with the reasons and the notes. The SAP column has the SAP note. It is empty when "SAP" is not Yes. Near the end is the column SAP sign: the "SAP sign" value from your list, when "SAP" is Yes. Then the column Preview feature: Needed, Not needed or Not checked, for the preview feature VMTempDiskResizePreview. The last column is Disk limits: the note when the new size lowers the disk ceiling of the VM, or "Check:". The column Rebuild is No for every size. A row with no size has no facts of a target and only the note of its reason, for example the SAP note. A VM that a service manages has no notes, and a VM that needs no move has only the facts of the VM itself. A VM that the tool cannot read has one row for each series, each "Not checked". |
+| vm-target-sizes.csv | One row for each VM and series, with the reasons and the notes. The SAP column has the SAP note. It is empty when "SAP" is not Yes. Near the end is the column SAP sign: the "SAP sign" value from your list, when "SAP" is Yes. Then the column Preview feature: Needed, Not needed or Not checked, for the preview feature VMTempDiskResizePreview. Then the column Disk limits: the note when the new size lowers the disk ceiling of the VM, or "Check:". The last three columns are Dedicated host, Capacity reservation and Proximity placement group: the placement notes. The column Rebuild is No for every size. A row with no size has no facts of a target and only the note of its reason, for example the SAP note. A VM that a service manages has no notes, and a VM that needs no move has only the facts of the VM itself. A VM that the tool cannot read has one row for each series, each "Not checked". |
 | vm-not-checked.csv | The items that the tool cannot check, with the generation of each VM. The Generation column is new: it comes after Current size, so the columns after it move one place right. |
 | about-these-results.txt | The columns that the tool used, what a result means, and the sources. |
 
@@ -379,7 +405,14 @@ work in that open tab. (It does not load again while you are offline.)
   [Upgrade Gen1 VMs to Trusted launch](https://learn.microsoft.com/azure/virtual-machines/trusted-launch-existing-vm-gen-1)
   and, for Windows Server 2016, the page
   [In-place upgrade for VMs running Windows Server](https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade),
-  read on 13 November 2026.
+  read on 11 December 2026.
+- **Placement:** the Microsoft pages
+  [Overview of Azure Dedicated Hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/overview),
+  [Deploy Azure dedicated hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/how-to),
+  [On-demand capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview),
+  [Modify a capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-modify)
+  and [Proximity placement groups](https://learn.microsoft.com/azure/virtual-machines/co-location),
+  read on 11 December 2026.
 
 Each Monday, a GitHub workflow reads these Microsoft pages, the Azure size list, the
 NVA policy and the Marketplace catalog again, and compares them with the data in this

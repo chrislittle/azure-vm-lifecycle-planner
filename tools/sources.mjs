@@ -100,6 +100,15 @@ export const SOURCES = [
     // the in-place upgrade first.
     ['gen1-trusted-launch', 'Upgrade Gen1 VMs to Trusted launch', `${VM}/trusted-launch-existing-vm-gen-1`],
     ['windows-in-place-upgrade', 'In-place upgrade for VMs running Windows Server in Azure', `${VM}/windows-in-place-upgrade`],
+    // Placement (1.0.0): a dedicated host runs one size series and its type cannot change;
+    // a VM moves to another host only when it is stopped (deallocated); no accelerated
+    // networking on a dedicated host. A capacity reservation is for one size (the overview): a resize needs
+    // a reservation for the new size. A proximity placement group can lack a size: the intent.
+    ['dedicated-hosts', 'Overview of Azure Dedicated Hosts', `${VM}/dedicated-hosts/overview`],
+    ['dedicated-hosts-how-to', 'Deploy Azure dedicated hosts', `${VM}/dedicated-hosts/how-to`],
+    ['capacity-reservation-overview', 'On-demand capacity reservation', `${VM}/capacity-reservation-overview`],
+    ['capacity-reservation-modify', 'Modify a capacity reservation', `${VM}/capacity-reservation-modify`],
+    ['proximity-placement-groups', 'Proximity placement groups', `${VM}/co-location`],
 ].map(([id, name, url]) => ({ id, name, url }));
 
 const point = (n) => { try { return String.fromCodePoint(n); } catch { return ' '; } };
