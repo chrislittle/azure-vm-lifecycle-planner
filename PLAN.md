@@ -2285,12 +2285,22 @@ test build: its entry goes in this section.
   - Dedicated host: '"Dedicated host" is Yes. A host runs only VMs of one size series. The
     new size needs a host of its series. The sizes and hardware types of hosts are not the
     same in all regions.' Then "Deploy the new VM on that host." or "Stop (deallocate) the
-    VM first. Then move it to another host." When the new size needs accelerated networking: "Microsoft says that you cannot
-    create a VM with accelerated networking on a dedicated host. The new size needs
-    accelerated networking." Sources: `dedicated-hosts` ("as long as they are from the same
-    size series"; a different size or type needs a new host; "The sizes and hardware types
-    vary by region.") and `dedicated-hosts-how-to`
-    (reassign: "Stop\Deallocated"; no accelerated networking on a dedicated host).
+    VM first. Then move it to another host." Sources: `dedicated-hosts` ("as long as they
+    are from the same size series"; a different size or type needs a new host; "The sizes
+    and hardware types vary by region.") and `dedicated-hosts-how-to` (reassign:
+    "Stop\Deallocated").
+  - **Dedicated host and accelerated networking: the lab wins** (owner, 2026-12-11, as with
+    the preview feature of the temporary disk resize in 0.9.3-beta). The Limitations of
+    Microsoft's `dedicated-hosts-how-to` page say: "Users would not be able to create
+    VMs/VMSS with accelerated networking enabled on a dedicated host." Azure does not do
+    this (tested 2026-12-11): on a Dasv6 Type 1 host, a D2as_v6 VM with accelerated
+    networking on was created and ran, with the virtual function of its NIC in the guest; a
+    second VM with accelerated networking off ran too. A first build of 1.0.0 added that
+    sentence to the note when the new size needs accelerated networking; it is removed from
+    the page, the report, the CSV files, the about file and the README. The v6 and v7 sizes
+    stay available for a VM on a dedicated host, with the note "needs a host of its series".
+    The how-to page stays watched (the reassign step comes from it). A test keeps the
+    sentence out of every customer text.
   - Capacity reservation: '"Capacity reservation group" is <name>. A capacity reservation
     is for one VM size.' Then "Create a reservation for the new size to reserve capacity for
     the new VM." or "The group must have a reservation for the new size before the resize.
@@ -2308,8 +2318,6 @@ test build: its entry goes in this section.
   - The type of the host is not read: it needs a fourth join, every move changes the series
     (so every move needs a new host anyway), and the host types on Microsoft's retirement
     page (Dsv3 and Esv3 Type 1 and 2) retired on 30 June 2023.
-  - A conflict that the tool shows, not solves: a dedicated host and a new size that needs
-    accelerated networking. Both notes show; the owner decides if this is a team review.
   - Test build (2026-12-11, two subscriptions): one VM placed on a host, one in a proximity
     placement group, one in a capacity reservation group. The final query gave each its
     value; 18 other VMs No and None, every other column as before. The test VMs are on

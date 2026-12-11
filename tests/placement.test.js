@@ -44,7 +44,6 @@ const HOST = '"Dedicated host" is Yes. A host runs only VMs of one size series. 
 const HOST_NEW = `${HOST} Deploy the new VM on that host.`;
 const HOST_RESIZE = `${HOST} Stop (deallocate) the VM first. Then move it to another host.`;
 const HOST_BOTH = `${HOST} If you deploy a new VM in parallel, deploy the new VM on that host. If you change the size of the current VM, stop (deallocate) the VM first. Then move it to another host.`;
-const HOST_AN = ' Microsoft says that you cannot create a VM with accelerated networking on a dedicated host. The new size needs accelerated networking.';
 const CR = '"Capacity reservation group" is contoso-crg. A capacity reservation is for one VM size.';
 const CR_NEW = `${CR} Create a reservation for the new size to reserve capacity for the new VM.`;
 const CR_RESIZE = `${CR} The group must have a reservation for the new size before the resize. If it does not, create one, or remove the VM from the group.`;
@@ -77,36 +76,39 @@ test('placement: the four columns are read as Yes, No or not given', () => {
 test('placement: a dedicated host on v5 (a resize), on v6 (two ways) and in a pool', () => {
     const m = one({ 'Dedicated host': 'Yes', 'Host group': HG });
     // v5 keeps its words of a resize. Intel D v5 needs accelerated networking (Required on
-    // its Microsoft size page): Microsoft's limit for a dedicated host is added.
+    // its Microsoft size page). Owner, 2026-12-11, from a lab: a VM with accelerated
+    // networking runs on a dedicated host, so the note says nothing about it, and the size
+    // stays supported.
     assert.equal(rowOf(m, 'v5').option.acceleratedNetworking.required, true);
-    assert.deepEqual([rowOf(m, 'v5').caveats['Dedicated host'].state, rowOf(m, 'v5').caveats['Dedicated host'].text], ['problem', HOST_RESIZE + HOST_AN]);
+    assert.deepEqual([rowOf(m, 'v5').result, rowOf(m, 'v5').caveats['Dedicated host'].state, rowOf(m, 'v5').caveats['Dedicated host'].text], ['Supported', 'problem', HOST_RESIZE]);
     // Generation 1 on v6 or v7 is a new VM (as for the availability set). The tool gives v6 and
     // v7 no size for a Generation 1 VM today, so the words are checked on the rule itself.
     const g1 = caveats({ gen: 'V1', os: 'Linux', sourceSize: 'Standard_D4s_v3' }, { dedicatedHost: true },
         { option: 'v6', targetSize: 'Standard_D4s_v6', acceleratedNetworking: { required: false } })['Dedicated host'];
     assert.deepEqual([g1.text, g1.ways], [HOST_NEW, undefined]);
-    // AMD D v5 does not need it: no such sentence.
+    // AMD D v5 does not need accelerated networking: the same words.
     const amd = one({ 'Current size': 'Standard_D4as_v4', 'Dedicated host': 'Yes', 'Host group': HG });
     assert.equal(rowOf(amd, 'v5').option.acceleratedNetworking.required, false);
     assert.equal(rowOf(amd, 'v5').caveats['Dedicated host'].text, HOST_RESIZE);
-    // v6 needs accelerated networking too.
+    // v6 needs accelerated networking too, and stays supported with the same words.
     const six = rowOf(m, 'v6');
     assert.equal(six.option.acceleratedNetworking.required, true);
-    assert.equal(six.caveats['Dedicated host'].text, HOST_BOTH + HOST_AN);
-    assert.deepEqual(six.caveats['Dedicated host'].ways, { parallel: HOST_NEW + HOST_AN, resize: HOST_RESIZE + HOST_AN });
+    assert.equal(six.result, 'Supported');
+    assert.equal(six.caveats['Dedicated host'].text, HOST_BOTH);
+    assert.deepEqual(six.caveats['Dedicated host'].ways, { parallel: HOST_NEW, resize: HOST_RESIZE });
     // The boxes of What to do: each way its own words.
     const w = whatToDo(m, F.groupOf(m));
     assert.equal(F.likelyRow(m).series, 'v6');
     const step = (key) => w.ways.find((b) => b.key === key).steps.filter((s) => s.topic === 'Dedicated host').map((s) => s.text);
-    assert.deepEqual([step('parallel'), step('resize')], [[HOST_NEW + HOST_AN], [HOST_RESIZE + HOST_AN]]);
+    assert.deepEqual([step('parallel'), step('resize')], [[HOST_NEW], [HOST_RESIZE]]);
     assert.equal(F.groupOf(m), 'first', 'a step first: Ready with conditions');
     // A scale set makes new VMs: the words of a new VM on every series, never a resize.
     const s = one({ 'Dedicated host': 'Yes', 'Host group': HG, 'Scale set': 'Yes', 'Resource type': 'Scale set' });
-    assert.equal(rowOf(s, 'v5').caveats['Dedicated host'].text, HOST_NEW + HOST_AN);
-    assert.equal(rowOf(s, 'v6').caveats['Dedicated host'].text, HOST_NEW + HOST_AN);
+    assert.equal(rowOf(s, 'v5').caveats['Dedicated host'].text, HOST_NEW);
+    assert.equal(rowOf(s, 'v6').caveats['Dedicated host'].text, HOST_NEW);
     const ws = whatToDo(s, F.groupOf(s));
     assert.deepEqual(ws.ways.map((b) => b.key), ['pool']);
-    assert.deepEqual(ws.ways[0].steps.filter((x) => x.topic === 'Dedicated host').map((x) => x.text), [HOST_NEW + HOST_AN]);
+    assert.deepEqual(ws.ways[0].steps.filter((x) => x.topic === 'Dedicated host').map((x) => x.text), [HOST_NEW]);
 });
 
 test('placement: a capacity reservation group, on v5 and on v6', () => {
@@ -152,9 +154,9 @@ test('placement: the CSV files; vm-target-sizes.csv adds its three columns at th
     const p = run(list([{ 'VM name': 'contoso-p1', 'Dedicated host': 'Yes', 'Host group': HG, 'Proximity placement group': PPG, 'Capacity reservation group': CRG }]));
     assert.deepEqual(F.TARGET_COLUMNS.slice(-3), ['Dedicated host', 'Capacity reservation', 'Proximity placement group']);
     const t = F.targetRows(p, table, NOW).find((r) => r.Series === 'v5');
-    assert.deepEqual([t['Dedicated host'], t['Capacity reservation'], t['Proximity placement group']], [HOST_RESIZE + HOST_AN, CR_RESIZE, PG]);
+    assert.deepEqual([t['Dedicated host'], t['Capacity reservation'], t['Proximity placement group']], [HOST_RESIZE, CR_RESIZE, PG]);
     const s = F.summaryRows(p)[0]['Before the move'];
-    for (const x of [`Dedicated host: ${HOST_BOTH}${HOST_AN}`, `Capacity reservation: ${CR_BOTH}`, `Proximity placement group: ${PG}`]) assert.ok(s.includes(x), x);
+    for (const x of [`Dedicated host: ${HOST_BOTH}`, `Capacity reservation: ${CR_BOTH}`, `Proximity placement group: ${PG}`]) assert.ok(s.includes(x), x);
 });
 
 test('placement: the query gives the four columns, without a new join or mv-expand', () => {
@@ -185,7 +187,6 @@ test('placement: the Microsoft pages are watched, and the snapshot has the lines
     for (const id of ['dedicated-hosts', 'dedicated-hosts-how-to', 'capacity-reservation-modify', 'proximity-placement-groups']) assert.ok(SOURCES.some((s) => s.id === id), id);
     has('dedicated-hosts', 'Each host can host multiple VMs, of different sizes, as long as they are from the same size series.');
     has('dedicated-hosts', 'If you need a different size of type, you will need to create a new host.');
-    has('dedicated-hosts-how-to', 'Users would not be able to create VMs/VMSS with accelerated networking enabled on a dedicated host.');
     has('dedicated-hosts-how-to', 'the VM must first be Stop\\Deallocated');
     has('capacity-reservation-modify', "that group doesn't have a reservation for the target size");
     // A reservation is for one size; a group can have no zones, so the note does not say "zone".
@@ -214,4 +215,15 @@ test('placement: the about file has a PLACEMENT section, with the Microsoft page
         'https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview',
         'https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-modify',
         'https://learn.microsoft.com/azure/virtual-machines/co-location']) assert.ok(section.includes(s), s);
+});
+
+test('placement: no text says that a dedicated host cannot have accelerated networking (owner, 2026-12-11, from a lab)', () => {
+    // The page, the report, the CSV files and the about file. The how-to page stays watched.
+    const text = 'VM name,Current size,Generation,OS,Dedicated host,Host group,Primary NIC accelerated\ncontoso-dh,Standard_D4s_v3,V2,Linux,Yes,' + HG + ',Yes\n';
+    const p = run(text);
+    const all = [JSON.stringify(p.machines.map((m) => m.rows.map((r) => r.caveats))), F.toCsv(F.SUMMARY_COLUMNS, F.summaryRows(p)),
+        F.toCsv(F.TARGET_COLUMNS, F.targetRows(p, table, NOW)), F.aboutText(p, readList(text), 'test.csv', NOW), read('README.md'),
+        read('js/extras.js'), read('js/files.js'), read('js/words.js'), read('js/details.js')].join('\n');
+    assert.doesNotMatch(all, /accelerated networking (enabled )?on a dedicated host/i);
+    assert.ok(read('tools/sources.mjs').includes("'dedicated-hosts-how-to'"));
 });

@@ -515,16 +515,15 @@ export function caveats(vm, x, option, pool = false) {
     // they are from the same size series." "If you need a different size of type, you will
     // need to create a new host." "The sizes and hardware types vary by region." "Deploy
     // Azure dedicated hosts" (dedicated-hosts-how-to):
-    // to reassign a VM to a different host, "the VM must first be Stop\Deallocated", and
-    // "Users would not be able to create VMs/VMSS with accelerated networking enabled on a
-    // dedicated host." (both read 2026-12-11). Every move changes the size series, so every
+    // to reassign a VM to a different host, "the VM must first be Stop\Deallocated" (both
+    // read 2026-12-11). The how-to page also says that VMs with accelerated networking cannot
+    // be created on a dedicated host; a lab (owner, 2026-12-11) created and ran a v6 VM with
+    // accelerated networking on a v6 host, so the note does not say it. Every move changes the size series, so every
     // move needs a host of the new series. The host type (its hardware generation) is not in
     // the list: the query would need a fourth join to read it.
     if (x.dedicatedHost === true && hasTarget) {
         const base = `${said('Dedicated host')} A host runs only VMs of one size series. The new size needs a host of its series. The sizes and hardware types of hosts are not the same in all regions.`;
-        const an = option.acceleratedNetworking && option.acceleratedNetworking.required === true
-            ? ' Microsoft says that you cannot create a VM with accelerated networking on a dedicated host. The new size needs accelerated networking.' : '';
-        out['Dedicated host'] = placed(base, 'Deploy the new VM on that host.', 'Stop (deallocate) the VM first. Then move it to another host.', an);
+        out['Dedicated host'] = placed(base, 'Deploy the new VM on that host.', 'Stop (deallocate) the VM first. Then move it to another host.');
     } else out['Dedicated host'] = x.dedicatedHost === true ? none : x.dedicatedHost === false ? fine('Not on a dedicated host.') : check('Check: the list does not say if the VM is on a dedicated host.');
     // A capacity reservation group. Microsoft, "On-demand capacity reservation"
     // (capacity-reservation-overview): "Each reservation is for one virtual machine (VM)

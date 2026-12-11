@@ -545,7 +545,6 @@ export function aboutText(p, list, sourceName, now = new Date()) {
         '  The query gives four columns: "Dedicated host", "Host group", "Proximity placement group" and "Capacity reservation group".',
         '  Each fact is a step in "Before the move", in the words of each way to move.',
         '  A dedicated host runs only VMs of one size series. Every move changes the series, so the new size needs a host of its series.',
-        '  Microsoft says that you cannot create a VM with accelerated networking on a dedicated host.',
         '  A capacity reservation is for one VM size. A resize needs a reservation for the new size in the group, or the VM must leave the group.',
         '  It is possible that the data center of a proximity placement group does not have the new size. Then the move can fail.',
         '  If the list does not have these columns, "To check" says so for each fact.',

@@ -232,10 +232,11 @@ For each VM:
     series, so the new size needs a host of its series. The sizes and hardware types of
     hosts are not the same in all regions
     ([Overview of Azure Dedicated Hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/overview)).
-    To move a VM to another host, stop (deallocate) the VM first. Microsoft says that you
-    cannot create a VM with accelerated networking on a dedicated host. When the new size
-    needs accelerated networking, the note says so
+    To move a VM to another host, stop (deallocate) the VM first
     ([Deploy Azure dedicated hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/how-to)).
+    A VM with accelerated networking can run on a dedicated host: a test on Azure created
+    and ran a v6 VM with accelerated networking on a v6 host (11 December 2026). The v6 and
+    v7 sizes stay available for a VM on a dedicated host.
     The tool does not read the type of the host.
   - A capacity reservation group. A capacity reservation is for one VM size
     ([On-demand capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview)).
