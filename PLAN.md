@@ -2283,22 +2283,24 @@ test build: its entry goes in this section.
   v5 and Burstable a resize, a pool a new VM, v6 and v7 both (one box each), as the
   availability set note. The words:
   - Dedicated host: '"Dedicated host" is Yes. A host runs only VMs of one size series. The
-    new size needs a host of its series. If you do not have one, create one.' Then "Deploy
-    the new VM on that host." or "To move the VM to another host, stop (deallocate) the VM
-    first." When the new size needs accelerated networking: "Microsoft says that you cannot
+    new size needs a host of its series. The sizes and hardware types of hosts are not the
+    same in all regions.' Then "Deploy the new VM on that host." or "Stop (deallocate) the
+    VM first. Then move it to another host." When the new size needs accelerated networking: "Microsoft says that you cannot
     create a VM with accelerated networking on a dedicated host. The new size needs
     accelerated networking." Sources: `dedicated-hosts` ("as long as they are from the same
-    size series"; a different size or type needs a new host) and `dedicated-hosts-how-to`
+    size series"; a different size or type needs a new host; "The sizes and hardware types
+    vary by region.") and `dedicated-hosts-how-to`
     (reassign: "Stop\Deallocated"; no accelerated networking on a dedicated host).
   - Capacity reservation: '"Capacity reservation group" is <name>. A capacity reservation
-    is for one VM size, region and zone.' Then "To reserve capacity for the new VM, create a
-    reservation for the new size." or "Before the resize, the group must have a reservation
-    for the new size. If it does not, create one, or remove the VM from the group." Sources:
-    `retirements` ("ODCRs reserve capacity for a specific VM size, region, and zone.") and
-    `capacity-reservation-modify`.
+    is for one VM size.' Then "Create a reservation for the new size to reserve capacity for
+    the new VM." or "The group must have a reservation for the new size before the resize.
+    If it does not, create one, or remove the VM from the group." Sources:
+    `capacity-reservation-overview` ("Each reservation is for one virtual machine (VM)
+    size.") and `capacity-reservation-modify`. Review, 2026-12-11: not "region and zone": a
+    group can have no zones.
   - Proximity placement group, the same for each way: '"Proximity placement group" is
     <name>. It is possible that the data center of the group does not have the new size. If
-    it does not, the move fails with the error OverconstrainedAllocationRequest. Microsoft
+    it does not, the move can fail with the error OverconstrainedAllocationRequest. Microsoft
     recommends that you put the sizes in the intent of the group. To change the intent, stop
     (deallocate) all the VMs in the group first.' Source: `proximity-placement-groups`.
   - A list without the columns gives a "Check:" for each. As a disk "Check:", it does not
@@ -2317,22 +2319,20 @@ test build: its entry goes in this section.
     other rows get No and None. The template has the four columns.
   - Tests: `tests/placement.test.js` (each note, each way, a pool, Generation 1, AMD without
     accelerated networking, a list without the columns, the CSV columns, the query, the
-    sources). The STE check reads each case. 25 mutation checks, all caught.
+    sources, the about file). The STE check reads each case. 25 mutation checks, all caught.
+  - Review fixes (2026-12-11): the words above; with two ways, each step is a full sentence
+    after "If you deploy a new VM in parallel," or "If you change the size of the current
+    VM,"; "can fail" (Microsoft: "may fail"); a PLACEMENT section in
+    `about-these-results.txt` (the three facts, and that their "Check:" never changes the
+    readiness).
 
 ## Next
 
 - Before each release: `node tools/set-version.mjs <version>`, then check the screen
   widths (step 6) and the STE check of all customer text.
 - Refresh the size table and Microsoft's lists when the owner asks.
-- Agreed with the owner 2026-11-13. (Step 3, the disk limits, is in 0.9.8-beta.)
-  Owner, 2026-12-11: step 2 goes into 1.0.0, after a test build, before the release.
-  Built in 1.0.0 (see above).
-  - Step 2: three query fields. A dedicated host (properties.host.id,
-    properties.hostGroup.id): a host runs one size series; also the dedicated host type
-    retirements from Microsoft's retirement page. A capacity reservation group
-    (properties.capacityReservation.capacityReservationGroup.id): a reservation is for
-    one size. A proximity placement group (properties.proximityPlacementGroup.id). This
-    needs one test build; the owner sees the cost first.
+- From the peer signals agreed with the owner 2026-11-13, nothing is open: step 3 (the
+  disk limits) is in 0.9.8-beta and step 2 (placement) is in 1.0.0.
   - Dropped, because they do not change the decision: the MANA driver (Microsoft:
     without it, the network goes through the virtual switch), the power state,
     customer-managed keys, Spot and Azure Advisor.

@@ -40,16 +40,16 @@ const PPG = `${RG}/proximityPlacementGroups/contoso-ppg`;
 const CRG = `${RG}/capacityReservationGroups/contoso-crg`;
 
 // The words (owner reads them; STE; only what the cited Microsoft pages say).
-const HOST = '"Dedicated host" is Yes. A host runs only VMs of one size series. The new size needs a host of its series. If you do not have one, create one.';
+const HOST = '"Dedicated host" is Yes. A host runs only VMs of one size series. The new size needs a host of its series. The sizes and hardware types of hosts are not the same in all regions.';
 const HOST_NEW = `${HOST} Deploy the new VM on that host.`;
-const HOST_RESIZE = `${HOST} To move the VM to another host, stop (deallocate) the VM first.`;
-const HOST_BOTH = `${HOST} If you deploy a new VM in parallel: deploy the new VM on that host. If you change the size of the current VM: to move the VM to another host, stop (deallocate) the VM first.`;
+const HOST_RESIZE = `${HOST} Stop (deallocate) the VM first. Then move it to another host.`;
+const HOST_BOTH = `${HOST} If you deploy a new VM in parallel, deploy the new VM on that host. If you change the size of the current VM, stop (deallocate) the VM first. Then move it to another host.`;
 const HOST_AN = ' Microsoft says that you cannot create a VM with accelerated networking on a dedicated host. The new size needs accelerated networking.';
-const CR = '"Capacity reservation group" is contoso-crg. A capacity reservation is for one VM size, region and zone.';
-const CR_NEW = `${CR} To reserve capacity for the new VM, create a reservation for the new size.`;
-const CR_RESIZE = `${CR} Before the resize, the group must have a reservation for the new size. If it does not, create one, or remove the VM from the group.`;
-const CR_BOTH = `${CR} If you deploy a new VM in parallel: to reserve capacity for the new VM, create a reservation for the new size. If you change the size of the current VM: before the resize, the group must have a reservation for the new size. If it does not, create one, or remove the VM from the group.`;
-const PG = '"Proximity placement group" is contoso-ppg. It is possible that the data center of the group does not have the new size. If it does not, the move fails with the error OverconstrainedAllocationRequest. Microsoft recommends that you put the sizes in the intent of the group. To change the intent, stop (deallocate) all the VMs in the group first.';
+const CR = '"Capacity reservation group" is contoso-crg. A capacity reservation is for one VM size.';
+const CR_NEW = `${CR} Create a reservation for the new size to reserve capacity for the new VM.`;
+const CR_RESIZE = `${CR} The group must have a reservation for the new size before the resize. If it does not, create one, or remove the VM from the group.`;
+const CR_BOTH = `${CR} If you deploy a new VM in parallel, create a reservation for the new size to reserve capacity for the new VM. If you change the size of the current VM, the group must have a reservation for the new size before the resize. If it does not, create one, or remove the VM from the group.`;
+const PG = '"Proximity placement group" is contoso-ppg. It is possible that the data center of the group does not have the new size. If it does not, the move can fail with the error OverconstrainedAllocationRequest. Microsoft recommends that you put the sizes in the intent of the group. To change the intent, stop (deallocate) all the VMs in the group first.';
 const CHECKS = {
     'Dedicated host': 'Check: the list does not say if the VM is on a dedicated host.',
     'Capacity reservation': 'Check: the list does not say if the VM is in a capacity reservation group.',
@@ -188,7 +188,30 @@ test('placement: the Microsoft pages are watched, and the snapshot has the lines
     has('dedicated-hosts-how-to', 'Users would not be able to create VMs/VMSS with accelerated networking enabled on a dedicated host.');
     has('dedicated-hosts-how-to', 'the VM must first be Stop\\Deallocated');
     has('capacity-reservation-modify', "that group doesn't have a reservation for the target size");
-    has('retirements', 'ODCRs reserve capacity for a specific VM size, region, and zone.');
+    // A reservation is for one size; a group can have no zones, so the note does not say "zone".
+    assert.ok(SOURCES.some((x) => x.id === 'capacity-reservation-overview'));
+    has('capacity-reservation-overview', 'VM size: Each reservation is for one virtual machine (VM) size.');
+    has('dedicated-hosts', 'The sizes and hardware types vary by region.');
+    has('dedicated-hosts-how-to', 'The sizes and hardware types available for dedicated hosts vary by region.');
+    has('proximity-placement-groups', 'may fail if it');
     has('proximity-placement-groups', 'OverconstrainedAllocationRequest');
     has('proximity-placement-groups', 'after deallocating all of the VMs');
+});
+
+test('placement: the about file has a PLACEMENT section, with the Microsoft pages', () => {
+    const text = 'VM name,Current size,Generation,OS\ncontoso-pl1,Standard_D4s_v3,V2,Linux\n';
+    const about = F.aboutText(run(text), readList(text), 'test.csv', NOW);
+    assert.match(about, /\r\nPLACEMENT\r\n/);
+    const section = about.split('\r\nPLACEMENT\r\n')[1].split('\r\n\r\n')[0];
+    for (const s of ['The query gives four columns: "Dedicated host", "Host group", "Proximity placement group" and "Capacity reservation group".',
+        'A dedicated host runs only VMs of one size series. Every move changes the series, so the new size needs a host of its series.',
+        'A capacity reservation is for one VM size. A resize needs a reservation for the new size in the group, or the VM must leave the group.',
+        'It is possible that the data center of a proximity placement group does not have the new size. Then the move can fail.',
+        'If the list does not have these columns, "To check" says so for each fact.',
+        'These "Check:" notes never change the readiness of the VM.',
+        'https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/overview',
+        'https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/how-to',
+        'https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview',
+        'https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-modify',
+        'https://learn.microsoft.com/azure/virtual-machines/co-location']) assert.ok(section.includes(s), s);
 });

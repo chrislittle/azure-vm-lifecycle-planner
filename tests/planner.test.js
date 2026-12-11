@@ -1915,7 +1915,7 @@ function notesLost(p, whatToDo, cardNotes = () => []) {
                 .replace(/If you deploy a new VM in parallel[,:] (\w)/g, (_, c) => c.toUpperCase())
                 // The box of the change of the size says it: "The VM keeps its identity, disks and extensions."
                 .replace(/If you change the size of the current VM, the VM keeps its identity\./, '')
-                .replace(/If you change the size of the current VM: (\w)/g, (_, c) => c.toUpperCase());
+                .replace(/If you change the size of the current VM[,:] (\w)/g, (_, c) => c.toUpperCase());
             const missing = rest.split(/(?<=\.)\s+/).filter((s) => s && !parts.includes(s));
             if (!said || !parts.includes(said) || missing.length) lost.push(`${m.read.name}: ${note.topic}: ${note.text}`);
         }

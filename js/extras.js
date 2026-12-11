@@ -504,38 +504,40 @@ export function caveats(vm, x, option, pool = false) {
     const newVm = pool || (isNvme && !both);
     // base: the fact and what it means; parallel and resize: the step of each way; tail: a
     // sentence for both ways. The CSV text of a VM with two ways has each step after the words
-    // of its way, as the availability set.
+    // of its way, in full sentences: each step must read as a sentence after "If ..., ".
     const lower = (t) => `${t[0].toLowerCase()}${t.slice(1)}`;
     const placed = (base, parallel, resize, tail = '') => (both
-        ? withWays(problem(`${base} If you deploy a new VM in parallel: ${lower(parallel)} If you change the size of the current VM: ${lower(resize)}${tail}`),
+        ? withWays(problem(`${base} If you deploy a new VM in parallel, ${lower(parallel)} If you change the size of the current VM, ${lower(resize)}${tail}`),
             `${base} ${parallel}${tail}`, `${base} ${resize}${tail}`)
         : problem(`${base} ${newVm ? parallel : resize}${tail}`));
     // A dedicated host. Microsoft, "Overview of Azure Dedicated Hosts" (dedicated-hosts in
     // tools/sources.mjs): "Each host can host multiple VMs, of different sizes, as long as
     // they are from the same size series." "If you need a different size of type, you will
-    // need to create a new host." "Deploy Azure dedicated hosts" (dedicated-hosts-how-to):
+    // need to create a new host." "The sizes and hardware types vary by region." "Deploy
+    // Azure dedicated hosts" (dedicated-hosts-how-to):
     // to reassign a VM to a different host, "the VM must first be Stop\Deallocated", and
     // "Users would not be able to create VMs/VMSS with accelerated networking enabled on a
     // dedicated host." (both read 2026-12-11). Every move changes the size series, so every
     // move needs a host of the new series. The host type (its hardware generation) is not in
     // the list: the query would need a fourth join to read it.
     if (x.dedicatedHost === true && hasTarget) {
-        const base = `${said('Dedicated host')} A host runs only VMs of one size series. The new size needs a host of its series. If you do not have one, create one.`;
+        const base = `${said('Dedicated host')} A host runs only VMs of one size series. The new size needs a host of its series. The sizes and hardware types of hosts are not the same in all regions.`;
         const an = option.acceleratedNetworking && option.acceleratedNetworking.required === true
             ? ' Microsoft says that you cannot create a VM with accelerated networking on a dedicated host. The new size needs accelerated networking.' : '';
-        out['Dedicated host'] = placed(base, 'Deploy the new VM on that host.', 'To move the VM to another host, stop (deallocate) the VM first.', an);
+        out['Dedicated host'] = placed(base, 'Deploy the new VM on that host.', 'Stop (deallocate) the VM first. Then move it to another host.', an);
     } else out['Dedicated host'] = x.dedicatedHost === true ? none : x.dedicatedHost === false ? fine('Not on a dedicated host.') : check('Check: the list does not say if the VM is on a dedicated host.');
-    // A capacity reservation group. Microsoft, the retirements page (retirements): "ODCRs
-    // reserve capacity for a specific VM size, region, and zone." "Modify a capacity
+    // A capacity reservation group. Microsoft, "On-demand capacity reservation"
+    // (capacity-reservation-overview): "Each reservation is for one virtual machine (VM)
+    // size." A group can have no zones, so the note does not name the zone. "Modify a capacity
     // reservation in Azure" (capacity-reservation-modify): "You must do one of the following
     // options if the VM being resized is currently attached to a capacity reservation group
     // and that group doesn't have a reservation for the target size: Create a new reservation
     // for that size. Remove the VM from the reservation group before you resize." (read
     // 2026-12-11).
     if (x.capacityReservationGroup === true && hasTarget) {
-        const base = `${said('Capacity reservation group', x.capacityReservationGroupName || 'Yes')} A capacity reservation is for one VM size, region and zone.`;
-        out['Capacity reservation'] = placed(base, 'To reserve capacity for the new VM, create a reservation for the new size.',
-            'Before the resize, the group must have a reservation for the new size. If it does not, create one, or remove the VM from the group.');
+        const base = `${said('Capacity reservation group', x.capacityReservationGroupName || 'Yes')} A capacity reservation is for one VM size.`;
+        out['Capacity reservation'] = placed(base, 'Create a reservation for the new size to reserve capacity for the new VM.',
+            'The group must have a reservation for the new size before the resize. If it does not, create one, or remove the VM from the group.');
     } else out['Capacity reservation'] = x.capacityReservationGroup === true ? none : x.capacityReservationGroup === false ? fine('Not in a capacity reservation group.') : check('Check: the list does not say if the VM is in a capacity reservation group.');
     // A proximity placement group, the same for each way. Microsoft, "Proximity placement
     // groups" (proximity-placement-groups): "a second request for a different VM size, may
@@ -545,7 +547,7 @@ export function caveats(vm, x, option, pool = false) {
     // proximity placement groups." The intent "can be added/modified while updating a
     // proximity placement group after deallocating all of the VMs." (read 2026-12-11).
     out['Proximity placement group'] = x.proximityPlacementGroup === true
-        ? (hasTarget ? problem(`${said('Proximity placement group', x.proximityPlacementGroupName || 'Yes')} It is possible that the data center of the group does not have the new size. If it does not, the move fails with the error OverconstrainedAllocationRequest. Microsoft recommends that you put the sizes in the intent of the group. To change the intent, stop (deallocate) all the VMs in the group first.`) : none)
+        ? (hasTarget ? problem(`${said('Proximity placement group', x.proximityPlacementGroupName || 'Yes')} It is possible that the data center of the group does not have the new size. If it does not, the move can fail with the error OverconstrainedAllocationRequest. Microsoft recommends that you put the sizes in the intent of the group. To change the intent, stop (deallocate) all the VMs in the group first.`) : none)
         : x.proximityPlacementGroup === false ? fine('Not in a proximity placement group.') : check('Check: the list does not say if the VM is in a proximity placement group.');
 
     // Only on an appliance: on any other VM this note says nothing (owner, 2026-10-09).

@@ -229,19 +229,21 @@ For each VM:
   group", "Proximity placement group" and "Capacity reservation group". Each fact is a
   step in "Before the move", in the words of each way to move:
   - A dedicated host. A host runs only VMs of one size series. Every move changes the
-    series, so the new size needs a host of its series
+    series, so the new size needs a host of its series. The sizes and hardware types of
+    hosts are not the same in all regions
     ([Overview of Azure Dedicated Hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/overview)).
     To move a VM to another host, stop (deallocate) the VM first. Microsoft says that you
     cannot create a VM with accelerated networking on a dedicated host. When the new size
     needs accelerated networking, the note says so
     ([Deploy Azure dedicated hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/how-to)).
     The tool does not read the type of the host.
-  - A capacity reservation group. A capacity reservation is for one VM size, region and
-    zone. Before a resize, the group must have a reservation for the new size. If it does
-    not, create one, or remove the VM from the group
+  - A capacity reservation group. A capacity reservation is for one VM size
+    ([On-demand capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview)).
+    Before a resize, the group must have a reservation for the new size. If it does not,
+    create one, or remove the VM from the group
     ([Modify a capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-modify)).
   - A proximity placement group. It is possible that the data center of the group does
-    not have the new size. If it does not, the move fails with the error
+    not have the new size. If it does not, the move can fail with the error
     OverconstrainedAllocationRequest. Microsoft recommends that you use the intent of the group
     ([Proximity placement groups](https://learn.microsoft.com/azure/virtual-machines/co-location)).
   - A list without these columns (from an earlier query, or made by hand) gives a
@@ -406,6 +408,7 @@ work in that open tab. (It does not load again while you are offline.)
 - **Placement:** the Microsoft pages
   [Overview of Azure Dedicated Hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/overview),
   [Deploy Azure dedicated hosts](https://learn.microsoft.com/azure/virtual-machines/dedicated-hosts/how-to),
+  [On-demand capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-overview),
   [Modify a capacity reservation](https://learn.microsoft.com/azure/virtual-machines/capacity-reservation-modify)
   and [Proximity placement groups](https://learn.microsoft.com/azure/virtual-machines/co-location),
   read on 11 December 2026.
