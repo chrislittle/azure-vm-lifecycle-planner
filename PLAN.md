@@ -2267,6 +2267,11 @@ test build: its entry goes in this section.
   source line in the snapshot. The STE check reads the new note (a scale set row in its
   lists). The version is a release version, and the page, the report and the README do
   not say "beta". 12 mutation checks, all caught.
+- Review fixes: the query comment and the README name old versions without "-beta"
+  (0.9.0, 0.9.4, 0.9.8). The test reads the README, the page, the query and every file of
+  the zip, with nothing taken out first. The snapshot entry of the v6 and v7 plan page is
+  read again (2026-12-11, same lines), so the read date in `js/extras.js` agrees with it.
+  6 mutation checks, all caught.
 
 ## Next
 

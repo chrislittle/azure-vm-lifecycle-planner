@@ -236,7 +236,7 @@
   "v6-v7-plan": {
     "name": "v6 and v7 modernization plan",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/sizes-v6-v7-modernization-plan",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-11",
     "pageUpdatedUtc": "2026-09-26",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets",

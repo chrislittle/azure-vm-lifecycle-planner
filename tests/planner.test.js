@@ -2475,6 +2475,8 @@ test('Azure Disk Encryption: a pool and a scale set that move to v5 do not say "
     // The source: Microsoft's v6 and v7 plan page, watched and in the snapshot, says it in these terms.
     const snapshot = JSON.parse(read('tools/source-snapshot.json'));
     assert.ok(snapshot['v6-v7-plan'].facts.some((f) => f.includes("It's not available on the v6 or v7 series for either operating system, and it's scheduled for retirement on 15 September 2028.")));
+    // js/extras.js and PLAN.md say the page was read on 2026-12-11: the snapshot agrees.
+    assert.ok(snapshot['v6-v7-plan'].readUtc >= '2026-12-11', 'the read date of the v6 and v7 plan page');
 });
 
 test('Azure Disk Encryption: vm-summary.csv gives the pool words for a scale set and the resize words for a single VM', () => {
@@ -2498,10 +2500,24 @@ test('1.0.0: no beta words; the README says that the columns stay the same', asy
     const flat = read('README.md').replace(/\r?\n\s*/g, ' ');
     assert.ok(flat.includes(`**Status:** version <!-- fact:version -->${version}<!-- /fact -->. The results are advice.`));
     assert.ok(flat.includes('From version 1.0.0, the columns of the CSV files and the columns of the Resource Graph query stay the same.'));
-    // The page, the report and the README do not call the tool beta (the history in PLAN.md keeps it).
+    // Nothing a customer sees or gets says beta: the README, the page, the query, and every
+    // file of the zip (the history in PLAN.md keeps it).
     const { reportHtml } = await import('../js/report.js');
+    const { makeZip } = await import('../js/zip.js');
+    const t = new SizeTable(sizes.sizes);
     const r = run(sample);
-    for (const [name, text] of [['README.md', read('README.md').replace(/\d+\.\d+\.\d+-beta/g, '')], ['index.html', read('index.html')], ['report', reportHtml(r.plan, new SizeTable(sizes.sizes), 'sample', NOW)]]) {
-        assert.doesNotMatch(text, /\bbeta\b/i, name);
-    }
+    const files = [
+        { name: 'vm-summary.csv', text: F.toCsv(F.SUMMARY_COLUMNS, F.summaryRows(r.plan)) },
+        { name: 'vm-target-sizes.csv', text: F.toCsv(F.TARGET_COLUMNS, F.targetRows(r.plan, t, NOW)) },
+        { name: 'vm-not-checked.csv', text: F.toCsv(F.NOT_CHECKED_COLUMNS, F.notCheckedRows(r.plan, t, NOW)) },
+        { name: 'vm-lifecycle-report.html', text: reportHtml(r.plan, t, 'sample', NOW) },
+        { name: 'about-these-results.txt', text: F.aboutText(r.plan, r.list, 'sample', NOW) },
+    ];
+    // The zip, stored (no compression), so that its bytes show the text of each file.
+    const saved = globalThis.CompressionStream;
+    let zip;
+    try { globalThis.CompressionStream = undefined; zip = await makeZip(files, NOW); } finally { globalThis.CompressionStream = saved; }
+    const texts = [['README.md', read('README.md')], ['index.html', read('index.html')], ['query.kql', read('query.kql')], ['js/query.js', read('js/query.js')],
+        ...files.map((f) => [f.name, f.text]), ['zip', new TextDecoder().decode(zip)]];
+    for (const [name, text] of texts) assert.doesNotMatch(text, /beta/i, name);
 });

@@ -285,7 +285,7 @@ Resources
     ['Managed application'] = appName,
     ['Application plan publisher'] = appPlanPublisher,
     ['Application plan product'] = appPlanProduct,
-    // The managed disks (planner 0.9.8-beta): the disk types (all, and of the uncached disks), the IOPS and MBps that the
+    // The managed disks (planner 0.9.8): the disk types (all, and of the uncached disks), the IOPS and MBps that the
     // uncached and the cached disks can do in total, and each disk. A total is blank when a
     // disk of the VM gives no value or no caching setting, for unmanaged disks, and for a
     // scale set (its model has no disk values). 0 means no disk of that kind.

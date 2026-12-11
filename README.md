@@ -257,11 +257,11 @@ For each VM:
   appliance, they give the publisher ID as Azure gives it. The Microsoft list has no
   vendor names. For a managed application, they give the "Managed by" value, the name of
   the application, and the publisher ID and product of its Marketplace plan (columns
-  from the query of 0.9.0-beta and later). For the
+  from the query of 0.9.0 and later). For the
   other types, they give the columns that decided the type, for example "Managed by" is
   AKS, or "SQL availability group" is Yes.
 
-  For SAP, they also give the "SAP sign" column (from the query of 0.9.4-beta and later).
+  For SAP, they also give the "SAP sign" column (from the query of 0.9.4 and later).
   It tells you why "SAP" is Yes: the Azure VM extension for SAP solutions (the standard
   or the new version, with its type), an SAP licence type, or an SAP image. The SAP note
   shows only when "SAP" is Yes. A blank SAP value, or a value that this tool cannot read,
