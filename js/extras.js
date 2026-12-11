@@ -3,10 +3,10 @@
 // notes on every target - a problem, or "check" when the list
 // does not say. Unknown is never a pass.
 
-import storageImages from '../data/storage-appliance-images.js?v=0.9.10-beta';
-import nvaImages from '../data/nva-images.js?v=0.9.10-beta';
-import nvme from '../data/nvme-images.js?v=0.9.10-beta';
-import { readCount } from './planner.js?v=0.9.10-beta';
+import storageImages from '../data/storage-appliance-images.js?v=1.0.0';
+import nvaImages from '../data/nva-images.js?v=1.0.0';
+import nvme from '../data/nvme-images.js?v=1.0.0';
+import { readCount } from './planner.js?v=1.0.0';
 
 // Yes / No -> true / false; anything else (blank) -> null.
 export function readYesNo(text) {
@@ -240,7 +240,7 @@ export function imageSupportsNvme(publisher, offer, sku) {
 
 // Microsoft Learn, "Upgrade Gen1 VMs to Trusted launch"
 // (https://learn.microsoft.com/azure/virtual-machines/trusted-launch-existing-vm-gen-1,
-// updated 2026-09-24): "Trusted launch supported operating system (OS) version
+// updated 2026-11-27): "Trusted launch supported operating system (OS) version
 // (excluding Windows Server 2016, Debian, Azure Linux)". For Windows Server 2016 only,
 // the workaround is to update the guest OS to Windows Server 2019 or 2022. Linux: "only
 // supported for VMs created using supported OS images published in Azure Marketplace".
@@ -362,7 +362,13 @@ export function caveats(vm, x, option, pool = false) {
         // Microsoft: Azure Disk Encryption retires on 15 September 2028; the move to
         // encryption at host makes new disks and a new VM (disk-encryption-migrate page,
         // read 2026-10-10).
+        // A pool or a service (1.0.0, owner 2026-12-11): its box says to change the size in
+        // the service or the pool, so no "Use a resize". Microsoft's v6 and v7 modernization
+        // plan page (tools/sources.mjs, v6-v7-plan): "It's not available on the v6 or v7
+        // series for either operating system" (read 2026-12-11; the Azure Disk Encryption
+        // overview pages for Windows and Linux, updated 2026-07-15, say the same).
         : x.diskEncryption === true ? problem(`${said('Azure Disk Encryption')} ${isNvme ? 'v6 and v7 do not support Azure Disk Encryption. Move to encryption at host with the Microsoft migration steps. They make new disks and a new VM.'
+            : pool ? 'Microsoft says that Azure Disk Encryption is not available on the v6 and v7 series. The new size is not in these series. Microsoft retires Azure Disk Encryption on 15 September 2028, so also plan the move to encryption at host.'
             : 'Use a resize: a resize keeps Azure Disk Encryption. Microsoft retires Azure Disk Encryption on 15 September 2028, so also plan the move to encryption at host.'}`)
         : check('Check: the list does not say if the VM uses Azure Disk Encryption.');
 

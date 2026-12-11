@@ -1,7 +1,7 @@
 // The customer's words for every result (PLAN.md, "Words for a customer").
 // The logic works with plain labels; only this file says them to a customer.
 
-import { burstableSource } from './lifecycle.js?v=0.9.10-beta';
+import { burstableSource } from './lifecycle.js?v=1.0.0';
 
 // All customer text follows ASD-STE100 Simplified Technical English (owner,
 // 2026-10-09): short sentences, one idea in each, active voice, no contractions.
@@ -375,4 +375,4 @@ export const namedLink = (href) => `${LINK_NAMES[href]} (${href})`;
 // When this tool read the two Generation 1 pages for its words (0.9.7-beta), and the date of
 // each page then (its updated_at). The README gives the read date. A test ties the page dates
 // to tools/source-snapshot.json: when a page changes, read the words again and change these dates.
-export const GEN1_PAGES_READ = { readUtc: '2026-11-13', gen1Upgrade: '2026-09-24', inPlaceUpgrade: '2026-07-16' };
+export const GEN1_PAGES_READ = { readUtc: '2026-12-11', gen1Upgrade: '2026-11-27', inPlaceUpgrade: '2026-11-20' };

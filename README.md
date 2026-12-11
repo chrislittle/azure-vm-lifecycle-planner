@@ -7,8 +7,9 @@ A community tool. Not affiliated with or endorsed by Microsoft.
 
 **Open the tool:** https://chrislittle.github.io/azure-vm-lifecycle-planner/
 
-**Status:** beta (version <!-- fact:version -->0.9.10-beta<!-- /fact -->). The results are advice. They are not a check
-that a VM is ready to move.
+**Status:** version <!-- fact:version -->1.0.0<!-- /fact -->. The results are advice. They are not a check
+that a VM is ready to move. From version 1.0.0, the columns of the CSV files and the columns
+of the Resource Graph query stay the same.
 
 ## How to use it
 
@@ -379,7 +380,7 @@ work in that open tab. (It does not load again while you are offline.)
   [Upgrade Gen1 VMs to Trusted launch](https://learn.microsoft.com/azure/virtual-machines/trusted-launch-existing-vm-gen-1)
   and, for Windows Server 2016, the page
   [In-place upgrade for VMs running Windows Server](https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade),
-  read on 13 November 2026.
+  read on 11 December 2026.
 
 Each Monday, a GitHub workflow reads these Microsoft pages, the Azure size list, the
 NVA policy and the Marketplace catalog again, and compares them with the data in this

@@ -5,18 +5,18 @@
 //   vm-not-checked.csv      what the tool could not check
 //   about-these-results.txt the columns used, what a result means, where the data came from
 
-import sizes from '../data/sizes.js?v=0.9.10-beta';
-import endOfLife from '../data/end-of-life.js?v=0.9.10-beta';
-import capacity from '../data/capacity.js?v=0.9.10-beta';
-import nvme from '../data/nvme-images.js?v=0.9.10-beta';
-import ultra from '../data/premium-v2-ultra-limits.js?v=0.9.10-beta';
-import { capacityRestricted } from './planner.js?v=0.9.10-beta';
-import { optionReason, reasonFor } from './reasons.js?v=0.9.10-beta';
-import { MBPS_NOTE, GROUPS, GUIDANCE, NOT_FOUND, PATTERNS, POOL_PATTERNS, PROCESSOR_NOTE, poolAdvice, serviceManaged, answerWords, capacityWords, dateWords, datesWords, featureColumn, moveWords, rankWords, stageWords } from './words.js?v=0.9.10-beta';
-import { burstableSource, rankedSizes, sizeProcessor } from './lifecycle.js?v=0.9.10-beta';
-import { generationShown, workloadFound } from './evidence.js?v=0.9.10-beta';
-import { vmDiskNote } from './disks.js?v=0.9.10-beta';
-import { vmNotes } from './extras.js?v=0.9.10-beta';
+import sizes from '../data/sizes.js?v=1.0.0';
+import endOfLife from '../data/end-of-life.js?v=1.0.0';
+import capacity from '../data/capacity.js?v=1.0.0';
+import nvme from '../data/nvme-images.js?v=1.0.0';
+import ultra from '../data/premium-v2-ultra-limits.js?v=1.0.0';
+import { capacityRestricted } from './planner.js?v=1.0.0';
+import { optionReason, reasonFor } from './reasons.js?v=1.0.0';
+import { MBPS_NOTE, GROUPS, GUIDANCE, NOT_FOUND, PATTERNS, POOL_PATTERNS, PROCESSOR_NOTE, poolAdvice, serviceManaged, answerWords, capacityWords, dateWords, datesWords, featureColumn, moveWords, rankWords, stageWords } from './words.js?v=1.0.0';
+import { burstableSource, rankedSizes, sizeProcessor } from './lifecycle.js?v=1.0.0';
+import { generationShown, workloadFound } from './evidence.js?v=1.0.0';
+import { vmDiskNote } from './disks.js?v=1.0.0';
+import { vmNotes } from './extras.js?v=1.0.0';
 
 // The vendor of an appliance and the facts behind the workload type (evidence.js).
 function vendorAndEvidence(m) {

@@ -1,12 +1,12 @@
 // What to do for one VM, in words: the same for the page and the report.
 
-import { capacityRestricted } from './planner.js?v=0.9.10-beta';
-import { CAVEAT_TOPICS, allNotes, likelyRow, signals } from './files.js?v=0.9.10-beta';
-import { optionReason, reasonFor } from './reasons.js?v=0.9.10-beta';
-import { MBPS_NOTE, CHOOSE_WAY, FEATURE_WORDS_UNKNOWN, LINK_NAMES, ONE_WAY, PATTERNS, POOL_PATTERNS, TWO_WAYS, TWO_WAYS_USED, WAYS, fallbackWords, featureSteps, featureWords, poolAdvice, serviceManaged, stageWords, tempDiskPreview, twoWaysAsFor } from './words.js?v=0.9.10-beta';
-import { sizeFacts } from './lifecycle.js?v=0.9.10-beta';
-import { gibWords, sapClear, sapSignWords } from './extras.js?v=0.9.10-beta';
-import { diskTotals, diskWords } from './disks.js?v=0.9.10-beta';
+import { capacityRestricted } from './planner.js?v=1.0.0';
+import { CAVEAT_TOPICS, allNotes, likelyRow, signals } from './files.js?v=1.0.0';
+import { optionReason, reasonFor } from './reasons.js?v=1.0.0';
+import { MBPS_NOTE, CHOOSE_WAY, FEATURE_WORDS_UNKNOWN, LINK_NAMES, ONE_WAY, PATTERNS, POOL_PATTERNS, TWO_WAYS, TWO_WAYS_USED, WAYS, fallbackWords, featureSteps, featureWords, poolAdvice, serviceManaged, stageWords, tempDiskPreview, twoWaysAsFor } from './words.js?v=1.0.0';
+import { sizeFacts } from './lifecycle.js?v=1.0.0';
+import { gibWords, sapClear, sapSignWords } from './extras.js?v=1.0.0';
+import { diskTotals, diskWords } from './disks.js?v=1.0.0';
 
 // ---------------------------------------------------------------------------
 // The current size beside each new size (0.9.0-beta)

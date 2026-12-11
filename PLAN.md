@@ -1691,10 +1691,10 @@ and words change only: no result, group, size, reason code or note changes.
   stacking). The STE check reads every new word. 49 mutation checks, all caught (14 only
   after new tests; one condition that could never change an answer was removed).
   Review fixes: 5 new tests; 8 mutation checks, all caught (one only after a new test).
-- Not changed (needs the owner, it would change a CSV text): on a pool or a scale set
-  that moves to v5 with Azure Disk Encryption, the note says "Use a resize: a resize keeps
-  Azure Disk Encryption." In the box of the pool it shows as it is. No sample and no VM of
-  the 4,000-VM list has it.
+- Not changed then (it needed the owner, it changes a CSV text): on a pool or a scale set
+  that moves to v5 with Azure Disk Encryption, the note said "Use a resize: a resize keeps
+  Azure Disk Encryption." In the box of the pool it showed as it was. No sample and no VM
+  of the 4,000-VM list has it. Fixed in 1.0.0 (owner, 2026-12-11): see "1.0.0" below.
 
 ## 0.9.7-beta (2026-11-13): the Trusted launch upgrade by the OS of a Generation 1 VM
 
@@ -1712,15 +1712,17 @@ anything"): no text names it.
 
 - **The source:** Microsoft Learn, "Upgrade Gen1 VMs to Trusted launch"
   (https://learn.microsoft.com/azure/virtual-machines/trusted-launch-existing-vm-gen-1,
-  updated 2026-09-24, read 2026-11-13). Prerequisites: "Trusted launch supported operating
-  system (OS) version (excluding Windows Server 2016, Debian, Azure Linux)". Unsupported:
+  updated 2026-09-24, read 2026-11-13; read again 2026-12-11, updated 2026-11-27, same
+  lines). Prerequisites: "Trusted launch supported operating system (OS) version
+  (excluding Windows Server 2016, Debian, Azure Linux)". Unsupported:
   "Windows Server 2016, Azure Linux, Debian, and any other operating system not listed";
   "For Windows Server 2016 only, workaround is to update the Guest OS to Windows Server
   2019 or 2022" (the in-place upgrade page,
   https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade, updated
-  2026-07-16). Linux: "only supported for VMs created using supported OS images published
-  in Azure Marketplace". If enabled, Azure Backup must use the
-  Enhanced policy (the Standard policy blocks the upgrade), and Windows OS volume
+  2026-07-16; read again 2026-12-11, updated 2026-11-20, same lines: the page still gives
+  the in-place upgrade to Windows Server 2019 and 2022). Linux: "only supported for VMs
+  created using supported OS images published in Azure Marketplace". If enabled, Azure
+  Backup must use the Enhanced policy (the Standard policy blocks the upgrade), and Windows OS volume
   encryption such as BitLocker and Azure Site Recovery are off before the upgrade. The page
   lists more prerequisites (for example a Trusted launch supported size family). Both
   Learn pages are watched (`tools/sources.mjs`, now 35 pages) and in the snapshot (only
@@ -2226,12 +2228,53 @@ Three source-watch issues, cleared in one change. No customer text changed.
 - Tests: the new sizes read as their siblings; the Veeam appliance is a storage or backup
   appliance.
 
+## 1.0.0 (2026-12-11): no more beta
+
+Agreed with the owner 2026-10-17: 1.0 means that the columns of the CSV files and the
+columns of the Resource Graph query stay the same. The README says so under "Status" (STE).
+The page, the report and the README no longer call the tool beta; the history above keeps
+its beta version numbers. Owner, 2026-12-11: step 2 of "Next" (a dedicated host, a
+proximity placement group and a capacity reservation group) is also part of 1.0.0, after a
+test build: its entry goes in this section.
+
+- **The version** (`node tools/set-version.mjs 1.0.0`): every relative import, the page and
+  the README fact.
+- **Azure Disk Encryption on a pool, a scale set or a service that moves to v5 or Burstable**
+  (owner, 2026-12-11; the gap that 0.9.6-beta recorded). The box of such a VM says to change
+  the size in the service or the pool, so its note no longer says "Use a resize". It says:
+  "Microsoft says that Azure Disk Encryption is not available on the v6 and v7 series. The
+  new size is not in these series. Microsoft retires Azure Disk Encryption on 15 September
+  2028, so also plan the move to encryption at host." The source: Microsoft's v6 and v7
+  modernization plan page (watched as `v6-v7-plan`): "It's not available on the v6 or v7
+  series for either operating system" (read 2026-12-11). The Azure Disk Encryption overview
+  pages for Windows and Linux (updated 2026-07-15) say the same ("isn't available on Basic,
+  A-series VMs, v6 series VMs, v7 series VMs, or newer"). No Microsoft page says in words
+  that v5 supports it, so the note says only what the pages say. A single VM keeps "Use a
+  resize: a resize keeps Azure Disk Encryption." The v6 and v7 rows do not change. This
+  changes a CSV text (the note in "Before the move" of `vm-summary.csv` and in
+  `vm-target-sizes.csv`); no sample and no VM of the 4,000-VM list has it, so their output
+  does not change.
+- **The Generation 1 pages read again** (2026-12-11). Microsoft gave both pages a new
+  "updated" date: "In-place upgrade for VMs running Windows Server in Azure" 2026-11-20 (was
+  2026-07-16) and "Upgrade Gen1 VMs to Trusted launch" 2026-11-27 (was 2026-09-24). Every
+  line that the weekly check reads is the same, so the words of the tool do not change. The
+  in-place upgrade page still lists the upgrade to Windows Server 2019 and 2022, the
+  workaround for Windows Server 2016 that the Trusted launch page names. The snapshot
+  entries of the two pages, `GEN1_PAGES_READ` in `js/words.js` and the read date in the
+  README are new.
+- Tests: Azure Disk Encryption on a single VM, a pooled AVD host and two kinds of scale set
+  that move to v5 (the note, the box, `vm-summary.csv`), and a Burstable scale set; the
+  source line in the snapshot. The STE check reads the new note (a scale set row in its
+  lists). The version is a release version, and the page, the report and the README do
+  not say "beta". 12 mutation checks, all caught.
+
 ## Next
 
 - Before each release: `node tools/set-version.mjs <version>`, then check the screen
   widths (step 6) and the STE check of all customer text.
 - Refresh the size table and Microsoft's lists when the owner asks.
 - Agreed with the owner 2026-11-13, not built. (Step 3, the disk limits, is in 0.9.8-beta.)
+  Owner, 2026-12-11: step 2 goes into 1.0.0, after a test build, before the release.
   - Step 2: three query fields. A dedicated host (properties.host.id,
     properties.hostGroup.id): a host runs one size series; also the dedicated host type
     retirements from Microsoft's retirement page. A capacity reservation group
