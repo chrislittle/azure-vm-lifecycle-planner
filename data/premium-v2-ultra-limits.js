@@ -6,7 +6,7 @@
 // tools/source-snapshot.json: do not change it by hand.
 export default {
   "pages": [
-    {"id": "dsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-06", "sizes": {
+    {"id": "dsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128s_v6": {"iops": 266667, "mbps": 7935},
       "Standard_D16s_v6": {"iops": 33333, "mbps": 992},
       "Standard_D192s_v6": {"iops": 400400, "mbps": 12000},
@@ -18,7 +18,7 @@ export default {
       "Standard_D8s_v6": {"iops": 16667, "mbps": 496},
       "Standard_D96s_v6": {"iops": 200000, "mbps": 5953}
     }},
-    {"id": "ddsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/ddsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "ddsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/ddsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128ds_v6": {"iops": 266667, "mbps": 7935},
       "Standard_D16ds_v6": {"iops": 33333, "mbps": 992},
       "Standard_D192ds_v6": {"iops": 400400, "mbps": 12000},
@@ -30,7 +30,7 @@ export default {
       "Standard_D8ds_v6": {"iops": 16667, "mbps": 496},
       "Standard_D96ds_v6": {"iops": 200000, "mbps": 5953}
     }},
-    {"id": "dlsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dlsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dlsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dlsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128ls_v6": {"iops": 266667, "mbps": 7935},
       "Standard_D16ls_v6": {"iops": 33333, "mbps": 992},
       "Standard_D2ls_v6": {"iops": 4167, "mbps": 124},
@@ -41,7 +41,7 @@ export default {
       "Standard_D8ls_v6": {"iops": 16667, "mbps": 496},
       "Standard_D96ls_v6": {"iops": 200000, "mbps": 5953}
     }},
-    {"id": "dldsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dldsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dldsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dldsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128lds_v6": {"iops": 266667, "mbps": 7935},
       "Standard_D16lds_v6": {"iops": 33333, "mbps": 992},
       "Standard_D2lds_v6": {"iops": 4167, "mbps": 124},
@@ -52,7 +52,7 @@ export default {
       "Standard_D8lds_v6": {"iops": 16667, "mbps": 496},
       "Standard_D96lds_v6": {"iops": 200000, "mbps": 5953}
     }},
-    {"id": "dasv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dasv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-06", "sizes": {
+    {"id": "dasv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dasv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D16as_v6": {"iops": 30400, "mbps": 720},
       "Standard_D2as_v6": {"iops": 4000, "mbps": 90},
       "Standard_D32as_v6": {"iops": 57600, "mbps": 1440},
@@ -62,7 +62,7 @@ export default {
       "Standard_D8as_v6": {"iops": 15200, "mbps": 360},
       "Standard_D96as_v6": {"iops": 175000, "mbps": 4320}
     }},
-    {"id": "dadsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dadsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dadsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dadsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D16ads_v6": {"iops": 30400, "mbps": 720},
       "Standard_D2ads_v6": {"iops": 4000, "mbps": 90},
       "Standard_D32ads_v6": {"iops": 57600, "mbps": 1440},
@@ -72,7 +72,7 @@ export default {
       "Standard_D8ads_v6": {"iops": 15200, "mbps": 360},
       "Standard_D96ads_v6": {"iops": 175000, "mbps": 4320}
     }},
-    {"id": "dalsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dalsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dalsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dalsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D16als_v6": {"iops": 30400, "mbps": 720},
       "Standard_D2als_v6": {"iops": 4000, "mbps": 90},
       "Standard_D32als_v6": {"iops": 57600, "mbps": 1440},
@@ -82,7 +82,7 @@ export default {
       "Standard_D8als_v6": {"iops": 15200, "mbps": 360},
       "Standard_D96als_v6": {"iops": 175000, "mbps": 4320}
     }},
-    {"id": "daldsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/daldsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "daldsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/daldsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D16alds_v6": {"iops": 30400, "mbps": 720},
       "Standard_D2alds_v6": {"iops": 4000, "mbps": 90},
       "Standard_D32alds_v6": {"iops": 57600, "mbps": 1440},
@@ -92,7 +92,7 @@ export default {
       "Standard_D8alds_v6": {"iops": 15200, "mbps": 360},
       "Standard_D96alds_v6": {"iops": 175000, "mbps": 4320}
     }},
-    {"id": "esv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/esv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-06", "sizes": {
+    {"id": "esv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/esv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_E128s_v6": {"iops": 266667, "mbps": 7935},
       "Standard_E16s_v6": {"iops": 33333, "mbps": 992},
       "Standard_E192is_v6": {"iops": 400000, "mbps": 12000},
@@ -105,7 +105,7 @@ export default {
       "Standard_E8s_v6": {"iops": 16667, "mbps": 496},
       "Standard_E96s_v6": {"iops": 200000, "mbps": 5953}
     }},
-    {"id": "edsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/edsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "edsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/edsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_E128ds_v6": {"iops": 266667, "mbps": 7935},
       "Standard_E16ds_v6": {"iops": 33333, "mbps": 992},
       "Standard_E192ids_v6": {"iops": 400000, "mbps": 12000},
@@ -118,7 +118,7 @@ export default {
       "Standard_E8ds_v6": {"iops": 16667, "mbps": 496},
       "Standard_E96ds_v6": {"iops": 200000, "mbps": 5953}
     }},
-    {"id": "easv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/easv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-06", "sizes": {
+    {"id": "easv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/easv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_E16as_v6": {"iops": 30400, "mbps": 720},
       "Standard_E20as_v6": {"iops": 38000, "mbps": 900},
       "Standard_E2as_v6": {"iops": 4000, "mbps": 90},
@@ -129,7 +129,7 @@ export default {
       "Standard_E8as_v6": {"iops": 15200, "mbps": 360},
       "Standard_E96as_v6": {"iops": 175000, "mbps": 4320}
     }},
-    {"id": "eadsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/eadsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "eadsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/eadsv6-series", "updatedUtc": "2026-10-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_E16ads_v6": {"iops": 30400, "mbps": 720},
       "Standard_E20ads_v6": {"iops": 38000, "mbps": 900},
       "Standard_E2ads_v6": {"iops": 4000, "mbps": 90},
@@ -140,7 +140,7 @@ export default {
       "Standard_E8ads_v6": {"iops": 15200, "mbps": 360},
       "Standard_E96ads_v6": {"iops": 175000, "mbps": 4320}
     }},
-    {"id": "ebsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "updatedUtc": "2026-11-17", "readUtc": "2026-11-20", "sizes": {
+    {"id": "ebsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/ebsv6-series", "updatedUtc": "2026-11-17", "readUtc": "2026-12-21", "sizes": {
       "Standard_E128bs_v6": {"iops": 500000, "mbps": 12000},
       "Standard_E16bs_v6": {"iops": 97240, "mbps": 2530},
       "Standard_E192ibs_v6": {"iops": 800000, "mbps": 12500},
@@ -152,7 +152,7 @@ export default {
       "Standard_E8bs_v6": {"iops": 48620, "mbps": 1320},
       "Standard_E96bs_v6": {"iops": 429000, "mbps": 9900}
     }},
-    {"id": "ebdsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/ebdsv6-series", "updatedUtc": "2026-11-17", "readUtc": "2026-11-20", "sizes": {
+    {"id": "ebdsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/ebdsv6-series", "updatedUtc": "2026-12-09", "readUtc": "2026-12-21", "sizes": {
       "Standard_E128bds_v6": {"iops": 500000, "mbps": 12000},
       "Standard_E16bds_v6": {"iops": 97240, "mbps": 2530},
       "Standard_E192ibds_v6": {"iops": 800000, "mbps": 12500},
@@ -164,7 +164,7 @@ export default {
       "Standard_E8bds_v6": {"iops": 48620, "mbps": 1320},
       "Standard_E96bds_v6": {"iops": 429000, "mbps": 9900}
     }},
-    {"id": "falsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/compute-optimized/falsv6-series", "updatedUtc": "2026-07-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "falsv6", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/compute-optimized/falsv6-series", "updatedUtc": "2026-07-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_F16als_v6": {"iops": 60800, "mbps": 720},
       "Standard_F2als_v6": {"iops": 8000, "mbps": 90},
       "Standard_F32als_v6": {"iops": 115200, "mbps": 1440},
@@ -173,7 +173,7 @@ export default {
       "Standard_F64als_v6": {"iops": 230400, "mbps": 2880},
       "Standard_F8als_v6": {"iops": 30400, "mbps": 360}
     }},
-    {"id": "dsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128s_v7": {"iops": 320000, "mbps": 8640},
       "Standard_D16s_v7": {"iops": 40000, "mbps": 1080},
       "Standard_D192s_v7": {"iops": 480000, "mbps": 13140},
@@ -187,7 +187,7 @@ export default {
       "Standard_D8s_v7": {"iops": 20000, "mbps": 540},
       "Standard_D96s_v7": {"iops": 240000, "mbps": 6570}
     }},
-    {"id": "ddsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/ddsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-11-20", "sizes": {
+    {"id": "ddsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/ddsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128ds_v7": {"iops": 320000, "mbps": 8640},
       "Standard_D16ds_v7": {"iops": 40000, "mbps": 1080},
       "Standard_D192ds_v7": {"iops": 480000, "mbps": 13140},
@@ -201,7 +201,7 @@ export default {
       "Standard_D8ds_v7": {"iops": 20000, "mbps": 540},
       "Standard_D96ds_v7": {"iops": 240000, "mbps": 6570}
     }},
-    {"id": "dlsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dlsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dlsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dlsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128ls_v7": {"iops": 320000, "mbps": 8640},
       "Standard_D16ls_v7": {"iops": 40000, "mbps": 1080},
       "Standard_D192ls_v7": {"iops": 480000, "mbps": 13140},
@@ -214,7 +214,7 @@ export default {
       "Standard_D8ls_v7": {"iops": 20000, "mbps": 540},
       "Standard_D96ls_v7": {"iops": 240000, "mbps": 6570}
     }},
-    {"id": "dldsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dldsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dldsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dldsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128lds_v7": {"iops": 320000, "mbps": 8640},
       "Standard_D16lds_v7": {"iops": 40000, "mbps": 1080},
       "Standard_D192lds_v7": {"iops": 480000, "mbps": 12960},
@@ -227,7 +227,7 @@ export default {
       "Standard_D8lds_v7": {"iops": 20000, "mbps": 540},
       "Standard_D96lds_v7": {"iops": 240000, "mbps": 6480}
     }},
-    {"id": "dasv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dasv7-series", "updatedUtc": "2026-07-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dasv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dasv7-series", "updatedUtc": "2026-07-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128as_v7": {"iops": 281600, "mbps": 8764},
       "Standard_D160as_v7": {"iops": 310000, "mbps": 10356},
       "Standard_D16as_v7": {"iops": 35200, "mbps": 1095},
@@ -239,7 +239,7 @@ export default {
       "Standard_D8as_v7": {"iops": 17600, "mbps": 547},
       "Standard_D96as_v7": {"iops": 211200, "mbps": 6573}
     }},
-    {"id": "dadsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dadsv7-series", "updatedUtc": "2026-09-17", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dadsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dadsv7-series", "updatedUtc": "2026-09-17", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128ads_v7": {"iops": 281600, "mbps": 8764},
       "Standard_D160ads_v7": {"iops": 310000, "mbps": 10356},
       "Standard_D16ads_v7": {"iops": 35200, "mbps": 1095},
@@ -251,7 +251,7 @@ export default {
       "Standard_D8ads_v7": {"iops": 17600, "mbps": 547},
       "Standard_D96ads_v7": {"iops": 211200, "mbps": 6573}
     }},
-    {"id": "dalsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dalsv7-series", "updatedUtc": "2026-07-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "dalsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dalsv7-series", "updatedUtc": "2026-07-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128als_v7": {"iops": 281600, "mbps": 8764},
       "Standard_D160als_v7": {"iops": 310000, "mbps": 10356},
       "Standard_D16als_v7": {"iops": 35200, "mbps": 1095},
@@ -263,7 +263,7 @@ export default {
       "Standard_D8als_v7": {"iops": 17600, "mbps": 547},
       "Standard_D96als_v7": {"iops": 211200, "mbps": 6573}
     }},
-    {"id": "daldsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/daldsv7-series", "updatedUtc": "2026-09-17", "readUtc": "2026-11-20", "sizes": {
+    {"id": "daldsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/daldsv7-series", "updatedUtc": "2026-09-17", "readUtc": "2026-12-21", "sizes": {
       "Standard_D128alds_v7": {"iops": 281600, "mbps": 8764},
       "Standard_D160alds_v7": {"iops": 310000, "mbps": 10356},
       "Standard_D16alds_v7": {"iops": 35200, "mbps": 1095},
@@ -275,7 +275,7 @@ export default {
       "Standard_D8alds_v7": {"iops": 17600, "mbps": 547},
       "Standard_D96alds_v7": {"iops": 211200, "mbps": 6573}
     }},
-    {"id": "esv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/esv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-11-20", "sizes": {
+    {"id": "esv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/esv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-12-21", "sizes": {
       "Standard_E128s_v7": {"iops": 320000, "mbps": 8640},
       "Standard_E16s_v7": {"iops": 40000, "mbps": 1080},
       "Standard_E192s_v7": {"iops": 480000, "mbps": 13140},
@@ -290,7 +290,7 @@ export default {
       "Standard_E8s_v7": {"iops": 20000, "mbps": 540},
       "Standard_E96s_v7": {"iops": 240000, "mbps": 6570}
     }},
-    {"id": "edsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/edsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-11-20", "sizes": {
+    {"id": "edsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/edsv7-series", "updatedUtc": "2026-08-24", "readUtc": "2026-12-21", "sizes": {
       "Standard_E128ds_v7": {"iops": 320000, "mbps": 8640},
       "Standard_E16ds_v7": {"iops": 40000, "mbps": 1080},
       "Standard_E192ds_v7": {"iops": 480000, "mbps": 13140},
@@ -305,7 +305,7 @@ export default {
       "Standard_E8ds_v7": {"iops": 20000, "mbps": 540},
       "Standard_E96ds_v7": {"iops": 240000, "mbps": 6570}
     }},
-    {"id": "easv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/easv7-series", "updatedUtc": "2026-04-02", "readUtc": "2026-11-20", "sizes": {
+    {"id": "easv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/easv7-series", "updatedUtc": "2026-04-02", "readUtc": "2026-12-21", "sizes": {
       "Standard_E128as_v7": {"iops": 281600, "mbps": 8764},
       "Standard_E160as_v7": {"iops": 310000, "mbps": 10356},
       "Standard_E16as_v7": {"iops": 35200, "mbps": 1095},
@@ -317,7 +317,7 @@ export default {
       "Standard_E8as_v7": {"iops": 17600, "mbps": 547},
       "Standard_E96as_v7": {"iops": 211200, "mbps": 6573}
     }},
-    {"id": "eadsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/eadsv7-series", "updatedUtc": "2026-04-13", "readUtc": "2026-11-20", "sizes": {
+    {"id": "eadsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/memory-optimized/eadsv7-series", "updatedUtc": "2026-04-13", "readUtc": "2026-12-21", "sizes": {
       "Standard_E128ads_v7": {"iops": 281600, "mbps": 8764},
       "Standard_E160ads_v7": {"iops": 310000, "mbps": 10356},
       "Standard_E16ads_v7": {"iops": 35200, "mbps": 1095},
@@ -329,7 +329,7 @@ export default {
       "Standard_E8ads_v7": {"iops": 17600, "mbps": 547},
       "Standard_E96ads_v7": {"iops": 211200, "mbps": 6573}
     }},
-    {"id": "falsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/compute-optimized/falsv7-series", "updatedUtc": "2026-07-27", "readUtc": "2026-11-20", "sizes": {
+    {"id": "falsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/compute-optimized/falsv7-series", "updatedUtc": "2026-07-27", "readUtc": "2026-12-21", "sizes": {
       "Standard_F16als_v7": {"iops": 70400, "mbps": 2191},
       "Standard_F1als_v7": {"iops": 4400, "mbps": 136},
       "Standard_F2als_v7": {"iops": 8800, "mbps": 273},
@@ -340,7 +340,7 @@ export default {
       "Standard_F80als_v7": {"iops": 310000, "mbps": 10356},
       "Standard_F8als_v7": {"iops": 35200, "mbps": 1095}
     }},
-    {"id": "faldsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/compute-optimized/faldsv7-series", "updatedUtc": "2026-09-17", "readUtc": "2026-11-20", "sizes": {
+    {"id": "faldsv7", "url": "https://learn.microsoft.com/azure/virtual-machines/sizes/compute-optimized/faldsv7-series", "updatedUtc": "2026-09-17", "readUtc": "2026-12-21", "sizes": {
       "Standard_F16alds_v7": {"iops": 70400, "mbps": 2191},
       "Standard_F1alds_v7": {"iops": 4400, "mbps": 136},
       "Standard_F2alds_v7": {"iops": 8800, "mbps": 273},

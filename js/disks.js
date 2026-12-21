@@ -19,7 +19,7 @@
 // Unknown is never a pass and never a fail: a value that the list does not give is no
 // "lower" note, only a "Check:" where the new size allows less than the current size.
 
-import { sizeFacts } from './lifecycle.js?v=1.0.0';
+import { sizeFacts } from './lifecycle.js?v=1.0.1';
 
 const GROUPS = ['uncached', 'cached'];
 const VALUES = ['iops', 'mbps'];

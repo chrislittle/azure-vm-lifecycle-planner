@@ -7,7 +7,7 @@ A community tool. Not affiliated with or endorsed by Microsoft.
 
 **Open the tool:** https://chrislittle.github.io/azure-vm-lifecycle-planner/
 
-**Status:** version <!-- fact:version -->1.0.0<!-- /fact -->. The results are advice. They are not a check
+**Status:** version <!-- fact:version -->1.0.1<!-- /fact -->. The results are advice. They are not a check
 that a VM is ready to move. From version 1.0.0, the columns of the CSV files and the columns
 of the Resource Graph query stay the same.
 
@@ -367,7 +367,7 @@ work in that open tab. (It does not load again while you are offline.)
 
 ## Sources
 
-- **Size facts:** a table of <!-- fact:sizes -->1,622 Azure VM sizes, read from Azure on 8 December 2026<!-- /fact -->
+- **Size facts:** a table of <!-- fact:sizes -->1,622 Azure VM sizes, read from Azure on 21 December 2026<!-- /fact -->
   ([data/sizes.js](data/sizes.js)). The page does not connect to Azure.
 - **Lifecycle stages and retirement dates:** the Microsoft
   [lifecycle overview](https://learn.microsoft.com/azure/virtual-machines/sizes/lifecycle/lifecycle-overview),
@@ -392,7 +392,7 @@ work in that open tab. (It does not load again while you are offline.)
   changed on 27 October 2026). The AMD v5 sizes and the v7 sizes support it.
 - **Disk limits:** the uncached and cached disk limits of each size come from the size
   table (Azure gives the throughput in bytes per second). The separate limit for Premium
-  SSD v2 and Ultra Disk comes from <!-- fact:disk-limits-read -->29 Microsoft size pages of v6 and v7 series, read on 6 and 20 November 2026<!-- /fact -->
+  SSD v2 and Ultra Disk comes from <!-- fact:disk-limits-read -->29 Microsoft size pages of v6 and v7 series, read on 21 December 2026<!-- /fact -->
   ([data/premium-v2-ultra-limits.js](data/premium-v2-ultra-limits.js)), for example
   [Dsv6](https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dsv6-series).
   A size with constrained vCPUs keeps the disk limits of its base size

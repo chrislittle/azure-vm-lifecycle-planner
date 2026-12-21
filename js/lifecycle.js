@@ -8,9 +8,9 @@
 //   - Size names are compared ignoring case, as Azure does, except where a rule
 //     says otherwise (family letters, which are capitals).
 
-import families from '../data/families.js?v=1.0.0';
-import seriesRules from '../data/series-rules.js?v=1.0.0';
-import ultraLimits from '../data/premium-v2-ultra-limits.js?v=1.0.0';
+import families from '../data/families.js?v=1.0.1';
+import seriesRules from '../data/series-rules.js?v=1.0.1';
+import ultraLimits from '../data/premium-v2-ultra-limits.js?v=1.0.1';
 
 // ---------------------------------------------------------------------------
 // Small helpers
