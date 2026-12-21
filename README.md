@@ -7,7 +7,7 @@ A community tool. Not affiliated with or endorsed by Microsoft.
 
 **Open the tool:** https://chrislittle.github.io/azure-vm-lifecycle-planner/
 
-**Status:** version <!-- fact:version -->1.0.0<!-- /fact -->. The results are advice. They are not a check
+**Status:** version <!-- fact:version -->1.0.1<!-- /fact -->. The results are advice. They are not a check
 that a VM is ready to move. From version 1.0.0, the columns of the CSV files and the columns
 of the Resource Graph query stay the same.
 

@@ -2,23 +2,23 @@
 // table, and the downloads. Everything stays in this browser tab: nothing is
 // sent anywhere, and nothing is stored.
 
-import sizes from '../data/sizes.js?v=1.0.0';
-import endOfLife from '../data/end-of-life.js?v=1.0.0';
-import capacity from '../data/capacity.js?v=1.0.0';
-import nvme from '../data/nvme-images.js?v=1.0.0';
-import query from './query.js?v=1.0.0';
-import sample from './sample.js?v=1.0.0';
-import { SizeTable } from './lifecycle.js?v=1.0.0';
-import { COLUMNS, readList } from './input.js?v=1.0.0';
-import { capacityRestricted, plan, toMachine } from './planner.js?v=1.0.0';
-import { optionReason, reasonFor } from './reasons.js?v=1.0.0';
-import { COMPARE_HINT, MBPS_NOTE, cardNotes, cardTitle, linkParts, seriesList, sizeCard, sizeComparison, whatToDo, whyLines } from './details.js?v=1.0.0';
-import { factsRead, generationHint, generationShown, whereWords, workloadFound } from './evidence.js?v=1.0.0';
-import { REPORT_NAME, reportHtml } from './report.js?v=1.0.0';
-import { GOOD_TO_KNOW, GROUPS, GUIDANCE, datesWords, NOT_FOUND, NO_CONDITIONS, OTHER_SIZES_FIT, OTHER_STEPS, PATTERNS, PROCESSOR_NOTE, SIZE_USED, STEPS, serviceManaged, answerWords, capacityWords, conditionsWords, dateWords, PREVIEW_LINK, stageShort } from './words.js?v=1.0.0';
-import * as F from './files.js?v=1.0.0';
-import { makeZip } from './zip.js?v=1.0.0';
-import version from './version.js?v=1.0.0';
+import sizes from '../data/sizes.js?v=1.0.1';
+import endOfLife from '../data/end-of-life.js?v=1.0.1';
+import capacity from '../data/capacity.js?v=1.0.1';
+import nvme from '../data/nvme-images.js?v=1.0.1';
+import query from './query.js?v=1.0.1';
+import sample from './sample.js?v=1.0.1';
+import { SizeTable } from './lifecycle.js?v=1.0.1';
+import { COLUMNS, readList } from './input.js?v=1.0.1';
+import { capacityRestricted, plan, toMachine } from './planner.js?v=1.0.1';
+import { optionReason, reasonFor } from './reasons.js?v=1.0.1';
+import { COMPARE_HINT, MBPS_NOTE, cardNotes, cardTitle, linkParts, seriesList, sizeCard, sizeComparison, whatToDo, whyLines } from './details.js?v=1.0.1';
+import { factsRead, generationHint, generationShown, whereWords, workloadFound } from './evidence.js?v=1.0.1';
+import { REPORT_NAME, reportHtml } from './report.js?v=1.0.1';
+import { GOOD_TO_KNOW, GROUPS, GUIDANCE, datesWords, NOT_FOUND, NO_CONDITIONS, OTHER_SIZES_FIT, OTHER_STEPS, PATTERNS, PROCESSOR_NOTE, SIZE_USED, STEPS, serviceManaged, answerWords, capacityWords, conditionsWords, dateWords, PREVIEW_LINK, stageShort } from './words.js?v=1.0.1';
+import * as F from './files.js?v=1.0.1';
+import { makeZip } from './zip.js?v=1.0.1';
+import version from './version.js?v=1.0.1';
 
 const table = new SizeTable(sizes.sizes);
 const vms = (n) => `${n} ${n === 1 ? 'VM' : 'VMs'}`;

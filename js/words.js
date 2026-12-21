@@ -1,7 +1,7 @@
 // The customer's words for every result (PLAN.md, "Words for a customer").
 // The logic works with plain labels; only this file says them to a customer.
 
-import { burstableSource } from './lifecycle.js?v=1.0.0';
+import { burstableSource } from './lifecycle.js?v=1.0.1';
 
 // All customer text follows ASD-STE100 Simplified Technical English (owner,
 // 2026-10-09): short sentences, one idea in each, active voice, no contractions.

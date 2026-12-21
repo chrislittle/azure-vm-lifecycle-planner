@@ -2334,9 +2334,11 @@ test build: its entry goes in this section.
     `about-these-results.txt` (the three facts, and that their "Check:" never changes the
     readiness).
 
-## After 1.0.0 (2026-12-21): the sources of the weekly check of 2026-12-21
+## 1.0.1 (2026-12-21): the sources of the weekly check of 2026-12-21
 
-Two source-watch issues (#47, #48), cleared in one change. No customer text changed.
+Two source-watch issues (#47, #48), cleared in one change. No customer text changed. The
+version (`node tools/set-version.mjs 1.0.1`): every relative import, the page and the README.
+The answers are the same as in 1.0.0; only the read dates of the data are new.
 
 - **Lower cached limits for the Arm64 Lpsv5 and Mpsv4 / Mpdsv4 sizes** (#47;
   `node tools/azure-sources.mjs --update`, 65 physical regions, 1,622 sizes as before). The
