@@ -3,7 +3,7 @@
   "retirements": {
     "name": "Retirements and capacity growth restrictions",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/retirements-and-capacity-restrictions",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-27",
     "facts": [
       "(top) :: As Azure continues to invest in higher-performing, more secure, and modern compute infrastructure, it moves away from older-generation hardware. Azure infrastructure expansion focuses on deploying newer-generation hardware that supports the latest virtual machine (VM) offerings.",
@@ -111,7 +111,7 @@
   "end-of-life": {
     "name": "End of Life sizes list",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-26",
     "facts": [
       "(top) :: End of Life series aren't retired yet and can still be used until their retirement date. However, series with an announced retirement have restrictions when you deploy through new subscriptions. To view retired size series, see Retired and retiring VM size series.",
@@ -158,7 +158,7 @@
   "lifecycle": {
     "name": "Lifecycle overview",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/lifecycle-overview",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-26",
     "facts": [
       "(top) :: Azure virtual machine sizes are the amount of resources allocated to a virtual machine in the cloud. These resources are a portion of the physical server’s hardware capabilities. A size series is a collection of all sizes that are available within a single physical server’s hardware. As a size series' physical hardware ages and newer components are released, Microsoft stops deploying more of previously established series' hardware. Once users modernize their workloads off that hardware or the hardware becomes sufficiently outdated, it's retired to make room for new infrastructure.",
@@ -192,7 +192,7 @@
   "v6-v7-overview": {
     "name": "v6 and v7 modernization overview",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/sizes-v6-v7-modernization-overview",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-26",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs",
@@ -236,7 +236,7 @@
   "v6-v7-plan": {
     "name": "v6 and v7 modernization plan",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/sizes-v6-v7-modernization-plan",
-    "readUtc": "2026-12-11",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-26",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets",
@@ -418,7 +418,7 @@
   "v5-overview": {
     "name": "v5 modernization overview",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/sizes-v5-modernization-overview",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-26",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs",
@@ -474,8 +474,8 @@
   "retired-guide": {
     "name": "Retired sizes modernization guide",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/retirement/retired-sizes-modernization-guide",
-    "readUtc": "2026-10-16",
-    "pageUpdatedUtc": "2026-09-26",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-11-20",
     "facts": [
       "(top) :: By modernizing to newer VM series, you gain access to improved price-performance ratios, broader regional availability, and the latest hardware capabilities.",
       "(top) :: Common questions and guidance on handling RIs.",
@@ -586,8 +586,8 @@
   "av1-retirement": {
     "name": "Av1 series retirement",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/retirement/av1-series-retirement",
-    "readUtc": "2026-10-16",
-    "pageUpdatedUtc": "2026-07-16",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-12-16",
     "facts": [
       "(top) :: In some cases, you must deallocate the VM prior to resizing. This can happen if the new size is not available on the hardware cluster that is currently hosting the VM.",
       "(top) :: On August 31, 2024, we retire Basic and Standard A-series virtual machines (VMs). Before that date, migrate your workloads to Av2-series VMs, which provide more memory per vCPU and faster storage on solid-state drives (SSDs).",
@@ -618,7 +618,7 @@
   "nvme": {
     "name": "OS images that support NVMe",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/enable-nvme-interface",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-06-18",
     "facts": [
       "(top) :: For more information about enabling the NVMe interface on virtual machines created in Azure, review the FAQ for remote NVMe disks.",
@@ -659,7 +659,7 @@
   "naming": {
     "name": "VM naming conventions",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/vm-naming-conventions",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-11-11",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets",
@@ -705,13 +705,13 @@
   "disk-encryption": {
     "name": "Migrate from Azure Disk Encryption to encryption at host",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-migrate",
-    "readUtc": "2026-12-08",
-    "pageUpdatedUtc": "2026-07-15",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-12-16",
     "facts": [
-      "(top) :: Azure Disk Encryption (ADE) has no planned support for post-quantum cryptography (PQC). If you require PQC protection, plan to migrate from ADE rather than wait for a PQC upgrade. Before your PQC requirements take effect, migrate to a supported encryption and key-management configuration that you have validated against your specific PQC requirements. Complete your migration before ADE retires on September 15, 2028.",
+      "(top) :: Also, Azure Disk Encryption (ADE) has no planned support for post-quantum cryptography (PQC).",
       "(top) :: Azure Disk Encryption is scheduled for retirement on September 15, 2028. Until that date, you can continue to use Azure Disk Encryption without disruption. On September 15, 2028, ADE-enabled workloads will continue to run, but encrypted disks will fail to unlock after VM reboots, resulting in service disruption.",
       "(top) :: This article provides step-by-step guidance for migrating your virtual machines from Azure Disk Encryption (ADE) to encryption at host. The migration process requires creating new disks and VMs because in-place conversion isn't supported.",
-      "(top) :: Use encryption at host for new VMs, or consider Confidential VM sizes with OS disk encryption for confidential computing workloads. All ADE-enabled VMs (including backups) must migrate to encryption at host before the retirement date to avoid service disruption. For more information, see Migrate from Azure Disk Encryption to encryption at host.",
+      "(top) :: Use encryption at host for new VMs, or consider Confidential VM sizes with OS disk encryption for confidential computing workloads. All ADE-enabled VMs (including backups) must migrate to encryption at host before the retirement date to avoid service disruption. If you require PQC protection and use customer-managed keys with encryption at host, validate your key configuration against your specific PQC requirements. For more information, see Migrate from Azure Disk Encryption to encryption at host.",
       "Cleanup :: After successful migration and verification:",
       "Cleanup :: Delete old VM: Remove the original ADE-encrypted VM.",
       "Cleanup :: Delete old disks: Remove the original encrypted disks.",
@@ -866,7 +866,7 @@
   "b-family": {
     "name": "B family sizes",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/b-family",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-25",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets",
@@ -913,7 +913,7 @@
   "dsv5": {
     "name": "Dsv5 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dsv5-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: The Dv5 and Dsv5-series virtual machines run on Intel® Xeon® Platinum 8573C (Emerald Rapids), Intel® Xeon® Platinum 8473C (Sapphire Rapids), Intel® Xeon® Platinum 8370C (Ice Lake) processor in a hyper threaded configuration, providing a better value proposition for most general-purpose workloads. This new processor features an all core turbo clock speed of 3.5 GHz with Intel® Turbo Boost Technology, Intel® Advanced-Vector Extensions 512 (Intel® AVX-512) and Intel® Deep Learning Boost. These virtual machines offer a combination of vCPUs and memory to meet the requirements associated with most enterprise workloads, such as small-to-medium databases, low-to-medium traffic web servers, application servers and more. The Dv5 and Dsv5-series provide a better value proposition for workloads that don't require local temp disk. For information about similar virtual machines with local disk, see Ddv5 and Ddsv5-series VMs.",
@@ -991,7 +991,7 @@
   "dv4": {
     "name": "Dv4 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dv4-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: The Dv4 and Dsv4-series run on Intel® Xeon® Platinum 8573C (Emerald Rapids), Intel® Xeon® Platinum 8473C (Sapphire Rapids), Intel® Xeon® Platinum 8370C (Ice Lake), or Intel® Xeon® Platinum 8272CL (Cascade Lake) processors in a hyper-threaded configuration, providing a better value proposition for most general-purpose workloads. It features an all core Turbo clock speed of 3.4 GHz, Intel® Turbo Boost Technology 2.0, Intel® Hyper-Threading Technology and Intel® Advanced Vector Extensions 512 (Intel® AVX-512). They also support Intel® Deep Learning Boost.",
@@ -1065,7 +1065,7 @@
   "ddv4": {
     "name": "Ddv4 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/ddv4-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: The Ddv4 and Ddsv4-series run on the Intel® Xeon® Platinum 8573C (Emerald Rapids), Intel® Xeon® Platinum 8370C (Ice Lake) or the Intel® Xeon® Platinum 8272CL (Cascade Lake) processors in a hyper-threaded configuration, providing a better value proposition for most general-purpose workloads. It features an all core Turbo clock speed of 3.4 GHz, Intel® Turbo Boost Technology 2.0, Intel® Hyper-Threading Technology and Intel® Advanced Vector Extensions 512 (Intel® AVX-512). They also support Intel® Deep Learning Boost. These new VM sizes will have 50% larger local storage, as well as better local disk IOPS for both read and write compared to the Dv3/Dsv3 sizes with Gen2 VMs. D-series use cases include enterprise-grade applications, relational databases, in-memory caching, and analytics.",
@@ -1152,7 +1152,7 @@
   "dav4": {
     "name": "Dav4 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dav4-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: The Dav4-series run on 2nd Generation AMD EPYC™ 7452 (up to 3.35GHz) or 3rd Generation EPYC™ 7763v processors (up to 3.5GHz). The Dav4-series sizes offer a combination of vCPU, memory and temporary storage for most production workloads. Data disk storage is billed separately from virtual machines. To use Premium SSD, use the Dasv4 sizes. The pricing and billing meters for Dasv4 sizes are the same as the Dav4-series.",
@@ -1242,7 +1242,7 @@
   "dasv4": {
     "name": "Dasv4 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dasv4-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: The Dasv4-series run on 2nd Generation AMD EPYC™ 7452 (up to 3.35GHz) or 3rd Generation EPYC™ 7763v processors (up to 3.5GHz) and use Premium SSD. The Dasv4-series sizes offer a combination of vCPU, memory and temporary storage for most production workloads.",
@@ -1332,7 +1332,7 @@
   "ev5": {
     "name": "Ev5 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ev5-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-02",
     "facts": [
       "(top) :: Ev5-series supports Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -1416,7 +1416,7 @@
   "ev4": {
     "name": "Ev4 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ev4-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-04-02",
     "facts": [
       "(top) :: Ev4-series sizes run on Intel® Xeon® Platinum 8573C (Emerald Rapids), Intel® Xeon® Platinum 8473C (Sapphire Rapids), Intel® Xeon® Platinum 8370C (Ice Lake), or Intel® Xeon® Platinum 8272CL (Cascade Lake). The Ev4-series instances are ideal for memory-intensive enterprise applications. Ev4-series VMs feature Intel® Hyper-Threading Technology.",
@@ -1494,7 +1494,7 @@
   "edv4": {
     "name": "Edv4 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/edv4-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-04-02",
     "facts": [
       "(top) :: Edv4-series sizes run on the Intel® Xeon® Platinum 8573C (Emerald Rapids), Intel® Xeon® Platinum 8370C (Ice Lake) or the Intel® Xeon® Platinum 8272CL (Cascade Lake) processors. The Edv4 virtual machine sizes feature up to 504 GiB of RAM, in addition to fast and large local SSD storage (up to 2,400 GiB). These virtual machines are ideal for memory-intensive enterprise applications and applications that benefit from low latency, high-speed local storage. You can attach Standard SSDs and Standard HDDs disk storage to the Edv4 VMs.",
@@ -1585,7 +1585,7 @@
   "eav4": {
     "name": "Eav4 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/eav4-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-04-02",
     "facts": [
       "(top) :: The Eav4-series run on 2nd Generation AMD EPYCTM 7452 (up to 3.35GHz) or 3rd Generation EPYCTM 7763v processors (up to 3.5GHz). The Eav4-series sizes are ideal for memory-intensive enterprise applications. Data disk storage is billed separately from virtual machines. To use Premium SSD, use the Easv4-series sizes. The pricing and billing meters for Easv4 sizes are the same as the Eav3-series.",
@@ -1679,7 +1679,7 @@
   "easv4": {
     "name": "Easv4 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/easv4-series",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-04-02",
     "facts": [
       "(top) :: The Easv4-series run on 2nd Generation AMD EPYC™ 7452 (up to 3.35GHz) or 3rd Generation EPYC™ 7763v processors (up to 3.5GHz) and use Premium SSD. The Easv4-series sizes are ideal for memory-intensive enterprise applications.",
@@ -1773,7 +1773,7 @@
   "capacity-resilience": {
     "name": "Well-Architected Framework: capacity resilience",
     "url": "https://learn.microsoft.com/en-us/azure/well-architected/design-guides/capacity-resilience",
-    "readUtc": "2026-10-16",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-23",
     "facts": [
       "(top) :: All cloud hyperscalers operate within the physical infrastructure available to support their services, including datacenter space, servers, networking, power, and cooling. As demand nears available supply, constraints can affect resource allocation and deployment, making proactive capacity planning a non-negotiable exercise.",
@@ -1888,7 +1888,7 @@
   "nvme-conversion": {
     "name": "Convert SCSI to NVMe for Linux and Windows VMs",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/nvme-linux",
-    "readUtc": "2026-11-06",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-09",
     "facts": [
       "(top) :: Azure continues to support the SCSI interface on the VM offerings that provide SCSI storage. However, not all new VM series include SCSI as an option going forward.",
@@ -1962,7 +1962,7 @@
   "scsi-to-nvme": {
     "name": "Convert a VM from SCSI to NVMe in place",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/migration/scsi-to-nvme-migration",
-    "readUtc": "2026-11-06",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-26",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs",
@@ -1996,7 +1996,7 @@
   "managed-identities": {
     "name": "Managed identities for Azure resources",
     "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
-    "readUtc": "2026-11-06",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-06-15",
     "facts": [
       "(top) :: A common challenge for developers is the management of secrets, credentials, certificates, and keys used to secure communication between services. Manual handling of secrets and certificates are a known source of security issues and outages. Managed identities eliminate the need for developers to manage these credentials. Applications can use managed identities to obtain Microsoft Entra tokens without having to manage any credentials.",
@@ -2053,8 +2053,8 @@
   "sap-extension-new": {
     "name": "New version of Azure VM extension for SAP solutions",
     "url": "https://learn.microsoft.com/en-us/azure/sap/workloads/vm-extension-for-sap-new",
-    "readUtc": "2026-11-06",
-    "pageUpdatedUtc": "2026-03-10",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-12-19",
     "facts": [
       "(top) :: There are two versions of the VM extension. This article covers the new version of the Azure VM extension for SAP. For guidance on how to install the standard version, see Standard Version of Azure VM extension for SAP solutions.",
       "Configure the Azure VM extension for SAP solutions > tab azure-cli :: Enable the new extension:",
@@ -2150,8 +2150,8 @@
   "sap-extension-standard": {
     "name": "Standard version of Azure VM extension for SAP solutions",
     "url": "https://learn.microsoft.com/en-us/azure/sap/workloads/vm-extension-for-sap-standard",
-    "readUtc": "2026-11-06",
-    "pageUpdatedUtc": "2026-03-13",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-12-19",
     "facts": [
       "(top) :: There are two versions of the Azure virtual machine (VM) extension. This article covers the Standard version of the Azure VM extension for SAP. For guidance on how to install the new version, see New Version of Azure VM extension for SAP solutions.",
       "Azure extension error codes :: Error ID | Error description | Solution = cfg/015 | No VM size in app config. | run setup script",
@@ -2331,7 +2331,7 @@
   "resize-vm": {
     "name": "Resize a virtual machine",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm",
-    "readUtc": "2026-11-06",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-04-10",
     "facts": [
       "(top) :: After you create a VM, you can scale it up or down by changing the VM size. This process works whether the VM is currently running or has already been deallocated.",
@@ -2393,7 +2393,7 @@
   "dsv6": {
     "name": "Dsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dsv6-series",
-    "readUtc": "2026-11-06",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Dsv6-series virtual machines don't have any temporary storage thus lowering the price of entry. You can attach Standard SSDs, Standard HDDs, Premium SSDs, and Premium SSD v2 storage to these virtual machines. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -2478,7 +2478,7 @@
   "dasv6": {
     "name": "Dasv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dasv6-series",
-    "readUtc": "2026-11-06",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Dasv6-series VMs utilize AMD's 4th Generation EPYC™ 9004 processors that can achieve a boosted maximum frequency of 3.7GHz. These virtual machines offer up to 96 vCPU and 384 GiB of RAM. The Dasv6-series sizes offer a combination of vCPU and memory for most production workloads. The new VMs with no local disk provide a better value proposition for workloads that do not require local temporary storage.",
@@ -2557,7 +2557,7 @@
   "esv6": {
     "name": "Esv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/esv6-series",
-    "readUtc": "2026-11-06",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Esv6-series virtual machines run on the 5th Generation Intel® Xeon® Platinum 8573C (Emerald Rapids) processor reaching an all-core turbo clock speed of 3.0 GHz. This new processor features Intel® Turbo Boost Technology, Intel® Advanced-Vector Extensions 512 (Intel® AVX-512), and Intel® Advanced Matrix Extensions. These virtual machines offer up to 128 vCPU and 1,024 GiB of RAM. Esv6-series virtual machines are ideal for memory-intensive workloads, such as relational database servers, large databases, data analytics engines, in-memory caches, and more.",
@@ -2644,7 +2644,7 @@
   "easv6": {
     "name": "Easv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/easv6-series",
-    "readUtc": "2026-11-06",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Easv6-series VMs utilize AMD's fourth Generation EPYC™ 9004 processors that can achieve a boosted maximum frequency of 3.7 GHz. These virtual machines offer up to 96 vCPU and 672 GiB of RAM. The Easv6-series sizes offer a combination of vCPU and memory that is ideal for memory-intensive enterprise applications. The new VMs with no local disk provide a better value proposition for workloads that don't require local temporary storage.",
@@ -2727,7 +2727,7 @@
   "ddsv6": {
     "name": "Ddsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/ddsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Ddsv6-series virtual machines offer local storage disks. You can attach Standard SSDs, Standard HDDs, Premium SSDs, and Premium SSD v2 storage to these virtual machines. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -2831,7 +2831,7 @@
   "dlsv6": {
     "name": "Dlsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dlsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Dlsv6-series virtual machines don't have any temporary storage thus lowering the price of entry. You can attach Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -2912,7 +2912,7 @@
   "dldsv6": {
     "name": "Dldsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dldsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Dldsv6-series virtual machines run on the 5th Generation Intel® Xeon® Platinum 8573C (Emerald Rapids) processor reaching an all-core turbo clock speed of 3.0 GHz. This new processor features Intel® Turbo Boost Technology, Intel® Advanced-Vector Extensions 512 (Intel® AVX-512), and Intel® Advanced Matrix Extensions. These virtual machines offer up to 128 vCPU and 256 GiB of RAM as well as fast, local SSD storage up to 4x1760 GiB. These virtual machine sizes can reduce cost when running non-memory intensive applications.",
@@ -3012,7 +3012,7 @@
   "dadsv6": {
     "name": "Dadsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dadsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Dadsv6-series VMs utilize AMD's 4th Generation EPYC™ 9004 processors that can achieve a boosted maximum frequency of 3.7GHz. These virtual machines offer up to 96 vCPU and 384 GiB of RAM. The Dadsv6-series sizes offer a combination of vCPU, memory and fast local NVMe temporary storage for most production workloads. Dadsv6-series virtual machines support Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -3109,7 +3109,7 @@
   "dalsv6": {
     "name": "Dalsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dalsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Dalsv6-series VMs utilize AMD's 4th Generation EPYC™ 9004 processors that can achieve a boosted maximum frequency of 3.7GHz. These virtual machines offer up to 96 vCPU and 192 GiB of RAM. These VM sizes can reduce cost when running non-memory intensive applications. The new VMs with no local disk provide a better value proposition for workloads that do not require local temporary storage.",
@@ -3188,7 +3188,7 @@
   "daldsv6": {
     "name": "Daldsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/daldsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Daldsv6-series VMs utilize AMD's 4th Generation EPYC™ 9004 processors that can achieve a boosted maximum frequency of 3.7GHz. These virtual machines offer up to 96 vCPUs, 192 GiB of RAM, and up to 5,280 GiB of fast local NVMe temporary storage. These VM sizes can reduce cost when running non-memory intensive applications. Daldsv6-series virtual machines support Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -3285,7 +3285,7 @@
   "edsv6": {
     "name": "Edsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/edsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Edsv6-series virtual machines run on the 5th Generation Intel® Xeon® Platinum 8573C (Emerald Rapids) processor reaching an all-core turbo clock speed of 3.0 GHz. This new processor features Intel® Turbo Boost Technology, Intel® Advanced-Vector Extensions 512 (Intel® AVX-512), and Intel® Advanced Matrix Extensions. These virtual machines offer up to 192 vCPU and 1,832 GiB of RAM and fast, local SSD storage up to 6x1760 GiB. Edsv6-series virtual machines are ideal for memory-intensive workloads such as relational database servers, large databases, data analytics engines, in-memory caches, and more.",
@@ -3392,7 +3392,7 @@
   "eadsv6": {
     "name": "Eadsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/eadsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-10-27",
     "facts": [
       "(top) :: Eadsv6-series VMs utilize AMD's fourth Generation EPYC™ 9004 processors that can achieve a boosted maximum frequency of 3.7 GHz. These virtual machines offer up to 96 vCPU and 672 GiB of RAM. The Eadsv6-series sizes offer a combination of vCPU, memory, and fast local NVMe temporary storage that is ideal for memory-intensive enterprise applications. Eadsv6-series virtual machines support Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -3492,7 +3492,7 @@
   "ebsv6": {
     "name": "Ebsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ebsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-11-17",
     "facts": [
       "(top) :: The Ebsv6-series virtual machines run on the fifth Generation Intel® Xeon® Platinum 8573C (Emerald Rapids) processor and deliver higher remote storage performance compared to the previous generation. The Ebsv6-series is ideal for storage throughput intensive workloads. These virtual machines offer up to 800,000 IOPS and 12,500 MBps of remote disk storage performance. Additionally, the Ebsv6 VM series offer up to 192vCPU and 1,832 GiB of RAM providing larger processing power to consolidate workloads. Refer to the Premium SSD, Premium SSD v2, and Ultra Disks to attain published disk performance.",
@@ -3575,8 +3575,8 @@
   "ebdsv6": {
     "name": "Ebdsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ebdsv6-series",
-    "readUtc": "2026-11-20",
-    "pageUpdatedUtc": "2026-11-17",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-12-09",
     "facts": [
       "(top) :: The Ebdsv6-series virtual machines run on the fifth Generation Intel® Xeon® Platinum 8573C (Emerald Rapids) processor and deliver higher remote storage performance compared to the previous generation. The Ebdsv6-series is ideal for storage throughput intensive workloads. These virtual machines offer up to 800,000 IOPS and 12,500 MBps of remote disk storage performance. Additionally, the Ebdsv6 VM series offer up to 192vCPU and 1,832 GiB of RAM providing larger processing power to consolidate workloads. Refer to the Premium SSD, Premium SSD v2, and Ultra Disks to attain published disk performance.",
       "Feature support :: Feature name | Support status = Accelerated Networking | Required",
@@ -3675,7 +3675,7 @@
   "falsv6": {
     "name": "Falsv6 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/falsv6-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: The Falsv6-series utilizes AMD's fourth Generation EPYC™ 9004 processor that can achieve a boosted maximum frequency of 3.7 GHz with up to 320 MB L3 cache. The Falsv6 VM series comes without Simultaneous Multithreading (SMT), meaning a vCPU is now mapped to a full physical core, allowing software processes to run on dedicated and uncontested resources. These new full core VMs suit workloads demanding the highest CPU performance. Falsv6-series offers up to 64 full core vCPUs and 128 GiB of RAM. This series is optimized for scientific simulations, financial and risk analysis, gaming, rendering and other workloads able to take advantage of the exceptional performance. Customers running software licensed on per-vCPU basis can use these VMs to optimize compute costs within their infrastructure.",
@@ -3750,7 +3750,7 @@
   "dsv7": {
     "name": "Dsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-08-24",
     "facts": [
       "(top) :: Dsv7-series virtual machines don't have any temporary storage thus lowering the price of entry. You can attach Standard SSDs, Standard HDDs, Premium SSDs, and Premium SSD v2 storage to these virtual machines. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -3840,7 +3840,7 @@
   "ddsv7": {
     "name": "Ddsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/ddsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-08-24",
     "facts": [
       "(top) :: Ddsv7-series virtual machines offer local storage disks. You can attach Standard SSDs, Standard HDDs, Premium SSDs, and Premium SSD v2 storage to these virtual machines. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -3948,7 +3948,7 @@
   "dlsv7": {
     "name": "Dlsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dlsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-08-24",
     "facts": [
       "(top) :: Dlsv7-series virtual machines don't have any temporary storage, thus lowering the price of entry. You can attach Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines",
@@ -4035,7 +4035,7 @@
   "dldsv7": {
     "name": "Dldsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dldsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-08-24",
     "facts": [
       "(top) :: Dldsv7-series virtual machines run on the Intel® Xeon® 6 6973PC (Granite Rapids) processor reaching an all-core turbo clock speed of 3.6 GHz with a max turbo frequency of 4.2 GHz. This new processor features Intel® Turbo Boost Technology, Intel® Advanced-Vector Extensions 512 (Intel® AVX-512), and Intel® Advanced Matrix Extensions. These virtual machines offer up to 248 vCPU and 496 GiB of RAM. Dldsv7-series virtual machines provide better performance for most general-purpose workloads compared to the prior generation with increased networking, increased remote storage performance, upgraded CPU performance, elevated memory bandwidth, faster NVMe local storage access, increased scalability, and larger local storage capacity. These virtual machine sizes can reduce cost when running non-memory intensive applications. Dldsv7-series virtual machines are ideal for many general computing workloads such as e-commerce systems, web applications, desktop virtualization solutions, application servers, and more.",
@@ -4139,7 +4139,7 @@
   "dasv7": {
     "name": "Dasv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dasv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: Dasv7-series VMs utilize AMD's 5th Generation EPYC™ 9005 processors that can achieve a boosted maximum frequency of up to 4.5 GHz. These virtual machines offer up to 160 vCPU and 640 GiB of RAM. The Dasv7-series sizes offer a combination of vCPU and memory for most production workloads. The new VMs with no local disk provide a better value proposition for workloads that don't require local temporary storage.",
@@ -4223,7 +4223,7 @@
   "dadsv7": {
     "name": "Dadsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dadsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-17",
     "facts": [
       "(top) :: Dadsv7-series VMs utilize AMD's 5th Generation EPYC™ 9005 processors that can achieve a boosted maximum frequency of up to 4.5 GHz. These virtual machines offer up to 160 vCPU and 640 GiB of RAM. The Dadsv7-series sizes offer a combination of vCPU, memory and fast local NVMe temporary storage for most production workloads. Dadsv7-series virtual machines support Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -4324,7 +4324,7 @@
   "dalsv7": {
     "name": "Dalsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dalsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: Dalsv7-series VMs utilize AMD's 5th Generation EPYC™ 9005 processors that can achieve a boosted maximum frequency of up to 4.5 GHz. These virtual machines offer up to 160 vCPU and 320 GiB of RAM. These VM sizes can reduce cost when running non-memory intensive applications. The new VMs with no local disk provide a better value proposition for workloads that don't require local temporary storage.",
@@ -4408,7 +4408,7 @@
   "daldsv7": {
     "name": "Daldsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/daldsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-17",
     "facts": [
       "(top) :: Daldsv7-series VMs utilize AMD's 5th Generation EPYC™ 9005 processors that can achieve a boosted maximum frequency of up to 4.5 GHz. These virtual machines offer up to 160 vCPUs, 320 GiB of RAM. The Daldsv7-series sizes offer a combination of vCPU, memory and fast local NVMe temporary storage for most production workloads. These VM sizes can reduce cost when running non-memory intensive applications. Daldsv7-series virtual machines support Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -4508,7 +4508,7 @@
   "esv7": {
     "name": "Esv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/esv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-08-24",
     "facts": [
       "(top) :: Esv7-series virtual machines are ideal for memory-intensive workloads, such as SQL and NoSQL database servers, data analytics engines, data warehousing workloads, business intelligence applications, in-memory databases such as SAP and Redis, and in-memory analytics and more.",
@@ -4602,7 +4602,7 @@
   "edsv7": {
     "name": "Edsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/edsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-08-24",
     "facts": [
       "(top) :: Edsv7-series virtual machines are ideal for memory-intensive workloads, such as SQL and NoSQL database servers, data analytics engines, data warehousing workloads, business intelligence applications, in-memory databases such as SAP and Redis, and in-memory analytics and more.",
@@ -4715,7 +4715,7 @@
   "easv7": {
     "name": "Easv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/easv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-04-02",
     "facts": [
       "(top) :: Easv7-series VMs utilize AMD's 5th Generation EPYC™ 9005 processors that can achieve a boosted maximum frequency of up to 4.5 GHz. These virtual machines offer up to 160 vCPU and 1280 GiB of RAM. The Easv7-series sizes offer a combination of vCPU and memory that is ideal for memory-intensive enterprise applications. The new VMs with no local disk provide a better value proposition for workloads that don't require local temporary storage.",
@@ -4800,7 +4800,7 @@
   "eadsv7": {
     "name": "Eadsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/eadsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-04-13",
     "facts": [
       "(top) :: Eadsv7-series VMs utilize AMD's 5th Generation EPYC™ 9005 processors that can achieve a boosted maximum frequency of up to 4.5 GHz. These virtual machines offer up to 160 vCPU and 1280 GiB of RAM. The Eadsv7-series sizes offer a combination of vCPU, memory, and fast local NVMe temporary storage that is ideal for memory-intensive enterprise applications. Eadsv7-series virtual machines support Standard SSD, Standard HDD, and Premium SSD types. You can also attach Ultra Disk storage based on its regional availability. Disk storage is billed separately from virtual machines.",
@@ -4901,7 +4901,7 @@
   "falsv7": {
     "name": "Falsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/falsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-07-27",
     "facts": [
       "(top) :: The Falsv7-series utilizes AMD's 5th Generation EPYC™ 9005 processor that can achieve a boosted maximum frequency of up to 4.5 GHz. The Falsv7 VM series comes without Simultaneous Multithreading (SMT), meaning a vCPU is now mapped to a full physical core, allowing software processes to run on dedicated and uncontested resources. These new full core VMs suit workloads demanding the highest CPU performance. Falsv7-series offers up to 80 full core and 160 GiB of RAM. These VM sizes can reduce cost when running non-memory intensive applications. The new VMs with no local disk provide a better value proposition for workloads that do not require local temporary storage. This series is optimized for scientific simulations, financial and risk analysis, gaming, rendering and other workloads able to take advantage of the exceptional performance.",
@@ -4983,7 +4983,7 @@
   "faldsv7": {
     "name": "Faldsv7 series",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/faldsv7-series",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-17",
     "facts": [
       "(top) :: The Faldsv7-series utilizes AMD's 5th Generation EPYC™ 9005 processor that can achieve a boosted maximum frequency of up to 4.5 GHz. The Faldsv7 VM series comes without Simultaneous Multithreading (SMT), meaning a vCPU is now mapped to a full physical core, allowing software processes to run on dedicated and uncontested resources. These new full core VMs suit workloads demanding the highest CPU performance. Faldsv7-series offers up to 80 full core and 160 GiB of RAM. These VM sizes can reduce cost when running non-memory intensive applications. The new VMs with local disk are ideal for workloads that require local temporary storage. This series is optimized for scientific simulations, financial and risk analysis, gaming, rendering and other workloads able to take advantage of the exceptional performance.",
@@ -5080,7 +5080,7 @@
   "constrained-vcpu": {
     "name": "Constrained vCPU sizes",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/constrained-vcpu",
-    "readUtc": "2026-11-20",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2025-12-06",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets",
@@ -5355,8 +5355,8 @@
   "disks-performance": {
     "name": "Virtual machine and disk performance",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-performance",
-    "readUtc": "2026-11-20",
-    "pageUpdatedUtc": "2026-09-16",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-11-20",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets",
       "(top) :: This article explains how Azure Virtual Machines (VMs) and managed disk performance limits interact. It also describes how to diagnose disk I/O bottlenecks and optimize storage performance.",
@@ -5459,8 +5459,8 @@
   "disk-bursting": {
     "name": "Managed disk bursting",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-bursting",
-    "readUtc": "2026-11-20",
-    "pageUpdatedUtc": "2026-09-16",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-11-20",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets",
       "(top) :: Azure disk bursting temporarily increases a managed disk's IOPS and throughput above its provisioned performance targets. Virtual machine (VM) bursting is a separate capability. A burst-capable disk doesn't require a burst-capable VM, and a burst-capable VM doesn't require burst-capable disks.",
@@ -5543,8 +5543,8 @@
   "disk-types": {
     "name": "Azure managed disk types",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types",
-    "readUtc": "2026-11-20",
-    "pageUpdatedUtc": "2026-09-16",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-11-20",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets",
       "(top) :: Azure offers five managed disk types, each designed to address a specific customer scenario:",
@@ -5690,7 +5690,7 @@
   "gen1-trusted-launch": {
     "name": "Upgrade Gen1 VMs to Trusted launch",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/trusted-launch-existing-vm-gen-1",
-    "readUtc": "2026-12-11",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-11-27",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VM ✔️ Windows VM ✔️ Generation 1 VM",
@@ -5828,7 +5828,7 @@
   "windows-in-place-upgrade": {
     "name": "In-place upgrade for VMs running Windows Server in Azure",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/windows-in-place-upgrade",
-    "readUtc": "2026-12-11",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-11-20",
     "facts": [
       "(top) :: An in-place upgrade allows you to go from an older operating system to a newer one while keeping your settings, server roles, and data intact. This article teaches you how to move your Azure VMs to a later version of Windows Server using an in-place upgrade. Currently, upgrading to Windows Server 2012, Windows Server 2016, Windows Server 2019, Windows Server 2022, and Windows Server 2025 are supported.",
@@ -5910,7 +5910,7 @@
   "dedicated-hosts": {
     "name": "Overview of Azure Dedicated Hosts",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts/overview",
-    "readUtc": "2026-12-11",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-27",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Uniform scale sets",
@@ -6008,7 +6008,7 @@
   "dedicated-hosts-how-to": {
     "name": "Deploy Azure dedicated hosts",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts/how-to",
-    "readUtc": "2026-12-11",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-09-27",
     "facts": [
       "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Uniform scale sets",
@@ -6195,170 +6195,10 @@
       "Restart a host > tab powershell :: To view the status of the restart, you can use the Get-AzHost commandlet using the InstanceView parameter. The displayStatus will be set to Host undergoing restart during the restart. Once the restart has completed, the displayStatus will return to Host available."
     ]
   },
-  "capacity-reservation-modify": {
-    "name": "Modify a capacity reservation",
-    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-modify",
-    "readUtc": "2026-12-11",
-    "pageUpdatedUtc": "2026-06-24",
-    "facts": [
-      "(top) :: After you create a capacity reservation group and a capacity reservation, you might want to modify your reservations. This article explains how to do the following actions by using the API, the Azure portal, and PowerShell.",
-      "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Uniform scale set ✔️ Flexible scale sets",
-      "(top) :: Delete the capacity reservation group and capacity reservation.",
-      "(top) :: Resize VMs associated to a capacity reservation group.",
-      "(top) :: Update the number of instances reserved in a capacity reservation.",
-      "Delete a capacity reservation group and capacity reservation :: Azure allows a group to be deleted when all the member capacity reservations are deleted and no VMs are associated to the group.",
-      "Delete a capacity reservation group and capacity reservation :: To delete a capacity reservation, first find out all of the VMs that are associated to it. The list of VMs is available under the virtualMachinesAssociated property.",
-      "Delete a capacity reservation group and capacity reservation > tab api3 :: After all the VMs are removed from the capacity reservation group, delete the member capacity reservations:",
-      "Delete a capacity reservation group and capacity reservation > tab api3 :: First, find all the VMs associated to the capacity reservation group and dissociate them:",
-      "Delete a capacity reservation group and capacity reservation > tab api3 :: From the preceding response, find the names of all the VMs under the virtualMachinesAssociated property. Remove them from the capacity reservation group by using the steps in Remove a VM association to a capacity reservation.",
-      "Delete a capacity reservation group and capacity reservation > tab api3 :: Lastly, delete the parent capacity reservation group:",
-      "Delete a capacity reservation group and capacity reservation > tab cli3 :: Delete the capacity reservation group:",
-      "Delete a capacity reservation group and capacity reservation > tab cli3 :: Delete the capacity reservation:",
-      "Delete a capacity reservation group and capacity reservation > tab cli3 :: Find out all the VMs associated to the capacity reservation group and dissociate them.",
-      "Delete a capacity reservation group and capacity reservation > tab cli3 :: From the preceding response, find out the names of all the VMs under the VirtualMachinesAssociated property and remove them from the capacity reservation group by using the steps in Remove a VM association from a capacity reservation group.",
-      "Delete a capacity reservation group and capacity reservation > tab cli3 :: Run the following command:",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Delete every capacity reservation in the group:",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Delete the capacity reservation group:",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Disassociate every VM.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Find out all the VMs that are associated to the group.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Go to Reservations.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Go to the capacity reservation group.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Go to your capacity reservation group.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Open the Azure portal.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Select Delete at the top of the page.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Select Delete.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Select Resources.",
-      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Select each reservation.",
-      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: Delete the capacity reservation group:",
-      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: Delete the capacity reservation:",
-      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: Find out all the VMs associated to the capacity reservation group and dissociate them.",
-      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: From the preceding response, find out the names of all the VMs under the VirtualMachinesAssociated property. Remove them from the capacity reservation group by using the steps in Remove a VM association from a capacity reservation group.",
-      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: Run the following command:",
-      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: To learn more, see the Azure PowerShell commands Get-AzCapacityReservationGroup, Remove-AzCapacityReservation, and Remove-AzCapacityReservationGroup.",
-      "Next step :: Learn how to remove VMs from a capacity reservation",
-      "Resize VMs associated to a capacity reservation group :: Check if the target size is part of the reservation group.",
-      "Resize VMs associated to a capacity reservation group :: Create a new reservation for that size.",
-      "Resize VMs associated to a capacity reservation group :: Remove the VM from the reservation group before you resize.",
-      "Resize VMs associated to a capacity reservation group :: You must do one of the following options if the VM being resized is currently attached to a capacity reservation group and that group doesn't have a reservation for the target size:",
-      "Resize VMs associated to a capacity reservation group > tab api2 :: Consider the following scenarios:",
-      "Resize VMs associated to a capacity reservation group > tab api2 :: Find out the VM size reserved for each reservation. The following example is for capacityReservationName1, but you can repeat this step for other reservations.",
-      "Resize VMs associated to a capacity reservation group > tab api2 :: Get the names of all capacity reservations within the group.",
-      "Resize VMs associated to a capacity reservation group > tab api2 :: If the target VM size already exists in the group, resize the VM.",
-      "Resize VMs associated to a capacity reservation group > tab api2 :: If the target VM size isn't part of the group, create a new capacity reservation for the target VM.",
-      "Resize VMs associated to a capacity reservation group > tab cli2 :: Consider the following scenarios:",
-      "Resize VMs associated to a capacity reservation group > tab cli2 :: From the response, find the names of all the capacity reservations.",
-      "Resize VMs associated to a capacity reservation group > tab cli2 :: Get the names of all capacity reservations within the capacity reservation group with az capacity reservation group show.",
-      "Resize VMs associated to a capacity reservation group > tab cli2 :: If the target VM size already exists in the group, resize the VM.",
-      "Resize VMs associated to a capacity reservation group > tab cli2 :: If the target VM size isn't part of the group, create a new capacity reservation for the target VM.",
-      "Resize VMs associated to a capacity reservation group > tab cli2 :: To find out the VM sizes reserved for each reservation, run the following commands:",
-      "Resize VMs associated to a capacity reservation group > tab portal2 :: Go to your capacity reservation group.",
-      "Resize VMs associated to a capacity reservation group > tab portal2 :: If the target VM size already exists in the group, resize the VM.",
-      "Resize VMs associated to a capacity reservation group > tab portal2 :: If the target VM size isn't part of the group, create a new capacity reservation for the target VM.",
-      "Resize VMs associated to a capacity reservation group > tab portal2 :: Look at the VM size reserved for each reservation.",
-      "Resize VMs associated to a capacity reservation group > tab portal2 :: Open the Azure portal.",
-      "Resize VMs associated to a capacity reservation group > tab portal2 :: Select Overview.",
-      "Resize VMs associated to a capacity reservation group > tab portal2 :: Select Reservations.",
-      "Resize VMs associated to a capacity reservation group > tab powershell2 :: Consider the following scenarios:",
-      "Resize VMs associated to a capacity reservation group > tab powershell2 :: From the response, find the names of all the capacity reservations.",
-      "Resize VMs associated to a capacity reservation group > tab powershell2 :: Get the names of all capacity reservations within the group with Get-AzCapacityReservationGroup.",
-      "Resize VMs associated to a capacity reservation group > tab powershell2 :: If the target VM size already exists in the group, resize the VM.",
-      "Resize VMs associated to a capacity reservation group > tab powershell2 :: If the target VM size isn't part of the group, create a new capacity reservation for the target VM.",
-      "Resize VMs associated to a capacity reservation group > tab powershell2 :: To find out the VM sizes reserved for each reservation, run the following commands:",
-      "Resize VMs associated to a capacity reservation group > tab powershell2 :: To learn more, see the Azure PowerShell commands Get-AzCapacityReservationGroup and Get-AzCapacityReservation.",
-      "Restore instance quantity :: A well-formed request for reducing the reserved quantity should always succeed no matter the number of VMs associated to the reservation. However, increasing the reserved quantity might require more quota and for Azure to fulfill the request for more capacity. In a rare scenario in which Azure can't fulfill the request to increase the reserved quantity for existing reservations, the reservation might go into a Failed state and become unavailable until the reserved quantity is restored to the original amount.",
-      "Restore instance quantity :: Alternatively, use the currentCapacity field from the capacity reservation's instance view properties to check the capacity of the VM size which was reserved successfully and update the quantity to the current capacity value. See Capacity Reservations - Get.",
-      "Restore instance quantity :: For example, let's say myCapacityReservation has 5 instances reserved. You request 5 extra instances, which makes the total reserved quantity equal to 10. However, because of a constrained capacity situation in the region, Azure can't fulfill the extra 5 instances that you requested. In this case, myCapacityReservation fails to meet its intended state of 10 reserved instances and goes into a Failed state.",
-      "Restore instance quantity :: If a reservation is in a Failed state, all the VMs that are associated to the reservation continue to work as normal.",
-      "Restore instance quantity :: In the Azure portal, go to Change Analysis.",
-      "Restore instance quantity :: Look for the change in the sku.capacity property for that reservation.",
-      "Restore instance quantity :: Search for the name of the capacity reservation.",
-      "Restore instance quantity :: Select the applicable Subscription, Resource group, and Time range settings in the filters.",
-      "Restore instance quantity :: The old quantity reserved is the value under the Old Value column.",
-      "Restore instance quantity :: To resolve this failure, follow these steps to locate the old quantity reserved value:",
-      "Restore instance quantity :: Update myCapacityReservation to the old quantity reserved. After it's updated, the reservation is available immediately for use with your VMs.",
-      "Restore instance quantity :: You can only go back up to 14 days in the past in the Time range filter.",
-      "Update the number of instances reserved :: In rare cases when Azure can't fulfill the request to increase the quantity reserved for existing capacity reservations, a reservation might go into a Failed state and become unavailable until the quantity is restored to the original amount.",
-      "Update the number of instances reserved :: Update the number of virtual machine (VM) instances reserved in a capacity reservation.",
-      "Update the number of instances reserved > tab api1 :: In the request body, update the capacity property to the new count that you want to reserve:",
-      "Update the number of instances reserved > tab api1 :: In this example, the capacity property is now set to 5.",
-      "Update the number of instances reserved > tab cli1 :: To update the quantity reserved, use az capacity reservation update with the updated capacity property.",
-      "Update the number of instances reserved > tab portal1 :: Go to your capacity reservation group.",
-      "Update the number of instances reserved > tab portal1 :: On the Manage Reservations page, enter the new quantity to be reserved in the Instances field.",
-      "Update the number of instances reserved > tab portal1 :: Open the Azure portal.",
-      "Update the number of instances reserved > tab portal1 :: Select Manage Reservation at the top.",
-      "Update the number of instances reserved > tab portal1 :: Select Overview.",
-      "Update the number of instances reserved > tab portal1 :: Select Reservations.",
-      "Update the number of instances reserved > tab portal1 :: Select Save.",
-      "Update the number of instances reserved > tab powershell1 :: To learn more, see the Azure PowerShell command Update-AzCapacityReservation.",
-      "Update the number of instances reserved > tab powershell1 :: To update the quantity reserved, use New-AzCapacityReservation with the updated capacityToReserve property."
-    ]
-  },
-  "proximity-placement-groups": {
-    "name": "Proximity placement groups",
-    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/co-location",
-    "readUtc": "2026-12-11",
-    "pageUpdatedUtc": "2025-12-06",
-    "facts": [
-      "(top) :: A proximity placement group is a logical grouping used to make sure that Azure compute resources are physically located close to each other. Proximity placement groups are useful for workloads where low latency is a requirement.",
-      "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets",
-      "(top) :: Low Latency between VMs in a single availability set or a virtual machine scale set.",
-      "(top) :: Low latency between multiple application tiers using different hardware types. For example, running the backend using M-series in an availability set and the front end on a D-series instance, in a scale set, in a single proximity placement group.",
-      "(top) :: Low latency between stand-alone VMs, VMs in multiple Availability Sets, or multiple scale sets. You can have multiple compute resources in a single placement group to bring together a multi-tiered application.",
-      "(top) :: Low latency between stand-alone VMs.",
-      "(top) :: Placing VMs in a single region reduces the physical distance between the instances. Placing them within a single availability zone will also bring them physically closer together. However, as the Azure footprint grows, a single availability zone may span multiple physical data centers, which may result in a network latency impacting your application.",
-      "(top) :: To get VMs as close as possible, achieving the lowest possible latency, you should deploy them within a proximity placement group.",
-      "Best practices :: For the lowest latency, use proximity placement groups together with accelerated networking. For more information, see Create a Linux virtual machine with Accelerated Networking or Create a Windows virtual machine with Accelerated Networking.",
-      "Best practices :: If latency is your first priority, put VMs in a proximity placement group and the entire solution in an availability zone. But, if resiliency is your top priority, spread your instances across multiple availability zones (a single proximity placement group cannot span zones).",
-      "Best practices :: In order to avoid landing on hardware that doesn't support all the VM SKUs and sizes you require, use intent for proximity placement groups. If it is an already existing proximity placement group without intent, you can use a single ARM template with all VM sizes specified to avoid this issue.",
-      "Best practices :: When reusing an existing placement group from which VMs were deleted, wait for the deletion to fully complete before adding VMs to it.",
-      "Next steps :: Deploy a VM to a proximity placement group using the Azure CLI or PowerShell.",
-      "Next steps :: Learn how to optimize network throughput.",
-      "Next steps :: Learn how to test network latency.",
-      "Next steps :: Learn how to use proximity placement groups with SAP applications.",
-      "Planned maintenance and Proximity Placement Groups :: Planned maintenance events, like hardware decommissioning at an Azure datacenter, could potentially affect the alignment of resources in proximity placement groups. Resources may be moved to a different data center, disrupting the collocation and latency expectations associated with the proximity placement group.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: Aligned: Resource is within the same latency envelop of the proximity placement group.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: CLI - colocation status can be obtained through az ppg show by including the optional parameter --include-colocation-status.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: For Availability Sets, you can see information about alignment of individual VMs in the Availability Set Overview page.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: For each proximity placement group, a colocation status property",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: For scale sets, information about alignment of individual instances can be seen in the Instances tab of the Overview page for the scale set.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: Not aligned: At least one VM resource is not aligned with the proximity placement group. The specific resources that are not aligned will also be called out separately in the membership section",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: PowerShell - colocation status can be obtained through Get-AzProximityPlacementGroup cmdlet by including the optional parameter -ColocationStatus.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: Proximity placement group colocation status can be viewed using the portal, CLI, and PowerShell.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: Unknown: At least one of the VM resources are deallocated. After re-starting them successfully, the status should go back to Aligned.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: You can do the following to check the alignment status of your proximity placement groups.",
-      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: provides the current alignment status summary of the grouped resources.",
-      "Planned maintenance and Proximity Placement Groups > Realign resources :: If a proximity placement group is Not Aligned, you can stop\\deallocate, and then restart the affected resources. If the VM is in an availability set or a scale set, all VMs in the availability set or scale set must be stopped\\deallocated first before restarting them.",
-      "Planned maintenance and Proximity Placement Groups > Realign resources :: If there is an allocation failure due to deployment constraints, you may have to stop\\deallocate all resources in the affected proximity placement group (including the aligned resources) first, and then restart them to restore alignment.",
-      "Use intent to specify VM sizes :: Only one availability zone can be specified.",
-      "Use intent to specify VM sizes :: Proximity Placement Group creation or update will succeed only when at least one data center supports all the VM Sizes specified in the intent. Otherwise, the creation or update will fail with \"OverconstrainedAllocationRequest\", indicating that the combination of VM Sizes can't be supported within a proximity placement group. The intent does not provide any capacity reservation or guarantee. The VM Sizes and zone given in intent are used to select an appropriate data center, reducing the chances of failure if the desired VM size isn't available in a data center. Allocation failures can still occur if there is no more capacity for a VM size at the time of deployment.",
-      "Use intent to specify VM sizes :: The availability zone parameter can only be provided during the creation of the proximity placement group and can't be modified later.",
-      "Use intent to specify VM sizes :: The zone parameter can only be use with intent, it can't be used alone.",
-      "Use intent to specify VM sizes :: To use intent for your proximity placement groups, ensure that the API version is 2021-11-01 or higher",
-      "Use intent to specify VM sizes :: When specifying intent, you can also add the optional zone parameter to specify an availability zone, indicating that the proximity placement group must be created within a specific availability zone. Note the following points when providing the zone parameter:",
-      "Use intent to specify VM sizes :: You can use the optional intent parameter to provide the intended VM Sizes to be part of the proximity placement group. This parameter can be specified at the time of creating a proximity placement group or it can be added/modified while updating a proximity placement group after deallocating all of the VMs.",
-      "Use intent to specify VM sizes > Best Practices while using intent :: Creating or adding VMs with sizes that are not included in the intent is allowed, but not recommended. The size may not exist in the selected datacenter and can result in failures at the time of VM deployment.",
-      "Use intent to specify VM sizes > Best Practices while using intent :: For existing placement groups, we recommend you include the sizes of the existing VMs when updating the intent, in order to avoid failure when redeploying the VMs.",
-      "Use intent to specify VM sizes > Best Practices while using intent :: If you provide an availability zone in the intent, ensure that the availability zone of the VMs you deploy match with what that specified in the intent, to avoid errors while deploying VMs.",
-      "Use intent to specify VM sizes > Best Practices while using intent :: Provide an availability zone for your proximity placement group only when you provide an intent. Providing an availability zone without an intent will result in an error when creating the proximity placement group.",
-      "Use intent to specify VM sizes > Intent can be affected with decommissioning :: Azure may retire an entire VM family or a specific set of VM sizes. If you have such a VM size in the intent, you may have to either remove it or replace it with a different size before the retirement date for the original VM size. Otherwise, the intent will no longer be valid.",
-      "Use intent to specify VM sizes > Intent can be affected with decommissioning :: It is possible that after creating a proximity placement group with intent and before deploying VMs, planned maintenance events such as hardware decommissioning at an Azure datacenter could occur, resulting in the combination of VM Sizes specified in the intent not being available in the data center. In such cases, an \"OverconstrainedAllocationRequest\" error will occur, even while deploying VMs of sizes specified in the intent. You can try deallocating all the resources in the proximity placement group and recreate them to get a data center that can accommodate the intent. If there is no datacenter with the specified VM Sizes after the decommissioning, you may have to modify the intent to use a different combination of VM Sizes, since the combination of VM sizes is no longer supported.",
-      "Using Proximity Placement Groups :: A proximity placement group is a colocation constraint rather than a pinning mechanism. It's pinned to a specific data center with the deployment of the first resource to use it. Once all resources using the proximity placement group have been stopped (deallocated) or deleted, it's no longer pinned. Therefore, whenever you use a proximity placement group with multiple VM series, it's important to specify all the required types upfront in a template if possible or follow a deployment sequence, which will improve your chances for a successful deployment. If your deployment fails, restart the deployment with the VM size, which has failed as the first size to be deployed.",
-      "Using Proximity Placement Groups :: A proximity placement group is a resource in Azure. You need to create one before using it with other resources. Once created, it could be used with virtual machines, availability sets, or virtual machine scale sets.",
-      "Using Proximity Placement Groups :: In the case of availability sets and virtual machine scale sets, you should set the proximity placement group at the resource level rather than the individual virtual machines.",
-      "Using Proximity Placement Groups :: You can also move an existing resource into a proximity placement group. When moving a resource into a proximity placement group, you should stop (deallocate) the asset first since it will be redeployed potentially into a different data center in the region to satisfy the colocation constraint.",
-      "Using Proximity Placement Groups :: You specify a proximity placement group when creating compute resources providing the proximity placement group ID.",
-      "What to expect when using Proximity Placement Groups :: If the proximity placement group is created with intent, the VMs are not required to be deployed in any particular order and are not required to be batched using a single ARM template, since the intent is used to select a datacenter that supports all VM sizes indicated in the intent.",
-      "What to expect when using Proximity Placement Groups :: In the case of elastic workloads, where you add and remove VM instances, having a proximity placement group constraint on your deployment may result in a failure to satisfy the request resulting in AllocationFailure error.",
-      "What to expect when using Proximity Placement Groups :: Proximity placement groups offer colocation in the same data center. However, because proximity placement groups represent an additional deployment constraint, allocation failures can occur. There are few use cases where you may see allocation failures when using proximity placement groups:",
-      "What to expect when using Proximity Placement Groups :: Stopping (deallocate) and starting your VMs as needed is another way to achieve elasticity. Since the capacity is not kept once you stop (deallocate) a VM, starting it again may result in an AllocationFailure error.",
-      "What to expect when using Proximity Placement Groups :: VM start and redeploy operations will continue to respect the Proximity Placement Group once successfully configured.",
-      "What to expect when using Proximity Placement Groups :: When you ask for the first virtual machine in the proximity placement group, the data center is automatically selected. In some cases, a second request for a different VM size, may fail if it doesn't exist in that data center. In this case, an OverconstrainedAllocationRequest error is returned. To avoid this error, try changing the order in which you deploy your VM sizes or have both resources deployed using a single ARM template."
-    ]
-  },
   "capacity-reservation-overview": {
     "name": "On-demand capacity reservation",
     "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-overview",
-    "readUtc": "2026-12-11",
+    "readUtc": "2026-12-21",
     "pageUpdatedUtc": "2026-11-23",
     "facts": [
       "(top) :: After Azure accepts your reservation request, it's available for VMs with matching configurations. To consume capacity reservation, the VM has to specify the reservation in its properties. Otherwise, the capacity reservation isn't used. One benefit of this design is that you can target only critical workloads to reservations and other noncritical workloads can run without reserved capacity.",
@@ -6483,6 +6323,166 @@
       "Work with capacity reservation :: The group specifies the Azure location:",
       "Work with capacity reservation :: To consume capacity reservation, specify the capacity reservation group as one of the VM properties. If the group doesn't have a reservation matching the size and location, Azure returns an error message.",
       "Work with capacity reservation :: You can adjust the quantity reserved for reservation after initial deployment by changing the capacity property. Other changes to capacity reservation, such as VM size or location, aren't permitted. We recommend that you create a new reservation, migrate any existing VMs, and then delete the old reservation if it's no longer needed."
+    ]
+  },
+  "capacity-reservation-modify": {
+    "name": "Modify a capacity reservation",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-modify",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2026-06-24",
+    "facts": [
+      "(top) :: After you create a capacity reservation group and a capacity reservation, you might want to modify your reservations. This article explains how to do the following actions by using the API, the Azure portal, and PowerShell.",
+      "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Uniform scale set ✔️ Flexible scale sets",
+      "(top) :: Delete the capacity reservation group and capacity reservation.",
+      "(top) :: Resize VMs associated to a capacity reservation group.",
+      "(top) :: Update the number of instances reserved in a capacity reservation.",
+      "Delete a capacity reservation group and capacity reservation :: Azure allows a group to be deleted when all the member capacity reservations are deleted and no VMs are associated to the group.",
+      "Delete a capacity reservation group and capacity reservation :: To delete a capacity reservation, first find out all of the VMs that are associated to it. The list of VMs is available under the virtualMachinesAssociated property.",
+      "Delete a capacity reservation group and capacity reservation > tab api3 :: After all the VMs are removed from the capacity reservation group, delete the member capacity reservations:",
+      "Delete a capacity reservation group and capacity reservation > tab api3 :: First, find all the VMs associated to the capacity reservation group and dissociate them:",
+      "Delete a capacity reservation group and capacity reservation > tab api3 :: From the preceding response, find the names of all the VMs under the virtualMachinesAssociated property. Remove them from the capacity reservation group by using the steps in Remove a VM association to a capacity reservation.",
+      "Delete a capacity reservation group and capacity reservation > tab api3 :: Lastly, delete the parent capacity reservation group:",
+      "Delete a capacity reservation group and capacity reservation > tab cli3 :: Delete the capacity reservation group:",
+      "Delete a capacity reservation group and capacity reservation > tab cli3 :: Delete the capacity reservation:",
+      "Delete a capacity reservation group and capacity reservation > tab cli3 :: Find out all the VMs associated to the capacity reservation group and dissociate them.",
+      "Delete a capacity reservation group and capacity reservation > tab cli3 :: From the preceding response, find out the names of all the VMs under the VirtualMachinesAssociated property and remove them from the capacity reservation group by using the steps in Remove a VM association from a capacity reservation group.",
+      "Delete a capacity reservation group and capacity reservation > tab cli3 :: Run the following command:",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Delete every capacity reservation in the group:",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Delete the capacity reservation group:",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Disassociate every VM.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Find out all the VMs that are associated to the group.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Go to Reservations.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Go to the capacity reservation group.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Go to your capacity reservation group.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Open the Azure portal.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Select Delete at the top of the page.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Select Delete.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Select Resources.",
+      "Delete a capacity reservation group and capacity reservation > tab portal3 :: Select each reservation.",
+      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: Delete the capacity reservation group:",
+      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: Delete the capacity reservation:",
+      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: Find out all the VMs associated to the capacity reservation group and dissociate them.",
+      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: From the preceding response, find out the names of all the VMs under the VirtualMachinesAssociated property. Remove them from the capacity reservation group by using the steps in Remove a VM association from a capacity reservation group.",
+      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: Run the following command:",
+      "Delete a capacity reservation group and capacity reservation > tab powershell3 :: To learn more, see the Azure PowerShell commands Get-AzCapacityReservationGroup, Remove-AzCapacityReservation, and Remove-AzCapacityReservationGroup.",
+      "Next step :: Learn how to remove VMs from a capacity reservation",
+      "Resize VMs associated to a capacity reservation group :: Check if the target size is part of the reservation group.",
+      "Resize VMs associated to a capacity reservation group :: Create a new reservation for that size.",
+      "Resize VMs associated to a capacity reservation group :: Remove the VM from the reservation group before you resize.",
+      "Resize VMs associated to a capacity reservation group :: You must do one of the following options if the VM being resized is currently attached to a capacity reservation group and that group doesn't have a reservation for the target size:",
+      "Resize VMs associated to a capacity reservation group > tab api2 :: Consider the following scenarios:",
+      "Resize VMs associated to a capacity reservation group > tab api2 :: Find out the VM size reserved for each reservation. The following example is for capacityReservationName1, but you can repeat this step for other reservations.",
+      "Resize VMs associated to a capacity reservation group > tab api2 :: Get the names of all capacity reservations within the group.",
+      "Resize VMs associated to a capacity reservation group > tab api2 :: If the target VM size already exists in the group, resize the VM.",
+      "Resize VMs associated to a capacity reservation group > tab api2 :: If the target VM size isn't part of the group, create a new capacity reservation for the target VM.",
+      "Resize VMs associated to a capacity reservation group > tab cli2 :: Consider the following scenarios:",
+      "Resize VMs associated to a capacity reservation group > tab cli2 :: From the response, find the names of all the capacity reservations.",
+      "Resize VMs associated to a capacity reservation group > tab cli2 :: Get the names of all capacity reservations within the capacity reservation group with az capacity reservation group show.",
+      "Resize VMs associated to a capacity reservation group > tab cli2 :: If the target VM size already exists in the group, resize the VM.",
+      "Resize VMs associated to a capacity reservation group > tab cli2 :: If the target VM size isn't part of the group, create a new capacity reservation for the target VM.",
+      "Resize VMs associated to a capacity reservation group > tab cli2 :: To find out the VM sizes reserved for each reservation, run the following commands:",
+      "Resize VMs associated to a capacity reservation group > tab portal2 :: Go to your capacity reservation group.",
+      "Resize VMs associated to a capacity reservation group > tab portal2 :: If the target VM size already exists in the group, resize the VM.",
+      "Resize VMs associated to a capacity reservation group > tab portal2 :: If the target VM size isn't part of the group, create a new capacity reservation for the target VM.",
+      "Resize VMs associated to a capacity reservation group > tab portal2 :: Look at the VM size reserved for each reservation.",
+      "Resize VMs associated to a capacity reservation group > tab portal2 :: Open the Azure portal.",
+      "Resize VMs associated to a capacity reservation group > tab portal2 :: Select Overview.",
+      "Resize VMs associated to a capacity reservation group > tab portal2 :: Select Reservations.",
+      "Resize VMs associated to a capacity reservation group > tab powershell2 :: Consider the following scenarios:",
+      "Resize VMs associated to a capacity reservation group > tab powershell2 :: From the response, find the names of all the capacity reservations.",
+      "Resize VMs associated to a capacity reservation group > tab powershell2 :: Get the names of all capacity reservations within the group with Get-AzCapacityReservationGroup.",
+      "Resize VMs associated to a capacity reservation group > tab powershell2 :: If the target VM size already exists in the group, resize the VM.",
+      "Resize VMs associated to a capacity reservation group > tab powershell2 :: If the target VM size isn't part of the group, create a new capacity reservation for the target VM.",
+      "Resize VMs associated to a capacity reservation group > tab powershell2 :: To find out the VM sizes reserved for each reservation, run the following commands:",
+      "Resize VMs associated to a capacity reservation group > tab powershell2 :: To learn more, see the Azure PowerShell commands Get-AzCapacityReservationGroup and Get-AzCapacityReservation.",
+      "Restore instance quantity :: A well-formed request for reducing the reserved quantity should always succeed no matter the number of VMs associated to the reservation. However, increasing the reserved quantity might require more quota and for Azure to fulfill the request for more capacity. In a rare scenario in which Azure can't fulfill the request to increase the reserved quantity for existing reservations, the reservation might go into a Failed state and become unavailable until the reserved quantity is restored to the original amount.",
+      "Restore instance quantity :: Alternatively, use the currentCapacity field from the capacity reservation's instance view properties to check the capacity of the VM size which was reserved successfully and update the quantity to the current capacity value. See Capacity Reservations - Get.",
+      "Restore instance quantity :: For example, let's say myCapacityReservation has 5 instances reserved. You request 5 extra instances, which makes the total reserved quantity equal to 10. However, because of a constrained capacity situation in the region, Azure can't fulfill the extra 5 instances that you requested. In this case, myCapacityReservation fails to meet its intended state of 10 reserved instances and goes into a Failed state.",
+      "Restore instance quantity :: If a reservation is in a Failed state, all the VMs that are associated to the reservation continue to work as normal.",
+      "Restore instance quantity :: In the Azure portal, go to Change Analysis.",
+      "Restore instance quantity :: Look for the change in the sku.capacity property for that reservation.",
+      "Restore instance quantity :: Search for the name of the capacity reservation.",
+      "Restore instance quantity :: Select the applicable Subscription, Resource group, and Time range settings in the filters.",
+      "Restore instance quantity :: The old quantity reserved is the value under the Old Value column.",
+      "Restore instance quantity :: To resolve this failure, follow these steps to locate the old quantity reserved value:",
+      "Restore instance quantity :: Update myCapacityReservation to the old quantity reserved. After it's updated, the reservation is available immediately for use with your VMs.",
+      "Restore instance quantity :: You can only go back up to 14 days in the past in the Time range filter.",
+      "Update the number of instances reserved :: In rare cases when Azure can't fulfill the request to increase the quantity reserved for existing capacity reservations, a reservation might go into a Failed state and become unavailable until the quantity is restored to the original amount.",
+      "Update the number of instances reserved :: Update the number of virtual machine (VM) instances reserved in a capacity reservation.",
+      "Update the number of instances reserved > tab api1 :: In the request body, update the capacity property to the new count that you want to reserve:",
+      "Update the number of instances reserved > tab api1 :: In this example, the capacity property is now set to 5.",
+      "Update the number of instances reserved > tab cli1 :: To update the quantity reserved, use az capacity reservation update with the updated capacity property.",
+      "Update the number of instances reserved > tab portal1 :: Go to your capacity reservation group.",
+      "Update the number of instances reserved > tab portal1 :: On the Manage Reservations page, enter the new quantity to be reserved in the Instances field.",
+      "Update the number of instances reserved > tab portal1 :: Open the Azure portal.",
+      "Update the number of instances reserved > tab portal1 :: Select Manage Reservation at the top.",
+      "Update the number of instances reserved > tab portal1 :: Select Overview.",
+      "Update the number of instances reserved > tab portal1 :: Select Reservations.",
+      "Update the number of instances reserved > tab portal1 :: Select Save.",
+      "Update the number of instances reserved > tab powershell1 :: To learn more, see the Azure PowerShell command Update-AzCapacityReservation.",
+      "Update the number of instances reserved > tab powershell1 :: To update the quantity reserved, use New-AzCapacityReservation with the updated capacityToReserve property."
+    ]
+  },
+  "proximity-placement-groups": {
+    "name": "Proximity placement groups",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/co-location",
+    "readUtc": "2026-12-21",
+    "pageUpdatedUtc": "2025-12-06",
+    "facts": [
+      "(top) :: A proximity placement group is a logical grouping used to make sure that Azure compute resources are physically located close to each other. Proximity placement groups are useful for workloads where low latency is a requirement.",
+      "(top) :: Applies to: ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets",
+      "(top) :: Low Latency between VMs in a single availability set or a virtual machine scale set.",
+      "(top) :: Low latency between multiple application tiers using different hardware types. For example, running the backend using M-series in an availability set and the front end on a D-series instance, in a scale set, in a single proximity placement group.",
+      "(top) :: Low latency between stand-alone VMs, VMs in multiple Availability Sets, or multiple scale sets. You can have multiple compute resources in a single placement group to bring together a multi-tiered application.",
+      "(top) :: Low latency between stand-alone VMs.",
+      "(top) :: Placing VMs in a single region reduces the physical distance between the instances. Placing them within a single availability zone will also bring them physically closer together. However, as the Azure footprint grows, a single availability zone may span multiple physical data centers, which may result in a network latency impacting your application.",
+      "(top) :: To get VMs as close as possible, achieving the lowest possible latency, you should deploy them within a proximity placement group.",
+      "Best practices :: For the lowest latency, use proximity placement groups together with accelerated networking. For more information, see Create a Linux virtual machine with Accelerated Networking or Create a Windows virtual machine with Accelerated Networking.",
+      "Best practices :: If latency is your first priority, put VMs in a proximity placement group and the entire solution in an availability zone. But, if resiliency is your top priority, spread your instances across multiple availability zones (a single proximity placement group cannot span zones).",
+      "Best practices :: In order to avoid landing on hardware that doesn't support all the VM SKUs and sizes you require, use intent for proximity placement groups. If it is an already existing proximity placement group without intent, you can use a single ARM template with all VM sizes specified to avoid this issue.",
+      "Best practices :: When reusing an existing placement group from which VMs were deleted, wait for the deletion to fully complete before adding VMs to it.",
+      "Next steps :: Deploy a VM to a proximity placement group using the Azure CLI or PowerShell.",
+      "Next steps :: Learn how to optimize network throughput.",
+      "Next steps :: Learn how to test network latency.",
+      "Next steps :: Learn how to use proximity placement groups with SAP applications.",
+      "Planned maintenance and Proximity Placement Groups :: Planned maintenance events, like hardware decommissioning at an Azure datacenter, could potentially affect the alignment of resources in proximity placement groups. Resources may be moved to a different data center, disrupting the collocation and latency expectations associated with the proximity placement group.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: Aligned: Resource is within the same latency envelop of the proximity placement group.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: CLI - colocation status can be obtained through az ppg show by including the optional parameter --include-colocation-status.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: For Availability Sets, you can see information about alignment of individual VMs in the Availability Set Overview page.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: For each proximity placement group, a colocation status property",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: For scale sets, information about alignment of individual instances can be seen in the Instances tab of the Overview page for the scale set.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: Not aligned: At least one VM resource is not aligned with the proximity placement group. The specific resources that are not aligned will also be called out separately in the membership section",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: PowerShell - colocation status can be obtained through Get-AzProximityPlacementGroup cmdlet by including the optional parameter -ColocationStatus.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: Proximity placement group colocation status can be viewed using the portal, CLI, and PowerShell.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: Unknown: At least one of the VM resources are deallocated. After re-starting them successfully, the status should go back to Aligned.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: You can do the following to check the alignment status of your proximity placement groups.",
+      "Planned maintenance and Proximity Placement Groups > Check the alignment status :: provides the current alignment status summary of the grouped resources.",
+      "Planned maintenance and Proximity Placement Groups > Realign resources :: If a proximity placement group is Not Aligned, you can stop\\deallocate, and then restart the affected resources. If the VM is in an availability set or a scale set, all VMs in the availability set or scale set must be stopped\\deallocated first before restarting them.",
+      "Planned maintenance and Proximity Placement Groups > Realign resources :: If there is an allocation failure due to deployment constraints, you may have to stop\\deallocate all resources in the affected proximity placement group (including the aligned resources) first, and then restart them to restore alignment.",
+      "Use intent to specify VM sizes :: Only one availability zone can be specified.",
+      "Use intent to specify VM sizes :: Proximity Placement Group creation or update will succeed only when at least one data center supports all the VM Sizes specified in the intent. Otherwise, the creation or update will fail with \"OverconstrainedAllocationRequest\", indicating that the combination of VM Sizes can't be supported within a proximity placement group. The intent does not provide any capacity reservation or guarantee. The VM Sizes and zone given in intent are used to select an appropriate data center, reducing the chances of failure if the desired VM size isn't available in a data center. Allocation failures can still occur if there is no more capacity for a VM size at the time of deployment.",
+      "Use intent to specify VM sizes :: The availability zone parameter can only be provided during the creation of the proximity placement group and can't be modified later.",
+      "Use intent to specify VM sizes :: The zone parameter can only be use with intent, it can't be used alone.",
+      "Use intent to specify VM sizes :: To use intent for your proximity placement groups, ensure that the API version is 2021-11-01 or higher",
+      "Use intent to specify VM sizes :: When specifying intent, you can also add the optional zone parameter to specify an availability zone, indicating that the proximity placement group must be created within a specific availability zone. Note the following points when providing the zone parameter:",
+      "Use intent to specify VM sizes :: You can use the optional intent parameter to provide the intended VM Sizes to be part of the proximity placement group. This parameter can be specified at the time of creating a proximity placement group or it can be added/modified while updating a proximity placement group after deallocating all of the VMs.",
+      "Use intent to specify VM sizes > Best Practices while using intent :: Creating or adding VMs with sizes that are not included in the intent is allowed, but not recommended. The size may not exist in the selected datacenter and can result in failures at the time of VM deployment.",
+      "Use intent to specify VM sizes > Best Practices while using intent :: For existing placement groups, we recommend you include the sizes of the existing VMs when updating the intent, in order to avoid failure when redeploying the VMs.",
+      "Use intent to specify VM sizes > Best Practices while using intent :: If you provide an availability zone in the intent, ensure that the availability zone of the VMs you deploy match with what that specified in the intent, to avoid errors while deploying VMs.",
+      "Use intent to specify VM sizes > Best Practices while using intent :: Provide an availability zone for your proximity placement group only when you provide an intent. Providing an availability zone without an intent will result in an error when creating the proximity placement group.",
+      "Use intent to specify VM sizes > Intent can be affected with decommissioning :: Azure may retire an entire VM family or a specific set of VM sizes. If you have such a VM size in the intent, you may have to either remove it or replace it with a different size before the retirement date for the original VM size. Otherwise, the intent will no longer be valid.",
+      "Use intent to specify VM sizes > Intent can be affected with decommissioning :: It is possible that after creating a proximity placement group with intent and before deploying VMs, planned maintenance events such as hardware decommissioning at an Azure datacenter could occur, resulting in the combination of VM Sizes specified in the intent not being available in the data center. In such cases, an \"OverconstrainedAllocationRequest\" error will occur, even while deploying VMs of sizes specified in the intent. You can try deallocating all the resources in the proximity placement group and recreate them to get a data center that can accommodate the intent. If there is no datacenter with the specified VM Sizes after the decommissioning, you may have to modify the intent to use a different combination of VM Sizes, since the combination of VM sizes is no longer supported.",
+      "Using Proximity Placement Groups :: A proximity placement group is a colocation constraint rather than a pinning mechanism. It's pinned to a specific data center with the deployment of the first resource to use it. Once all resources using the proximity placement group have been stopped (deallocated) or deleted, it's no longer pinned. Therefore, whenever you use a proximity placement group with multiple VM series, it's important to specify all the required types upfront in a template if possible or follow a deployment sequence, which will improve your chances for a successful deployment. If your deployment fails, restart the deployment with the VM size, which has failed as the first size to be deployed.",
+      "Using Proximity Placement Groups :: A proximity placement group is a resource in Azure. You need to create one before using it with other resources. Once created, it could be used with virtual machines, availability sets, or virtual machine scale sets.",
+      "Using Proximity Placement Groups :: In the case of availability sets and virtual machine scale sets, you should set the proximity placement group at the resource level rather than the individual virtual machines.",
+      "Using Proximity Placement Groups :: You can also move an existing resource into a proximity placement group. When moving a resource into a proximity placement group, you should stop (deallocate) the asset first since it will be redeployed potentially into a different data center in the region to satisfy the colocation constraint.",
+      "Using Proximity Placement Groups :: You specify a proximity placement group when creating compute resources providing the proximity placement group ID.",
+      "What to expect when using Proximity Placement Groups :: If the proximity placement group is created with intent, the VMs are not required to be deployed in any particular order and are not required to be batched using a single ARM template, since the intent is used to select a datacenter that supports all VM sizes indicated in the intent.",
+      "What to expect when using Proximity Placement Groups :: In the case of elastic workloads, where you add and remove VM instances, having a proximity placement group constraint on your deployment may result in a failure to satisfy the request resulting in AllocationFailure error.",
+      "What to expect when using Proximity Placement Groups :: Proximity placement groups offer colocation in the same data center. However, because proximity placement groups represent an additional deployment constraint, allocation failures can occur. There are few use cases where you may see allocation failures when using proximity placement groups:",
+      "What to expect when using Proximity Placement Groups :: Stopping (deallocate) and starting your VMs as needed is another way to achieve elasticity. Since the capacity is not kept once you stop (deallocate) a VM, starting it again may result in an AllocationFailure error.",
+      "What to expect when using Proximity Placement Groups :: VM start and redeploy operations will continue to respect the Proximity Placement Group once successfully configured.",
+      "What to expect when using Proximity Placement Groups :: When you ask for the first virtual machine in the proximity placement group, the data center is automatically selected. In some cases, a second request for a different VM size, may fail if it doesn't exist in that data center. In this case, an OverconstrainedAllocationRequest error is returned. To avoid this error, try changing the order in which you deploy your VM sizes or have both resources deployed using a single ARM template."
     ]
   }
 }

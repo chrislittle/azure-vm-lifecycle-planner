@@ -2334,6 +2334,37 @@ test build: its entry goes in this section.
     `about-these-results.txt` (the three facts, and that their "Check:" never changes the
     readiness).
 
+## After 1.0.0 (2026-12-21): the sources of the weekly check of 2026-12-21
+
+Two source-watch issues (#47, #48), cleared in one change. No customer text changed.
+
+- **Lower cached limits for the Arm64 Lpsv5 and Mpsv4 / Mpdsv4 sizes** (#47;
+  `node tools/azure-sources.mjs --update`, 65 physical regions, 1,622 sizes as before). The
+  regions now disagree on CombinedTempDiskAndCachedIOPS (all 18 sizes) and the cached read and
+  write bytes per second (12 of them) of Standard_L16ps_v5 to L128ps_v5, Standard_M16ps_v4 to
+  M128ps_v4 and Standard_M16pds_v4 to M128pds_v4: 42 values, the same 42 that the issue lists
+  (for example Standard_L128ps_v5: 576000 -> 50000 IOPS, 8 GB/s -> 2 GB/s). As for the Arm64
+  v7 sizes in 0.9.10-beta, the tool keeps the safer value (the lower one) and lists the 18
+  sizes in `differsByRegion` (now 54 sizes). None of them is ever suggested (Arm64; and they
+  read "Current or Extended" with no move), so the values show in no output. **Answer
+  changes:** none. The four sample lists (summary, targets, not-checked, report and about
+  file) and the made-up list of 4,000 VMs (seed 7) give the same results, except the read
+  dates in the about file. A made-up VM on each of the 18 sizes, with high and low cached disk
+  values, also gives the same output. The NVA policy read the same (1.4.0); only its read
+  date changed.
+- **Migrate from Azure Disk Encryption to encryption at host** (#48). Microsoft reworded the
+  note on post-quantum cryptography: it is now one sentence ("Also, ... has no planned
+  support for post-quantum cryptography (PQC)"), and the advice to validate customer-managed
+  keys moved into the next paragraph. The retirement date (September 15, 2028) and "The
+  migration process requires creating new disks and VMs" are the same, so the words of the
+  tool that cite the page (`js/extras.js`, `js/reasons.js`) do not change. Only the snapshot
+  changed (`node tools/watch-sources.mjs --update`). No other page had a changed line; eight
+  pages show a new "last updated" date only (among them ebdsv6, whose Ultra Disk and Premium
+  SSD v2 limits are the same). The snapshot now keeps the pages in the order of
+  `tools/sources.mjs` (the three placement pages of 1.0.0 had a different order).
+- `node tools/premium-v2-ultra.mjs --update` after the new snapshot: only the read dates (and
+  the date of the ebdsv6 page) changed, not one limit.
+
 ## Next
 
 - Before each release: `node tools/set-version.mjs <version>`, then check the screen
