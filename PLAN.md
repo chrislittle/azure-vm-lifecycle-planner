@@ -2429,7 +2429,11 @@ was told to upgrade Windows Server 2016 first. Agreed with the owner 2026-12-22.
   `redhat` `8.4`, and `redhat` `8.10` after `dnf update`. Its image SKU stayed `84-gen2`.
   Azure gave the Linux values some minutes after the VM was created, so a new VM can be blank
   for a short time.
-- **Pending:** the Windows Server 2016 VM after its in-place upgrade to 2022.
+  A Windows Server 2016 VM after an in-place upgrade to 2022 reported
+  `Windows Server 2022 Datacenter` `10.0.20348.6019`. Its image SKU stayed
+  `2016-datacenter-gensecond`. With the final query, the tool showed the running OS as "Good to
+  know" for the two upgraded VMs, and the NVMe step for the VM that runs RHEL 8.0. Version 1.0.1
+  gave the wrong step for the two upgraded VMs, and no NVMe note for the RHEL 8.0 VM.
 
 ## Next
 

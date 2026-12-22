@@ -372,6 +372,6 @@ test('running OS: the page says when to run the query, and what an empty running
     const page = read('index.html');
     assert.ok(page.includes('Run the query while the VMs run: Azure does not give the running OS of a stopped (deallocated) VM.'));
     // The image can then give a pass, so "not as a pass" is not for these two columns.
-    assert.ok(page.includes('If another column is empty, the details of the VM show that fact under "To check", not as a pass. <strong>Running OS name</strong> and <strong>Running OS version</strong> are different: if they are empty, this tool uses the OS of the image.'));
+    assert.ok(page.includes('If another column is empty, the details of the VM show that fact under "To check", not as a pass. The rule for <strong>Running OS name</strong> and <strong>Running OS version</strong> is different: if they are empty, this tool uses the OS of the image.'));
     assert.ok(!page.includes('This tool does not show an empty column as a pass.'));
 });
