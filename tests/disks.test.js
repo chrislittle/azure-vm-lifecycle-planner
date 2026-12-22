@@ -147,10 +147,11 @@ test('disk limits: the new columns are read; a blank or an unreadable value is n
     assert.equal(diskTotals(one({ ...DISKS, 'Disk IOPS (uncached disks)': '1,00' }).extra).uncached.iops, null);
     // The columns are optional, at the end, in the order of the query; "Facts from your list" shows them.
     const names = COLUMNS.map((c) => c.name);
-    assert.deepEqual(names.slice(-11, -4), ['Disk types', 'Disk types (uncached disks)', 'Disk IOPS (uncached disks)', 'Disk MBps (uncached disks)', 'Disk IOPS (cached disks)', 'Disk MBps (cached disks)', 'Disks']);
-    assert.ok(COLUMNS.slice(-11, -4).every((c) => !c.required));
+    // 1.0.0 adds the four placement columns after them, and 1.1.0 the two running OS columns.
+    assert.deepEqual(names.slice(-13, -6), ['Disk types', 'Disk types (uncached disks)', 'Disk IOPS (uncached disks)', 'Disk MBps (uncached disks)', 'Disk IOPS (cached disks)', 'Disk MBps (cached disks)', 'Disks']);
+    assert.ok(COLUMNS.slice(-13, -6).every((c) => !c.required));
     const disksGroup = FACT_GROUPS.find(([g]) => g === 'Disks and network')[1];
-    for (const c of names.slice(-11, -4)) assert.ok(disksGroup.includes(c), c);
+    for (const c of names.slice(-13, -6)) assert.ok(disksGroup.includes(c), c);
 });
 
 // ---------------------------------------------------------------------------

@@ -2,23 +2,23 @@
 // table, and the downloads. Everything stays in this browser tab: nothing is
 // sent anywhere, and nothing is stored.
 
-import sizes from '../data/sizes.js?v=1.0.1';
-import endOfLife from '../data/end-of-life.js?v=1.0.1';
-import capacity from '../data/capacity.js?v=1.0.1';
-import nvme from '../data/nvme-images.js?v=1.0.1';
-import query from './query.js?v=1.0.1';
-import sample from './sample.js?v=1.0.1';
-import { SizeTable } from './lifecycle.js?v=1.0.1';
-import { COLUMNS, readList } from './input.js?v=1.0.1';
-import { capacityRestricted, plan, toMachine } from './planner.js?v=1.0.1';
-import { optionReason, reasonFor } from './reasons.js?v=1.0.1';
-import { COMPARE_HINT, MBPS_NOTE, cardNotes, cardTitle, linkParts, seriesList, sizeCard, sizeComparison, whatToDo, whyLines } from './details.js?v=1.0.1';
-import { factsRead, generationHint, generationShown, whereWords, workloadFound } from './evidence.js?v=1.0.1';
-import { REPORT_NAME, reportHtml } from './report.js?v=1.0.1';
-import { GOOD_TO_KNOW, GROUPS, GUIDANCE, datesWords, NOT_FOUND, NO_CONDITIONS, OTHER_SIZES_FIT, OTHER_STEPS, PATTERNS, PROCESSOR_NOTE, SIZE_USED, STEPS, serviceManaged, answerWords, capacityWords, conditionsWords, dateWords, PREVIEW_LINK, stageShort } from './words.js?v=1.0.1';
-import * as F from './files.js?v=1.0.1';
-import { makeZip } from './zip.js?v=1.0.1';
-import version from './version.js?v=1.0.1';
+import sizes from '../data/sizes.js?v=1.1.0';
+import endOfLife from '../data/end-of-life.js?v=1.1.0';
+import capacity from '../data/capacity.js?v=1.1.0';
+import nvme from '../data/nvme-images.js?v=1.1.0';
+import query from './query.js?v=1.1.0';
+import sample from './sample.js?v=1.1.0';
+import { SizeTable } from './lifecycle.js?v=1.1.0';
+import { missingColumnMessages, readList } from './input.js?v=1.1.0';
+import { capacityRestricted, plan, toMachine } from './planner.js?v=1.1.0';
+import { optionReason, reasonFor } from './reasons.js?v=1.1.0';
+import { COMPARE_HINT, MBPS_NOTE, cardNotes, cardTitle, linkParts, seriesList, sizeCard, sizeComparison, whatToDo, whyLines } from './details.js?v=1.1.0';
+import { factsRead, generationHint, generationShown, whereWords, workloadFound } from './evidence.js?v=1.1.0';
+import { REPORT_NAME, reportHtml } from './report.js?v=1.1.0';
+import { GOOD_TO_KNOW, GROUPS, GUIDANCE, datesWords, NOT_FOUND, NO_CONDITIONS, OTHER_SIZES_FIT, OTHER_STEPS, PATTERNS, PROCESSOR_NOTE, SIZE_USED, STEPS, serviceManaged, answerWords, capacityWords, conditionsWords, dateWords, PREVIEW_LINK, stageShort } from './words.js?v=1.1.0';
+import * as F from './files.js?v=1.1.0';
+import { makeZip } from './zip.js?v=1.1.0';
+import version from './version.js?v=1.1.0';
 
 const table = new SizeTable(sizes.sizes);
 const vms = (n) => `${n} ${n === 1 ? 'VM' : 'VMs'}`;
@@ -136,12 +136,7 @@ function run() {
         current = { list, plan: p, now, ...indexOf(p) };
         const msgs = [message('ok', `This tool made the results for ${vms(machines.length)} in your browser. It sent no data.`)];
         if (list.notes.length) msgs.push(message('note', 'Note:', list.notes));
-        const missing = COLUMNS.map((c) => c.name).filter((c) => !(c in list.map));
-        if (missing.length) msgs.push(message('note', 'Your list does not have all the columns that the Azure Resource Graph query in step 1 gives.', [
-            `Columns not in your list: ${missing.join(', ')}.`,
-            'The details of each VM show these facts under "To check".',
-            'To get all the facts, run the query in step 1 and load its CSV file.',
-        ]));
+        for (const x of missingColumnMessages(list.map)) msgs.push(message('note', x.title, x.items));
         box.replaceChildren(...msgs);
         filter = 'all'; $('find').value = '';
         showSources(now);

@@ -9,9 +9,9 @@
 <meta name="referrer" content="no-referrer">
 <title>VM Lifecycle Planner for Azure</title>
 <meta name="description" content="Give this tool your Azure VM list. It shows the lifecycle stage of each VM and the supported v5, v6 and v7 sizes. It runs only in your browser.">
-<link rel="stylesheet" href="style.css?v=1.0.1">
+<link rel="stylesheet" href="style.css?v=1.1.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6bcb'/%3E%3Cpath d='M8 22V10h4v12zm6 0V6h4v16zm6 0v-8h4v8z' fill='white'/%3E%3C/svg%3E">
-<script type="module" src="js/page.js?v=1.0.1"></script>
+<script type="module" src="js/page.js?v=1.1.0"></script>
 </head>
 <body>
 <header class="top">
@@ -43,11 +43,11 @@
           <div class="code-head"><span>Azure Resource Graph query</span><button type="button" id="copy-query" class="small">Copy query</button></div>
           <pre id="query" tabindex="0" aria-label="Azure Resource Graph query"></pre>
         </div>
-        <p class="hint">The query lists each VM in the subscriptions that you can see. It gives the facts that this tool needs, for example the size, generation, OS image, NICs, disks, accelerated networking and Azure Disk Encryption.</p>
+        <p class="hint">The query lists each VM in the subscriptions that you can see. It gives the facts that this tool needs, for example the size, generation, OS image, NICs, disks, accelerated networking and Azure Disk Encryption. Run the query while the VMs run: Azure does not give the running OS of a stopped (deallocated) VM.</p>
       </div>
       <div class="card">
         <h3>By hand</h3>
-        <p>If you make the list yourself, use the template. Only <strong>VM name</strong>, <strong>Current size</strong> and <strong>Generation</strong> are necessary. If one of these three columns is empty, the result is "Not checked". If another column is empty, the details of the VM show that fact under "To check". This tool does not show an empty column as a pass.</p>
+        <p>If you make the list yourself, use the template. Only <strong>VM name</strong>, <strong>Current size</strong> and <strong>Generation</strong> are necessary. If one of these three columns is empty, the result is "Not checked". If another column is empty, the details of the VM show that fact under "To check". If <strong>Running OS name</strong> and <strong>Running OS version</strong> are empty, this tool reads the OS from the image. This tool does not show an empty column as a pass.</p>
         <p><a class="button secondary" href="template.csv" download="vm-list-template.csv">Download the template</a></p>
         <p class="hint">In Excel, select the rows and the header row. Copy them. Paste them in step 2.</p>
       </div>

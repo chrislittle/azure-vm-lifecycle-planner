@@ -69,7 +69,33 @@ export const COLUMNS = [
     { name: 'Host group' },
     { name: 'Proximity placement group' },
     { name: 'Capacity reservation group' },
+    // The OS that the VM runs now, as the VM agent reports it (query 1.1.0 and later). Optional:
+    // with no value, the image tells the OS, as before.
+    { name: 'Running OS name' },
+    { name: 'Running OS version' },
 ];
+const RUNNING_OS_COLUMNS = ['Running OS name', 'Running OS version'];
+
+// What the page says when the list does not have all the columns: [{ title, items }]. The two
+// running OS columns have their own words (1.1.0): without them the image tells the OS, so
+// those facts are not under "To check".
+export function missingColumnMessages(map) {
+    const missing = COLUMNS.map((c) => c.name).filter((c) => !(c in map));
+    const running = missing.filter((c) => RUNNING_OS_COLUMNS.includes(c));
+    const other = missing.filter((c) => !RUNNING_OS_COLUMNS.includes(c));
+    const out = [];
+    if (other.length) out.push({ title: 'Your list does not have all the columns that the Azure Resource Graph query in step 1 gives.', items: [
+        `Columns not in your list: ${other.join(', ')}.`,
+        'The details of each VM show these facts under "To check".',
+        'To get all the facts, run the query in step 1 and load its CSV file.',
+    ] });
+    if (running.length) out.push({ title: 'Your list does not have all the facts about the OS that each VM runs now.', items: [
+        `Columns not in your list: ${running.join(', ')}.`,
+        'Without these columns, this tool reads the OS version from the image of the VM. Azure does not change the image after an OS upgrade.',
+        'To get these columns, run the query in step 1 while the VMs run. Then load its CSV file.',
+    ] });
+    return out;
+}
 
 // A header as it is compared: case, spaces, dashes, underscores and dots ignored.
 export const headerKey = (text) => String(text ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');

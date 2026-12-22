@@ -1,8 +1,8 @@
 // The reason for each answer, in the customer's words. One sentence or two,
 // with the numbers that matter. Shown to the owner as one list (PLAN.md).
 
-import { mappingFor, sizeGeneration, sizeRetirement } from './lifecycle.js?v=1.0.1';
-import { GUIDANCE, dateWords, namedLink, stageWords } from './words.js?v=1.0.1';
+import { mappingFor, sizeGeneration, sizeRetirement } from './lifecycle.js?v=1.1.0';
+import { GUIDANCE, dateWords, namedLink, runsWords, stageWords } from './words.js?v=1.1.0';
 
 const SERIES = { v5: 'v5', v6: 'v6', v7: 'v7', gen1Route: 'Generation 2', burstable: 'burstable' };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -29,7 +29,9 @@ export const REASONS = {
     // supported operating system (OS) version".
     'not-built-yet': ({ facts }) => {
         const linux = Boolean(facts?.linux);
-        return 'To change a VM from Generation 1 to Generation 2, use the Trusted launch upgrade from Microsoft. You cannot undo this upgrade. This tool does not give the steps. '
+        // facts.running: the OS that the VM runs now, when the image names another one (1.1.0).
+        return (facts?.running ? `${runsWords(facts.running, facts.image)} ` : '')
+            + 'To change a VM from Generation 1 to Generation 2, use the Trusted launch upgrade from Microsoft. You cannot undo this upgrade. This tool does not give the steps. '
             + 'The OS must be a version that Trusted launch supports. '
             + 'The list does not give the facts for these conditions. '
             + 'If Azure Backup is on, it must use the Enhanced policy. '
@@ -39,7 +41,9 @@ export const REASONS = {
             + `See the Microsoft page: ${GUIDANCE.gen1Upgrade}.`;
     },
     // "For Windows Server 2016 only, workaround is to update the Guest OS to Windows Server 2019 or 2022."
-    'gen1-windows-server-2016': ({ facts }) => `${facts?.image ? `The image ${facts.image} is Windows Server 2016. ` : ''}`
+    // facts.running: the OS that the VM runs now (1.1.0). With it, facts.image is only an image
+    // that names another OS version.
+    'gen1-windows-server-2016': ({ facts }) => `${facts?.running ? `${runsWords(facts.running, facts.image)} ` : facts?.image ? `The image ${facts.image} is Windows Server 2016. ` : ''}`
         + 'Microsoft does not support the Trusted launch upgrade of a Generation 1 VM with Windows Server 2016. '
         + 'First, update the guest OS to Windows Server 2019 or 2022 with an in-place upgrade. '
         + 'Then use the Trusted launch upgrade to change the VM to Generation 2. You cannot undo this upgrade. This tool does not give the steps. '
@@ -62,7 +66,7 @@ export const REASONS = {
         + `See the Microsoft page: ${GUIDANCE.gen1Upgrade}.`,
     // "For custom OS images or disks, the base image should be Trusted launch capable."
     'gen1-custom-image': ({ facts }) => `Check: the list gives no Azure Marketplace image for this VM.${facts?.imageId ? ` The image ID is ${facts.imageId}.` : ''} `
-        + `This tool cannot tell the OS version. ${GEN1_NOT_FOR} `
+        + `${facts?.running ? runsWords(facts.running) : 'This tool cannot tell the OS version.'} ${GEN1_NOT_FOR} `
         + (facts?.osKnown ? '' : 'For Linux, Microsoft supports the upgrade only from a supported OS image in the Azure Marketplace. ')
         + `For a custom image, the base image must be Trusted launch capable. See the Microsoft page: ${GUIDANCE.gen1Upgrade}.`,
     'gen1-image-unknown': () => 'Check: the list does not give the OS image. This tool cannot tell if Microsoft supports the Trusted launch upgrade for this VM. '
@@ -149,7 +153,9 @@ const GEN1_BOX_UNKNOWN = 'This tool cannot see if this VM can change to Generati
 export function gen1BoxWords(vm) {
     const g = vm && vm.gen1Upgrade;
     const f = g && GEN1_BOX[g.code];
-    return `${f ? f(g.facts) : GEN1_BOX_UNKNOWN} ${namedLink(GUIDANCE.gen1Upgrade)}`;
+    // The image names another OS version (1.1.0): say which one this tool used.
+    const used = g && g.facts && g.facts.running && g.facts.image ? ` This tool used the OS that the VM runs (${g.facts.running}), not the image.` : '';
+    return `${f ? f(g.facts) : GEN1_BOX_UNKNOWN}${used} ${namedLink(GUIDANCE.gen1Upgrade)}`;
 }
 
 const MAPPING_CODES = ['not-in-region', 'family-not-in-region', 'no-shape-fit', 'too-few-data-disks', 'too-few-nics',

@@ -2494,12 +2494,12 @@ test('Azure Disk Encryption: vm-summary.csv gives the pool words for a scale set
     }
 });
 
-test('1.0.0: no beta words; the README says that the columns stay the same', async () => {
+test('1.0.0: no beta words; the README says that the columns keep their names and order', async () => {
     const version = (await import('../js/version.js')).default;
     assert.match(version, /^\d+\.\d+\.\d+$/, 'a release version, not a beta');
     const flat = read('README.md').replace(/\r?\n\s*/g, ' ');
     assert.ok(flat.includes(`**Status:** version <!-- fact:version -->${version}<!-- /fact -->. The results are advice.`));
-    assert.ok(flat.includes('From version 1.0.0, the columns of the CSV files and the columns of the Resource Graph query stay the same.'));
+    assert.ok(flat.includes('From version 1.0.0, the columns of the CSV files and the columns of the Resource Graph query keep their names and their order. A new version adds new columns only at the end.'));
     // Nothing a customer sees or gets says beta: the README, the page, the query, and every
     // file of the zip (the history in PLAN.md keeps it).
     const { reportHtml } = await import('../js/report.js');

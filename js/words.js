@@ -1,7 +1,7 @@
 // The customer's words for every result (PLAN.md, "Words for a customer").
 // The logic works with plain labels; only this file says them to a customer.
 
-import { burstableSource } from './lifecycle.js?v=1.0.1';
+import { burstableSource } from './lifecycle.js?v=1.1.0';
 
 // All customer text follows ASD-STE100 Simplified Technical English (owner,
 // 2026-10-09): short sentences, one idea in each, active voice, no contractions.
@@ -66,6 +66,10 @@ export const ONE_WAY = 'One way: change the size of this VM.';
 export const TWO_WAYS_USED = 'Two ways: see "What to do".';
 export const TWO_WAYS = 'Two ways: deploy a new VM in parallel (Microsoft recommends this), or change the size of this VM.';
 export const twoWaysAsFor = (series) => `Two ways, as for ${series}.`;
+
+// The OS that the VM runs now (1.1.0), when an answer uses it. image: the image in words, only
+// when it names another OS version: then the words say which of the two this tool used.
+export const runsWords = (os, image = '') => `This VM runs ${os}.${image ? ` The image is ${image}. This tool used the OS that the VM runs, not the image.` : ''}`;
 
 // Why a size is on the ranked list. processor: the name of the other processor.
 // feature: 'needed' or 'windows' when this size needs the preview feature and the suggested
