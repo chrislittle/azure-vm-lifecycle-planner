@@ -61,6 +61,11 @@ Resources
     instances = anyif(toint(sku.capacity), (isVmss) and tolower(id) == key),
     generation = anyif(tostring(properties.extended.instanceView.hyperVGeneration), (isVm) and tolower(id) == key),
     os = anyif(tostring(vmp.storageProfile.osDisk.osType), (isVm or isVmss) and tolower(id) == key),
+    // The OS that the VM runs now (planner 1.1.0), as the VM agent reports it: the image
+    // can name an older OS version. Blank for a stopped (deallocated) VM, for a
+    // VM whose agent does not report, and for a scale set (its model has no instance view).
+    runningOsName = anyif(tostring(properties.extended.instanceView.osName), (isVm) and tolower(id) == key),
+    runningOsVersion = anyif(tostring(properties.extended.instanceView.osVersion), (isVm) and tolower(id) == key),
     nicCount = anyif(iff(isVmss, array_length(vmp.networkProfile.networkInterfaceConfigurations), array_length(properties.networkProfile.networkInterfaces)), (isVm or isVmss) and tolower(id) == key),
     vmssAcceleratedNics = anyif(countof(tostring(vmp.networkProfile.networkInterfaceConfigurations), '"enableAcceleratedNetworking":true'), (isVmss) and tolower(id) == key),
     dataDiskCount = anyif(array_length(vmp.storageProfile.dataDisks), (isVm or isVmss) and tolower(id) == key),
@@ -148,6 +153,8 @@ Resources
     instances = take_anyif(instances, self == 1),
     generation = take_anyif(generation, self == 1),
     os = take_anyif(os, self == 1),
+    runningOsName = take_anyif(runningOsName, self == 1),
+    runningOsVersion = take_anyif(runningOsVersion, self == 1),
     nicCount = take_anyif(nicCount, self == 1),
     vmssAcceleratedNics = take_anyif(vmssAcceleratedNics, self == 1),
     dataDiskCount = take_anyif(dataDiskCount, self == 1),
@@ -310,5 +317,8 @@ Resources
     ['Dedicated host'] = iff(isempty(hostId) and isempty(hostGroupId), 'No', 'Yes'),
     ['Host group'] = coalesce(hostGroupId, extract(@'(?i)^(.*/hostgroups/[^/]+)/hosts/', 1, hostId), 'None'),
     ['Proximity placement group'] = iff(isempty(ppgId), 'None', ppgId),
-    ['Capacity reservation group'] = iff(isempty(crgId), 'None', crgId)
+    ['Capacity reservation group'] = iff(isempty(crgId), 'None', crgId),
+    // The OS that the VM runs now (planner 1.1.0), blank when Azure does not give it.
+    ['Running OS name'] = runningOsName,
+    ['Running OS version'] = runningOsVersion
 | order by ['VM name'] asc

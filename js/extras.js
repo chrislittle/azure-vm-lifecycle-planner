@@ -3,10 +3,11 @@
 // notes on every target - a problem, or "check" when the list
 // does not say. Unknown is never a pass.
 
-import storageImages from '../data/storage-appliance-images.js?v=1.0.1';
-import nvaImages from '../data/nva-images.js?v=1.0.1';
-import nvme from '../data/nvme-images.js?v=1.0.1';
-import { readCount } from './planner.js?v=1.0.1';
+import storageImages from '../data/storage-appliance-images.js?v=1.1.0';
+import nvaImages from '../data/nva-images.js?v=1.1.0';
+import nvme from '../data/nvme-images.js?v=1.1.0';
+import { readCount } from './planner.js?v=1.1.0';
+import { runsWords } from './words.js?v=1.1.0';
 
 // Yes / No -> true / false; anything else (blank) -> null.
 export function readYesNo(text) {
@@ -25,6 +26,8 @@ export function readExtras(cell) {
     const sql = cell('SQL Server');
     return {
         imagePublisher: cell('Image publisher'), imageOffer: cell('Image offer'), imageSku: cell('Image SKU'),
+        // The OS that the VM runs now, as text (query 1.1.0 and later): runningOs reads it.
+        runningOsName: cell('Running OS name') || null, runningOsVersion: cell('Running OS version') || null,
         acceleratedNicCount: an.value,
         primaryNicAccelerated: yes('Primary NIC accelerated'),
         diskEncryption: yes('Azure Disk Encryption'),
@@ -197,70 +200,175 @@ function onList(os, major, minor) {
     return minor >= row[1];
 }
 
-export function imageSupportsNvme(publisher, offer, sku) {
+// The OS that a Marketplace image names: { os, major, minor }, or null when the image does not
+// tell. os: a key of nvme.linux, 'windows-server' (major: the year), 'windows' (10, 11),
+// 'centos' or 'mariner'. major or minor: null when the image does not give it.
+function imageOs(publisher, offer, sku) {
     const p = String(publisher ?? '').toLowerCase();
     const o = String(offer ?? '').toLowerCase();
     const s = String(sku ?? '').toLowerCase();
     if (!p) return null;   // a custom image: nothing to read
     const both = `${o} ${s}`;
+    const n = (t) => (t ? parseInt(t, 10) : null);
+    const as = (os, m, major = 1, minor = 2) => (m ? { os, major: n(m[major]), minor: n(m[minor]) } : null);
     let m;
     switch (p) {
-        case 'microsoftwindowsserver': {
-            m = /(20\d\d)/.exec(both);
-            return m ? parseInt(m[1], 10) >= nvme.windowsServerFrom : null;
-        }
-        case 'microsoftsqlserver': {
-            m = /ws(20\d\d)/.exec(both);
-            return m ? parseInt(m[1], 10) >= nvme.windowsServerFrom : null;
-        }
-        case 'microsoftwindowsdesktop': {
-            m = /win(?:dows)?-?(\d{1,2})\b/.exec(both);
-            return m ? nvme.windowsClient.includes(parseInt(m[1], 10)) : null;
-        }
-        case 'canonical': {
-            m = /(\d{2})[._](\d{2})/.exec(both);
-            if (!m) return null;
-            const major = parseInt(m[1], 10), minor = parseInt(m[2], 10);
-            if (major < 18) return false;
-            if (minor !== 4) return null;   // an interim release: not on the list either way
-            return nvme.linux.ubuntu.supported.some(([maj]) => maj === major) ? true : null;
-        }
-        case 'redhat': {
+        case 'microsoftwindowsserver': return as('windows-server', /(20\d\d)/.exec(both));
+        case 'microsoftsqlserver': return as('windows-server', /ws(20\d\d)/.exec(both));
+        case 'microsoftwindowsdesktop': return as('windows', /win(?:dows)?-?(\d{1,2})\b/.exec(both));
+        case 'canonical': return as('ubuntu', /(\d{2})[._](\d{2})/.exec(both));
+        case 'redhat':
             // RHEL 10 and later: a two-digit major (10-lvm-gen2, 10_0). Version 1.0 does not exist.
-            m = /^(1\d)(?:[._](\d{1,2}))?(?:[^\d._]|$)/.exec(s) || /^(\d)(?:[._]?(\d{1,2}))?(?:[^\d]|$)/.exec(s);
-            return m ? onList('rhel', parseInt(m[1], 10), m[2] !== undefined ? parseInt(m[2], 10) : null) : null;
-        }
-        case 'suse': {
+            return as('rhel', /^(1\d)(?:[._](\d{1,2}))?(?:[^\d._]|$)/.exec(s) || /^(\d)(?:[._]?(\d{1,2}))?(?:[^\d]|$)/.exec(s));
+        case 'suse':
             m = /sles(-sap)?-(\d+)(?:-sp(\d+))?/.exec(both);
-            return m ? onList(m[1] ? 'sles-sap' : 'sles', parseInt(m[2], 10), m[3] !== undefined ? parseInt(m[3], 10) : 0) : null;
-        }
-        case 'debian': {
-            m = /debian-(\d+)/.exec(both);
-            return m ? onList('debian', parseInt(m[1], 10), 0) : null;
-        }
-        case 'oracle': {
+            return m ? { os: m[1] ? 'sles-sap' : 'sles', major: n(m[2]), minor: n(m[3]) ?? 0 } : null;
+        case 'debian': return as('debian', /debian-(\d+)/.exec(both));
+        case 'oracle':
             // Oracle Linux 10 and later: ol10, ol100 (10.0). Version 1.x does not exist.
-            m = /ol(1\d)(\d?)(?!\d)/.exec(s) || /ol(\d)(\d{0,2})/.exec(s);
-            return m ? onList('oracle', parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : null) : null;
-        }
-        case 'almalinux': {
-            m = /^(\d+)(?:[._](\d+))?/.exec(s);
-            return m ? onList('almalinux', parseInt(m[1], 10), m[2] !== undefined ? parseInt(m[2], 10) : null) : null;
-        }
-        case 'resf': {
-            m = /^(\d+)(?:[._](\d+))?/.exec(s);
-            return m ? onList('rocky', parseInt(m[1], 10), m[2] !== undefined ? parseInt(m[2], 10) : null) : null;
-        }
-        case 'microsoftcblmariner': {
+            return as('oracle', /ol(1\d)(\d?)(?!\d)/.exec(s) || /ol(\d)(\d{0,2})/.exec(s));
+        case 'almalinux': return as('almalinux', /^(\d+)(?:[._](\d+))?/.exec(s));
+        case 'resf': return as('rocky', /^(\d+)(?:[._](\d+))?/.exec(s));
+        case 'microsoftcblmariner':
             m = /azure-linux-(\d+)/.exec(both);
-            if (m) return onList('azurelinux', parseInt(m[1], 10), null);
-            return /cbl-mariner/.test(both) ? false : null;
-        }
-        case 'openlogic':   // CentOS: not on Microsoft's list
-            return false;
-        default:
-            return null;
+            return m ? as('azurelinux', m) : /cbl-mariner/.test(both) ? { os: 'mariner', major: null, minor: null } : null;
+        case 'openlogic':
+            return as('centos', /^(\d)(?:[._](\d{1,2}))?/.exec(s)) || { os: 'centos', major: null, minor: null };
+        default: return null;
     }
+}
+
+// CentOS and CBL-Mariner: not on Microsoft's list, whatever the version.
+const NOT_ON_LIST = ['centos', 'mariner'];
+
+export function imageSupportsNvme(publisher, offer, sku) {
+    const i = imageOs(publisher, offer, sku);
+    if (!i) return null;
+    if (i.os === 'windows-server') return i.major >= nvme.windowsServerFrom;
+    if (i.os === 'windows') return nvme.windowsClient.includes(i.major);
+    if (NOT_ON_LIST.includes(i.os)) return false;
+    if (i.os === 'ubuntu') {
+        if (i.major < 18) return false;
+        if (i.minor !== 4) return null;   // an interim release: not on the list either way
+        return nvme.linux.ubuntu.supported.some(([maj]) => maj === i.major) ? true : null;
+    }
+    return onList(i.os, i.major, i.minor);
+}
+
+// ---------------------------------------------------------------------------
+// The OS that the VM runs now (1.1.0)
+// ---------------------------------------------------------------------------
+
+// The image of a VM can name an older OS version than the VM runs. Windows Server: Microsoft,
+// "In-place upgrade for VMs running Windows Server in Azure" (windows-in-place-upgrade in
+// tools/sources.mjs): "This means that the source image information in the VM properties,
+// including the publisher, offer, and plan, remains unchanged." Linux: measured, not from a
+// Microsoft page. A RHEL 8.4 VM updated to 8.10 kept its image SKU 84-gen2 (2026-12-22).
+// The VM agent reports the OS that runs: Azure gives its name and version. This tool uses it
+// first, then the image.
+// The names of a Linux OS, letters only: the short name of the agent or of the os-release
+// file, and the full name. Read in Azure: ubuntu, redhat, sles, debian. Any other name is not
+// read ("suse" is not here: it can be openSUSE).
+const LINUX_NAMES = new Map(Object.entries({
+    ubuntu: ['ubuntu'],
+    rhel: ['redhat', 'rhel', 'redhatenterpriselinux', 'redhatenterpriselinuxserver'],
+    sles: ['sles', 'suselinuxenterpriseserver'],
+    'sles-sap': ['slessap', 'suselinuxenterpriseserverforsapapplications'],
+    debian: ['debian', 'debiangnulinux'],
+    oracle: ['oracle', 'ol', 'oraclelinux', 'oraclelinuxserver'],
+    almalinux: ['almalinux'],
+    rocky: ['rocky', 'rockylinux'],
+    azurelinux: ['azurelinux', 'microsoftazurelinux'],
+    mariner: ['mariner', 'cblmariner', 'commonbaselinuxmariner'],
+    centos: ['centos', 'centoslinux'],
+}).flatMap(([os, names]) => names.map((x) => [x, os])));
+const LINUX_LABELS = { ubuntu: 'Ubuntu', rhel: 'RHEL', sles: 'SLES', 'sles-sap': 'SLES for SAP', debian: 'Debian', oracle: 'Oracle Linux', almalinux: 'AlmaLinux', rocky: 'Rocky Linux', azurelinux: 'Azure Linux', mariner: 'CBL-Mariner', centos: 'CentOS' };
+
+// The OS that the VM runs, as the list gives it: { kind: 'Windows' | 'Linux', os, major, minor,
+// words, ... }, with os, major and minor as imageOs gives them. null when the list does not
+// give it, when this tool does not know the name (never a guess), or when it is not the kind of
+// OS of the OS column. The image then tells the OS.
+// unread: the version of a Linux OS that this tool knows, when it cannot read it ("8,4", or
+// "08. Apr" from a spreadsheet). The image does not tell then: a rolling image could pass.
+// sapUnknown: "sles", and the image does not tell if it is SLES for SAP.
+export function runningOs(x, os) {
+    const name = String(x.runningOsName ?? '').trim();
+    const version = String(x.runningOsVersion ?? '').trim();
+    const r = runningWindows(name, version) || runningLinux(name, version, x);
+    return r && (!os || String(os).toLowerCase() === r.kind.toLowerCase()) ? r : null;
+}
+function runningWindows(name, version) {
+    let m = /^(?:microsoft )?windows server (20\d\d)( r2)?\b/i.exec(name);
+    if (m) return { kind: 'Windows', os: 'windows-server', major: parseInt(m[1], 10), minor: null, words: `Windows Server ${m[1]}${m[2] ? ' R2' : ''}` };
+    m = /^(?:microsoft )?windows (\d{1,2})(\.1)?\b/i.exec(name);
+    if (!m) return null;
+    // Windows 11 can report the name of Windows 10. Its build is 22000 or later.
+    const build = /\b10\.0\.(\d{5})\b/.exec(version);
+    const major = m[1] === '10' && build && parseInt(build[1], 10) >= 22000 ? 11 : parseInt(m[1], 10);
+    return { kind: 'Windows', os: 'windows', major, minor: null, words: `Windows ${major}${m[2] || ''}` };
+}
+function runningLinux(name, version, x) {
+    let os = LINUX_NAMES.get(name.toLowerCase().replace(/[^a-z]/g, ''));
+    if (!os) return null;
+    const suse = os === 'sles' || os === 'sles-sap';
+    // SLES 15 SP5 is version 15.5, or 15-SP5.
+    const m = (suse && /^(\d{1,3})[- ]sp(\d{1,2})$/i.exec(version)) || /^(\d{1,3})(?:\.(\d{1,3})(?:\.\d+)*)?$/.exec(version);
+    // Ubuntu is 22.04 or 22.10, never 22.4 or 22.1.
+    if (!m || (os === 'ubuntu' && m[2] !== undefined && m[2].length !== 2)) return version ? { kind: 'Linux', os, major: null, minor: null, words: LINUX_LABELS[os], unread: version } : null;
+    const major = parseInt(m[1], 10);
+    const minor = m[2] !== undefined ? parseInt(m[2], 10) : null;
+    let sapUnknown = false;
+    if (os === 'sles') {
+        const image = String(x.imagePublisher ?? '').toLowerCase() === 'suse' ? `${x.imageOffer ?? ''} ${x.imageSku ?? ''}`.toLowerCase() : '';
+        if (image.includes('sles-sap')) os = 'sles-sap';
+        else sapUnknown = !image.includes('sles');
+    }
+    const words = `${LINUX_LABELS[os]} ${major}${minor === null ? '' : suse ? (minor ? ` SP${minor}` : '') : `.${m[2]}`}`;
+    return { kind: 'Linux', os, major, minor, words, sapUnknown };
+}
+
+// Is the OS that the VM runs on Microsoft's list? true / false / null (cannot tell). The same
+// list as for the image. An image with no minor version is the newest one of its major
+// version; a VM that runs is not: with no minor version, this tool cannot tell.
+function runningSupportsNvme(r) {
+    if (r.kind === 'Windows') {
+        const list = r.os === 'windows-server' ? nvme.windowsServer : nvme.windowsClient;
+        return list.includes(r.major) ? true : r.major < Math.min(...list) ? false : null;
+    }
+    if (NOT_ON_LIST.includes(r.os)) return false;
+    if (maybeTen(r)) return null;
+    const answer = listed(r.os, r.major, r.minor);
+    return r.sapUnknown && listed('sles-sap', r.major, r.minor) !== answer ? null : answer;
+}
+function listed(os, major, minor) {
+    const rule = nvme.linux[os];
+    const row = rule.supported.find(([maj]) => maj === major);
+    if (row && row[1] > 0 && minor === null) return null;
+    if (row && rule.versions === 'exact' && minor > row[1]) return null;   // later than the list
+    return onList(os, major, minor);
+}
+
+// A spreadsheet drops the last 0: version 8.1 can be 8.10. Only when the two have different
+// answers. RHEL, Oracle Linux and Rocky Linux 8 and later have a minor version 10.
+const maybeTen = (r) => ['rhel', 'oracle', 'rocky'].includes(r.os) && r.major >= 8 && r.minor === 1 && listed(r.os, r.major, 1) !== listed(r.os, r.major, 10);
+
+// Does the image name another OS version than the one that runs? Only when the image tells it.
+function imageDiffers(r, x) {
+    const i = imageOs(x.imagePublisher, x.imageOffer, x.imageSku);
+    if (!i) return false;
+    return i.os !== r.os || (i.major !== null && i.major !== r.major) || (i.minor !== null && r.minor !== null && i.minor !== r.minor);
+}
+
+// The NVMe note from the OS that the VM runs. When it is fine and the image names the same
+// OS version, nothing to say; when the image names another one, a fact to know.
+function runningNvmeNote(r, x) {
+    if (r.unread) return check(`Check: the list gives the OS ${r.words} and the version "${r.unread}". This tool cannot read this version. The OS must support NVMe.`);
+    const differs = imageDiffers(r, x);
+    const runs = runsWords(r.words, differs ? imageWords(x) : '');
+    const ok = runningSupportsNvme(r);
+    if (ok === true) return differs ? attention(`${runs} This OS version is on the Microsoft list of OS images that support NVMe.`) : fine();
+    if (ok === false) return problem(`${runs} This OS version is not on the Microsoft list of OS images that support NVMe. Update the OS to a version on the Microsoft NVMe list, or deploy a new VM from a newer image.`);
+    return check(`Check: ${runs[0].toLowerCase()}${runs.slice(1)}${maybeTen(r) ? ` A spreadsheet can change version ${r.major}.10 to ${r.major}.1.` : ''} This tool cannot tell if this OS version supports NVMe. The OS must support NVMe.`);
 }
 
 // ---------------------------------------------------------------------------
@@ -273,9 +381,13 @@ export function imageSupportsNvme(publisher, offer, sku) {
 // (excluding Windows Server 2016, Debian, Azure Linux)". For Windows Server 2016 only,
 // the workaround is to update the guest OS to Windows Server 2019 or 2022. Linux: "only
 // supported for VMs created using supported OS images published in Azure Marketplace".
-// The image columns decide, as for NVMe; the OS column only tells Linux from Windows.
+// The image columns decide; the OS column only tells Linux from Windows. For Windows, the OS
+// that the VM runs now comes first (1.1.0), as for NVMe: the VM can have an in-place upgrade
+// after the image. For Linux, the image decides: Microsoft supports the images it names.
+// facts.running: the OS that the VM runs, when the answer uses it. facts.image is then only an
+// image that names another OS version.
 // { code, facts }: the reason code of the Generation 1 to 2 row (reasons.js).
-//   gen1-windows-server-2016  a Windows Server 2016 image, also SQL Server or Visual Studio on it (ws2016)
+//   gen1-windows-server-2016  Windows Server 2016 runs, or a Windows Server 2016 image, also SQL Server or Visual Studio on it (ws2016)
 //   gen1-os-not-supported     Debian or Azure Linux (CBL-Mariner is its old name)
 //   gen1-linux-custom-image   Linux with no Azure Marketplace image: "Check:"
 //   gen1-custom-image         no Azure Marketplace image, Windows or no OS: "Check:"
@@ -285,25 +397,31 @@ export function gen1Upgrade(x, os) {
     const p = String(x.imagePublisher ?? '').toLowerCase();
     const o = String(x.imageOffer ?? '').toLowerCase();
     const both = `${o} ${String(x.imageSku ?? '').toLowerCase()}`;
-    const linux = String(os ?? '').toLowerCase() === 'linux';
-    if (!p) {
-        // A gallery or managed image, or a purchase plan with no image: not an Azure Marketplace image.
-        if (x.imageId || x.planPublisher) {
-            const imageId = x.imageId || '';
-            return linux ? { code: 'gen1-linux-custom-image', facts: { imageId } } : { code: 'gen1-custom-image', facts: { imageId, osKnown: Boolean(os) } };
-        }
-        return { code: 'gen1-image-unknown', facts: {} };
-    }
+    const running = runningOs(x, os);
+    const linux = String(os || running?.kind || '').toLowerCase() === 'linux';
     // Windows Server 2016: the Windows Server publisher with 2016 in the offer or SKU; or, from
     // any publisher (SQL Server, Visual Studio, a vendor) on Windows or with no OS, ws2016 in
     // the offer or SKU, or an offer or SKU that starts with 2016- (review, 2026-11-13).
     const ws2016 = (t) => /ws2016|^2016-/.test(t);
-    if ((p === 'microsoftwindowsserver' && /2016/.test(both)) || (!linux && (ws2016(o) || ws2016(String(x.imageSku ?? '').toLowerCase())))) {
+    const image2016 = (p === 'microsoftwindowsserver' && /2016/.test(both)) || (!linux && (ws2016(o) || ws2016(String(x.imageSku ?? '').toLowerCase())));
+    const windows = running && running.kind === 'Windows' ? running : null;
+    const runs2016 = Boolean(windows) && windows.os === 'windows-server' && windows.major === 2016;
+    const differs = Boolean(windows) && (image2016 ? !runs2016 : imageDiffers(windows, x));
+    if (runs2016) return { code: 'gen1-windows-server-2016', facts: { running: windows.words, image: differs ? imageWords(x) : '' } };
+    if (!p) {
+        // A gallery or managed image, or a purchase plan with no image: not an Azure Marketplace image.
+        if (x.imageId || x.planPublisher) {
+            const imageId = x.imageId || '';
+            return linux ? { code: 'gen1-linux-custom-image', facts: { imageId } } : { code: 'gen1-custom-image', facts: { imageId, osKnown: Boolean(os || windows), ...(windows ? { running: windows.words } : {}) } };
+        }
+        return { code: 'gen1-image-unknown', facts: {} };
+    }
+    if (image2016 && !windows) {
         return { code: 'gen1-windows-server-2016', facts: { image: imageWords(x) } };
     }
     if (p === 'debian' || /^debian/.test(o)) return { code: 'gen1-os-not-supported', facts: { os: 'Debian', image: imageWords(x), oldName: false } };
     if (p === 'microsoftcblmariner') return { code: 'gen1-os-not-supported', facts: { os: 'Azure Linux', image: imageWords(x), oldName: /cbl-mariner/.test(both) } };
-    return { code: 'not-built-yet', facts: { linux } };
+    return { code: 'not-built-yet', facts: { linux, ...(differs ? { running: windows.words, image: imageWords(x) } : {}) } };
 }
 
 // ---------------------------------------------------------------------------
@@ -375,8 +493,10 @@ export function caveats(vm, x, option, pool = false) {
     const isNvme = series === 'v6' || series === 'v7';
     const out = {};
 
-    // NVMe OS support.
+    // NVMe OS support: the OS that the VM runs now, else its image (1.1.0).
+    const running = isNvme ? runningOs(x, vm.os) : null;
     if (!isNvme) out['NVMe'] = fine(series === 'burstable' ? 'No change. Bsv2 keeps SCSI disks.' : 'No change. v5 keeps SCSI disks.');
+    else if (running) out['NVMe'] = runningNvmeNote(running, x);
     else {
         const ok = imageSupportsNvme(x.imagePublisher, x.imageOffer, x.imageSku);
         out['NVMe'] = ok === true ? fine('The OS supports NVMe.')

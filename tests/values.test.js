@@ -261,8 +261,8 @@ test('query: the managed application columns are the last three; Resource Graph 
     const project = /\| project\n([\s\S]*?)\n\| order by/.exec(q)[1];
     const names = [...project.matchAll(/^\s{4}(?:\['([^']+)'\]|([A-Za-z]+)) =/gm)].map((x) => x[1] || x[2]);
     assert.deepEqual(names, COLUMNS.map((c) => c.name), 'the query writes the columns in the order of the template');
-    // 0.9.8-beta adds the seven disk columns after them, and 1.0.0 the four placement columns.
-    assert.deepEqual(names.slice(-14, -11), ['Managed application', 'Application plan publisher', 'Application plan product']);
+    // 0.9.8-beta adds the seven disk columns after them, 1.0.0 the four placement columns, and 1.1.0 the two running OS columns.
+    assert.deepEqual(names.slice(-16, -13), ['Managed application', 'Application plan publisher', 'Application plan product']);
     const code = q.split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n');
     assert.ok((code.match(/\|\s*(join|union)\b/g) || []).length <= 3, 'at most three join or union');
     assert.ok((code.match(/\|\s*mv-expand\b/g) || []).length <= 3, 'at most three mv-expand');

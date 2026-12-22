@@ -69,7 +69,38 @@ export const COLUMNS = [
     { name: 'Host group' },
     { name: 'Proximity placement group' },
     { name: 'Capacity reservation group' },
+    // The OS that the VM runs now, as the VM agent reports it (query 1.1.0 and later). Optional:
+    // with no value, the image tells the OS, as before.
+    { name: 'Running OS name' },
+    { name: 'Running OS version' },
 ];
+const RUNNING_OS_COLUMNS = ['Running OS name', 'Running OS version'];
+
+// What the page says when the list does not have all the columns: [{ title, items }]. The two
+// running OS columns have their own words (1.1.0): without them the image tells the OS, so
+// those facts are not under "To check".
+export function missingColumnMessages(map) {
+    const missing = COLUMNS.map((c) => c.name).filter((c) => !(c in map));
+    const running = missing.filter((c) => RUNNING_OS_COLUMNS.includes(c));
+    const other = missing.filter((c) => !RUNNING_OS_COLUMNS.includes(c));
+    const out = [];
+    if (other.length) out.push({ title: 'Your list does not have all the columns that the Azure Resource Graph query in step 1 gives.', items: [
+        `Columns not in your list: ${other.join(', ')}.`,
+        'The details of each VM show these facts under "To check".',
+        'To get all the facts, run the query in step 1 and load its CSV file.',
+    ] });
+    // Windows needs only the name (extras.js, runningOs). Linux needs the name and the version.
+    const older = 'The image can name an older OS version than the VM runs.';
+    const these = running.length > 1 ? 'these columns' : 'this column';
+    if (running.length) out.push({ title: 'Your list does not have all the facts about the OS that each VM runs now.', items: [
+        `Columns not in your list: ${running.join(', ')}.`,
+        ...('Running OS name' in map
+            ? [`Without this column, this tool reads the OS version of a Linux VM from its image. ${older}`, 'For a Windows VM, this tool uses "Running OS name".']
+            : [`Without ${these}, this tool reads the OS version from the image of the VM. ${older}`]),
+        `To get ${these}, run the query in step 1 while the VMs run. Then load its CSV file.`,
+    ] });
+    return out;
+}
 
 // A header as it is compared: case, spaces, dashes, underscores and dots ignored.
 export const headerKey = (text) => String(text ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');

@@ -9,17 +9,17 @@
 //   - Generation is never guessed. A blank or odd value: that row is not
 //     checked, and the other rows still run.
 
-import endOfLife from '../data/end-of-life.js?v=1.0.1';
-import capacity from '../data/capacity.js?v=1.0.1';
+import endOfLife from '../data/end-of-life.js?v=1.1.0';
+import capacity from '../data/capacity.js?v=1.1.0';
 import {
     diskArchitecture, generationController, machineAdvice, sizeGeneration,
     sizeFacts, sizeLifecycleStage, sizeReplacement, sizeRetiredForTool, sizeRetirement, tempDiskCount,
     unsupportedFamilyCode,
-} from './lifecycle.js?v=1.0.1';
-import { caveats, extraBlockers, gen1Upgrade, readExtras } from './extras.js?v=1.0.1';
-import { diskNote } from './disks.js?v=1.0.1';
-import { patternOf } from './patterns.js?v=1.0.1';
-import { POOL_PATTERNS } from './words.js?v=1.0.1';
+} from './lifecycle.js?v=1.1.0';
+import { caveats, extraBlockers, gen1Upgrade, readExtras } from './extras.js?v=1.1.0';
+import { diskNote } from './disks.js?v=1.1.0';
+import { patternOf } from './patterns.js?v=1.1.0';
+import { POOL_PATTERNS } from './words.js?v=1.1.0';
 
 // ---------------------------------------------------------------------------
 // Values

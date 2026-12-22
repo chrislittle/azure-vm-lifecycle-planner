@@ -21,5 +21,7 @@ export default {
     },
     // Windows Server 2019, 2022 and 2025; Windows 10 and 11.
     "windowsServerFrom": 2019,
+    // The versions by name, for the OS that a VM runs now (1.1.0): a later one is "check".
+    "windowsServer": [2019, 2022, 2025],
     "windowsClient": [10, 11]
 };

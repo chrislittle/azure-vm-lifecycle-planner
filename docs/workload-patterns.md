@@ -286,6 +286,30 @@ The VM Lifecycle Planner does not use either: for a node pool that a service man
 the service makes the new nodes from its own image, so the current generation does not
 change the move.
 
+### The OS that a VM runs
+
+This is not a workload pattern, but `query.kql` reads it from the same place as the
+generation. `storageProfile.imageReference` can name an older OS version than the VM runs.
+For Windows Server, Microsoft says that it stays the same after an in-place upgrade
+([In-place upgrade for VMs running Windows Server](https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade)).
+A RHEL 8.4 VM updated to 8.10 also kept its image SKU `84-gen2` (read on 22 December 2026).
+The VM agent reports the OS that runs:
+
+```kusto
+resources
+| where type =~ 'microsoft.compute/virtualmachines'
+| project vm = name,
+          runningOsName = tostring(properties.extended.instanceView.osName),
+          runningOsVersion = tostring(properties.extended.instanceView.osVersion)
+```
+
+Both are blank when the VM is stopped (deallocated) or the agent does not report. A scale
+set has no `instanceView`, so both are blank for it. Azure can give the
+Linux values some minutes after the VM is created. Values read from Azure: `ubuntu`
+`22.04`, `redhat` `8.10`, `sles` `15.5` (15 SP5) and `debian` `12`. On Windows, the name
+gives the version, for example `Windows Server 2016 Datacenter`
+(version `10.0.14393.9784`).
+
 ## The test build
 
 One resource group in a personal subscription, with the smallest sizes, for less than

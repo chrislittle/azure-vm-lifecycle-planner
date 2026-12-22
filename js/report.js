@@ -2,14 +2,14 @@
 // browser and prints to PDF. No scripts and nothing to load: the CSS is in the
 // file. The same words as the page (details.js).
 
-import capacity from '../data/capacity.js?v=1.0.1';
-import { capacityRestricted } from './planner.js?v=1.0.1';
-import * as F from './files.js?v=1.0.1';
-import { optionReason, reasonFor } from './reasons.js?v=1.0.1';
-import { COMPARE_HINT, cardNotes, linkParts, seriesList, sizeCard, sizeComparison, todo, whatToDo, whyLines } from './details.js?v=1.0.1';
-import { MBPS_NOTE, APPLIANCE_KINDS, GOOD_TO_KNOW, GROUPS, NO_CONDITIONS, OTHER_SIZES_FIT, OTHER_STEPS, PATTERNS, PROCESSOR_NOTE, NOT_FOUND, SIZE_USED, STEPS, stageShort, dateWords, capacityWords, conditionsWords, GUIDANCE, PREVIEW_LINK } from './words.js?v=1.0.1';
-import { GENERATION_GROUPS, GENERATION_HINT, appliancesByVendor, generationHint, generationShown, workloadFound } from './evidence.js?v=1.0.1';
-import version from './version.js?v=1.0.1';
+import capacity from '../data/capacity.js?v=1.1.0';
+import { capacityRestricted } from './planner.js?v=1.1.0';
+import * as F from './files.js?v=1.1.0';
+import { optionReason, reasonFor } from './reasons.js?v=1.1.0';
+import { COMPARE_HINT, cardNotes, linkParts, seriesList, sizeCard, sizeComparison, todo, whatToDo, whyLines } from './details.js?v=1.1.0';
+import { MBPS_NOTE, APPLIANCE_KINDS, GOOD_TO_KNOW, GROUPS, NO_CONDITIONS, OTHER_SIZES_FIT, OTHER_STEPS, PATTERNS, PROCESSOR_NOTE, NOT_FOUND, SIZE_USED, STEPS, stageShort, dateWords, capacityWords, conditionsWords, GUIDANCE, PREVIEW_LINK } from './words.js?v=1.1.0';
+import { GENERATION_GROUPS, GENERATION_HINT, appliancesByVendor, generationHint, generationShown, workloadFound } from './evidence.js?v=1.1.0';
+import version from './version.js?v=1.1.0';
 
 export const REPORT_NAME = 'vm-lifecycle-report.html';
 

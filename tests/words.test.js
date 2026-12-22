@@ -13,7 +13,7 @@ import sizes from '../data/sizes.js';
 import capacity from '../data/capacity.js';
 import sample from '../js/sample.js';
 import { SizeTable } from '../js/lifecycle.js';
-import { readList } from '../js/input.js';
+import { missingColumnMessages, readList } from '../js/input.js';
 import { plan, toMachine } from '../js/planner.js';
 import { REASONS, reasonFor } from '../js/reasons.js';
 import { COMPARE_CAPTION, COMPARE_HINT, NOT_IN_TABLE, SERVICE_NOTHING, sizeCard, sizeComparison, todo, whatToDo, whyLines } from '../js/details.js';
@@ -55,6 +55,17 @@ const EXTRA_LISTS = [
     + 'contoso-pl2,Standard_D4as_v4,V2,Linux,Yes,,Yes,Yes,No,VM\n'
     + 'contoso-pl3,Standard_D4s_v3,V2,Linux,Yes,,None,Yes,Yes,Scale set\n',
     'VM name,Current size,Generation,OS\ncontoso-pl4,Standard_D4s_v3,V2,Linux\n',
+    // The OS that a VM runs now (1.1.0): on the list, not on it, no answer, the same as the image
+    // and another one, a custom image, and each Generation 1 answer.
+    'VM name,Current size,Generation,OS,Image publisher,Image offer,Image SKU,Image ID,Running OS name,Running OS version\n'
+    + 'contoso-os1,Standard_D4s_v3,V2,Windows,MicrosoftWindowsServer,WindowsServer,2016-datacenter-gensecond,,Windows Server 2022 Datacenter,\n'
+    + 'contoso-os2,Standard_D4s_v3,V2,Linux,RedHat,RHEL,8-lvm-gen2,,redhat,8.4\n'
+    + 'contoso-os3,Standard_D4s_v3,V2,Linux,RedHat,RHEL,84-gen2,,redhat,8.1\n'
+    + 'contoso-os4,Standard_D4s_v3,V2,Linux,Debian,debian-12,12-gen2,,debian,13\n'
+    + 'contoso-os5,Standard_D4s_v3,V2,Linux,RedHat,RHEL,79-gen2,,redhat,8.4\n'
+    + 'contoso-os6,Standard_D4s_v3,V1,Windows,MicrosoftWindowsServer,WindowsServer,2016-Datacenter,,Windows Server 2022 Datacenter,\n'
+    + 'contoso-os7,Standard_D4s_v3,V1,Windows,MicrosoftWindowsServer,WindowsServer,2012-R2-Datacenter,,Windows Server 2016 Datacenter,\n'
+    + 'contoso-os8,Standard_D4s_v3,V1,Windows,,,,/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso/providers/Microsoft.Compute/images/web,Windows Server 2022 Datacenter,\n',
     // Each kind of SAP sign (0.9.4-beta).
     'VM name,Current size,Generation,OS,SAP,SAP sign\n'
     + 'contoso-sap-x1,Standard_D4s_v3,V2,Windows,Yes,Azure VM extension for SAP solutions (MonitorX64Windows)\n'
@@ -88,7 +99,7 @@ function collect() {
     const lists = [...readdirSync(new URL('../samples/', import.meta.url)).map((f) => [f, read(`samples/${f}`)]), ...EXTRA_LISTS.map((t, i) => [`extra list ${i + 1}`, t])];
     for (const [name, text] of lists) {
         const list = readList(text);
-        add(`${name}: list messages`, list.stops, list.notes);
+        add(`${name}: list messages`, list.stops, list.notes, missingColumnMessages(list.map).map((x) => [x.title, x.items.slice(1)]));   // items[0] is only the column names
         if (list.stops.length) continue;
         const p = plan(list.rows.map((r, i) => toMachine(r, list.map, i + 2, table, NOW)), table, NOW);
         for (const r of F.summaryRows(p)) {

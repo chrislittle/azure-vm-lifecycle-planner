@@ -7,9 +7,10 @@ A community tool. Not affiliated with or endorsed by Microsoft.
 
 **Open the tool:** https://chrislittle.github.io/azure-vm-lifecycle-planner/
 
-**Status:** version <!-- fact:version -->1.0.1<!-- /fact -->. The results are advice. They are not a check
+**Status:** version <!-- fact:version -->1.1.0<!-- /fact -->. The results are advice. They are not a check
 that a VM is ready to move. From version 1.0.0, the columns of the CSV files and the columns
-of the Resource Graph query stay the same.
+of the Resource Graph query keep their names and their order. A new version adds new
+columns only at the end.
 
 ## How to use it
 
@@ -17,6 +18,8 @@ of the Resource Graph query stay the same.
    query that the page shows (the same query is in [query.kql](query.kql)). Copy the
    query, paste it in the query box and select **Run query**. Then select
    **Download results as CSV**. The query only reads data. It does not change anything.
+   Run the query while the VMs run: Azure gives the OS of a VM only then (see "The OS that a
+   VM runs" below).
    If you make the list yourself, use [template.csv](template.csv).
 2. Give the list to the tool: select **Load the CSV file**, or drag the file onto the
    page. For a list in Excel, you can also paste the rows.
@@ -90,8 +93,11 @@ For each VM:
   ([Upgrade Gen1 VMs to Trusted launch](https://learn.microsoft.com/azure/virtual-machines/trusted-launch-existing-vm-gen-1)).
   The sentence shows only when Generation 2 is the only reason for no size.
   In vm-target-sizes.csv, the v6 and v7 rows have the same sentence, and the row
-  "Generation 1 to 2" has the full words. The tool reads the image columns:
-  - Windows Server 2016 (also a SQL Server or Visual Studio image on Windows Server 2016):
+  "Generation 1 to 2" has the full words. On Windows, the tool uses the OS that the VM runs,
+  if the list gives it. If not, it reads the image columns. On Linux, it reads the image
+  columns:
+  - Windows Server 2016 (the running OS, or a Windows Server, SQL Server or Visual Studio
+    image on Windows Server 2016):
     not supported. First, update the guest OS to Windows Server 2019 or 2022 with an
     [in-place upgrade](https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade).
   - Debian and Azure Linux (CBL-Mariner is the old name of Azure Linux): not supported.
@@ -110,6 +116,32 @@ For each VM:
 
   The tool does not plan the upgrade for any OS, so the row "Generation 1 to 2" is always
   "Not in this tool". The sizes, the results and the result groups do not change.
+- The OS that a VM runs (1.1.0). v6 and v7 use NVMe disks, and the OS must support NVMe.
+  The image of a VM can name an older OS version than the VM runs. For Windows Server,
+  Microsoft says that the image stays the same after an in-place upgrade
+  ([In-place upgrade for VMs running Windows Server](https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade)).
+  The query gives the OS that each VM runs now, in two columns: "Running OS name" and
+  "Running OS version". The tool compares this OS with the Microsoft list of OS images that
+  support NVMe.
+  - If the two columns are blank, or if the tool does not know the OS name, the tool uses the
+    image. If the list gives no image that the tool can read, the note is "Check:".
+  - If the tool knows the name of a Linux OS but cannot read its version (for example "8,4"),
+    the note is "Check:" and shows the version. The tool does not use the image then.
+  - The columns are blank for a VM that is stopped (deallocated), for a VM whose agent does
+    not report, and for a scale set. They can also be blank for some minutes after you create
+    a VM. To get the values, run the query while the VMs run.
+  - When the image names another OS version, the notes say that the tool used the OS that the
+    VM runs, not the image. If this OS is on the Microsoft list, the note is in "Good to
+    know", and a VM that is "Ready" stays "Ready".
+  - If the version has no minor version and the Microsoft list needs one (for example RHEL
+    8), the note is "Check:".
+  - Load the CSV file of the query directly. A spreadsheet can change version 8.10 to 8.1. The
+    note is thus "Check:" for RHEL, Oracle Linux and Rocky Linux 8.1, and for Rocky Linux 9.1.
+    For these versions, .1 and .10 have different answers.
+  - If the "OS" column is Windows and the running OS is Linux, or the opposite, the tool uses
+    the image.
+  - A list without these columns (from an earlier query, or made by hand) gives the same
+    results as before.
 - How to move, by series, as Microsoft recommends. On v5, resize the current VM when
   Azure supports it. On v6 and v7, deploy a new VM in parallel and move the workload.
   Microsoft says that a move to v6 or v7 is "not a normal VM resize".
@@ -177,7 +209,7 @@ For each VM:
     outline and the words "What to do uses this size". The other sizes also fit the VM.
 
   Each note gives the value from your list that made it, for example "Hibernation" is
-  Yes, or the image that is not on the Microsoft NVMe list.
+  Yes, or the OS or the image that is not on the Microsoft NVMe list.
 
   Each note shows once. A note for only some series names them, for example "(v5 only)".
   A fact that is fine has no note. A VM that a service manages (AKS, Azure Red Hat

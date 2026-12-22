@@ -176,8 +176,9 @@ test('placement: the query gives the four columns, without a new join or mv-expa
     assert.ok(q.includes("coalesce(hostGroupId, extract(@'(?i)^(.*/hostgroups/[^/]+)/hosts/', 1, hostId), 'None')"));
     assert.equal((q.match(/\| join /g) || []).length, 3);
     assert.equal((q.match(/\| mv-expand /g) || []).length, 2);
-    assert.deepEqual(HEAD.slice(-4), ['Dedicated host', 'Host group', 'Proximity placement group', 'Capacity reservation group']);
-    assert.ok(read('template.csv').split('\n')[0].endsWith(',Dedicated host,Host group,Proximity placement group,Capacity reservation group'));
+    // 1.1.0 adds the two running OS columns after them.
+    assert.deepEqual(HEAD.slice(-6, -2), ['Dedicated host', 'Host group', 'Proximity placement group', 'Capacity reservation group']);
+    assert.ok(read('template.csv').split('\n')[0].endsWith(',Dedicated host,Host group,Proximity placement group,Capacity reservation group,Running OS name,Running OS version'));
 });
 
 test('placement: the Microsoft pages are watched, and the snapshot has the lines the words use', async () => {

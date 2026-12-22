@@ -2,8 +2,8 @@
 // an appliance, the facts behind a workload type, and every fact as the list gives
 // it. One source for the page, the files and the report.
 
-import { patternFound } from './patterns.js?v=1.0.1';
-import { APPLIANCE_KINDS, PATTERNS } from './words.js?v=1.0.1';
+import { patternFound } from './patterns.js?v=1.1.0';
+import { APPLIANCE_KINDS, PATTERNS } from './words.js?v=1.1.0';
 
 // The workload type of a VM and why: { pattern, name, kind, vendor, lead, evidence }.
 // kind: the kind of appliance in words, or ''. vendor: the vendor of a storage or
@@ -82,7 +82,9 @@ export function generationShown(m) {
 // The facts that the answer reads, in groups. "Disk controller" is not here: the
 // tool takes the disk controller from the size, not from the list.
 export const FACT_GROUPS = [
-    ['Size and OS', ['Current size', 'Generation', 'OS', 'Hibernation']],
+    ['Size and OS', ['Current size', 'Generation', 'OS',
+        // The OS that the VM runs now (1.1.0).
+        'Running OS name', 'Running OS version', 'Hibernation']],
     ['Disks and network', ['Data-disk count', 'Unmanaged disks', 'Ephemeral OS disk', 'Shared disk',
         // The managed disks (0.9.8-beta): the values behind the note "Disk limits".
         'Disk types', 'Disk types (uncached disks)', 'Disk IOPS (uncached disks)', 'Disk MBps (uncached disks)', 'Disk IOPS (cached disks)', 'Disk MBps (cached disks)', 'Disks',
