@@ -89,10 +89,15 @@ export function missingColumnMessages(map) {
         'The details of each VM show these facts under "To check".',
         'To get all the facts, run the query in step 1 and load its CSV file.',
     ] });
+    // Windows needs only the name (extras.js, runningOs). Linux needs the name and the version.
+    const older = 'The image can name an older OS version than the VM runs.';
+    const these = running.length > 1 ? 'these columns' : 'this column';
     if (running.length) out.push({ title: 'Your list does not have all the facts about the OS that each VM runs now.', items: [
         `Columns not in your list: ${running.join(', ')}.`,
-        'Without these columns, this tool reads the OS version from the image of the VM. Azure does not change the image after an OS upgrade.',
-        'To get these columns, run the query in step 1 while the VMs run. Then load its CSV file.',
+        ...('Running OS name' in map
+            ? [`Without this column, this tool reads the OS version of a Linux VM from its image. ${older}`, 'For a Windows VM, this tool uses "Running OS name".']
+            : [`Without ${these}, this tool reads the OS version from the image of the VM. ${older}`]),
+        `To get ${these}, run the query in step 1 while the VMs run. Then load its CSV file.`,
     ] });
     return out;
 }

@@ -117,14 +117,16 @@ For each VM:
   The tool does not plan the upgrade for any OS, so the row "Generation 1 to 2" is always
   "Not in this tool". The sizes, the results and the result groups do not change.
 - The OS that a VM runs (1.1.0). v6 and v7 use NVMe disks, and the OS must support NVMe.
-  Azure does not change the image of a VM after an OS upgrade, so the image can name an
-  older OS version
+  The image of a VM can name an older OS version than the VM runs. For Windows Server,
+  Microsoft says that the image stays the same after an in-place upgrade
   ([In-place upgrade for VMs running Windows Server](https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade)).
   The query gives the OS that each VM runs now, in two columns: "Running OS name" and
   "Running OS version". The tool compares this OS with the Microsoft list of OS images that
   support NVMe.
-  - If the two columns are blank, or if the tool cannot read them, the tool uses the image.
-    If the list gives no image that the tool can read, the note is "Check:".
+  - If the two columns are blank, or if the tool does not know the OS name, the tool uses the
+    image. If the list gives no image that the tool can read, the note is "Check:".
+  - If the tool knows the name of a Linux OS but cannot read its version (for example "8,4"),
+    the note is "Check:" and shows the version. The tool does not use the image then.
   - The columns are blank for a VM that is stopped (deallocated), for a VM whose agent does
     not report, and for a scale set. They can also be blank for some minutes after you create
     a VM. To get the values, run the query while the VMs run.
@@ -133,8 +135,9 @@ For each VM:
     know", and a VM that is "Ready" stays "Ready".
   - If the version has no minor version and the Microsoft list needs one (for example RHEL
     8), the note is "Check:".
-  - Load the CSV file of the query directly. A spreadsheet can change version 8.10 to 8.1. For
-    RHEL, Oracle Linux and Rocky Linux 8.1, the note is thus "Check:".
+  - Load the CSV file of the query directly. A spreadsheet can change version 8.10 to 8.1. The
+    note is thus "Check:" for RHEL, Oracle Linux and Rocky Linux 8.1, and for Rocky Linux 9.1.
+    For these versions, .1 and .10 have different answers.
   - If the "OS" column is Windows and the running OS is Linux, or the opposite, the tool uses
     the image.
   - A list without these columns (from an earlier query, or made by hand) gives the same

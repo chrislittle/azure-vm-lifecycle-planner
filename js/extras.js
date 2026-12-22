@@ -259,11 +259,13 @@ export function imageSupportsNvme(publisher, offer, sku) {
 // The OS that the VM runs now (1.1.0)
 // ---------------------------------------------------------------------------
 
-// Azure does not change the image of a VM after an OS upgrade. Microsoft, "In-place upgrade for
-// VMs running Windows Server in Azure" (windows-in-place-upgrade in tools/sources.mjs): "This
-// means that the source image information in the VM properties, including the publisher, offer,
-// and plan, remains unchanged." The VM agent reports the OS that runs: Azure gives its name
-// and version. This tool uses it first, then the image.
+// The image of a VM can name an older OS version than the VM runs. Windows Server: Microsoft,
+// "In-place upgrade for VMs running Windows Server in Azure" (windows-in-place-upgrade in
+// tools/sources.mjs): "This means that the source image information in the VM properties,
+// including the publisher, offer, and plan, remains unchanged." Linux: measured, not from a
+// Microsoft page. A RHEL 8.4 VM updated to 8.10 kept its image SKU 84-gen2 (2026-12-22).
+// The VM agent reports the OS that runs: Azure gives its name and version. This tool uses it
+// first, then the image.
 // The names of a Linux OS, letters only: the short name of the agent or of the os-release
 // file, and the full name. Read in Azure: ubuntu, redhat, sles, debian. Any other name is not
 // read ("suse" is not here: it can be openSUSE).
@@ -284,10 +286,11 @@ const LINUX_LABELS = { ubuntu: 'Ubuntu', rhel: 'RHEL', sles: 'SLES', 'sles-sap':
 
 // The OS that the VM runs, as the list gives it: { kind: 'Windows' | 'Linux', os, major, minor,
 // words, ... }, with os, major and minor as imageOs gives them. null when the list does not
-// give it, when this tool cannot read the name or the version (never a guess), or when it is
-// not the kind of OS of the OS column. The image then tells the OS.
+// give it, when this tool does not know the name (never a guess), or when it is not the kind of
+// OS of the OS column. The image then tells the OS.
+// unread: the version of a Linux OS that this tool knows, when it cannot read it ("8,4", or
+// "08. Apr" from a spreadsheet). The image does not tell then: a rolling image could pass.
 // sapUnknown: "sles", and the image does not tell if it is SLES for SAP.
-// maybeTen: the version is 8.1 (or 9.1, ...), which can be 8.10: a spreadsheet drops the last 0.
 export function runningOs(x, os) {
     const name = String(x.runningOsName ?? '').trim();
     const version = String(x.runningOsVersion ?? '').trim();
@@ -310,8 +313,8 @@ function runningLinux(name, version, x) {
     const suse = os === 'sles' || os === 'sles-sap';
     // SLES 15 SP5 is version 15.5, or 15-SP5.
     const m = (suse && /^(\d{1,3})[- ]sp(\d{1,2})$/i.exec(version)) || /^(\d{1,3})(?:\.(\d{1,3})(?:\.\d+)*)?$/.exec(version);
-    if (!m) return null;
-    if (os === 'ubuntu' && m[2] !== undefined && m[2].length !== 2) return null;   // 22.04, never 22.4
+    // Ubuntu is 22.04 or 22.10, never 22.4 or 22.1.
+    if (!m || (os === 'ubuntu' && m[2] !== undefined && m[2].length !== 2)) return version ? { kind: 'Linux', os, major: null, minor: null, words: LINUX_LABELS[os], unread: version } : null;
     const major = parseInt(m[1], 10);
     const minor = m[2] !== undefined ? parseInt(m[2], 10) : null;
     let sapUnknown = false;
@@ -321,7 +324,7 @@ function runningLinux(name, version, x) {
         else sapUnknown = !image.includes('sles');
     }
     const words = `${LINUX_LABELS[os]} ${major}${minor === null ? '' : suse ? (minor ? ` SP${minor}` : '') : `.${m[2]}`}`;
-    return { kind: 'Linux', os, major, minor, words, sapUnknown, maybeTen: ['rhel', 'oracle', 'rocky'].includes(os) && major >= 8 && m[2] === '1' };
+    return { kind: 'Linux', os, major, minor, words, sapUnknown };
 }
 
 // Is the OS that the VM runs on Microsoft's list? true / false / null (cannot tell). The same
@@ -333,18 +336,21 @@ function runningSupportsNvme(r) {
         return list.includes(r.major) ? true : r.major < Math.min(...list) ? false : null;
     }
     if (NOT_ON_LIST.includes(r.os)) return false;
-    const listed = (os, minor) => {
-        const rule = nvme.linux[os];
-        const row = rule.supported.find(([maj]) => maj === r.major);
-        if (row && row[1] > 0 && minor === null) return null;
-        if (row && rule.versions === 'exact' && minor > row[1]) return null;   // later than the list
-        return onList(os, r.major, minor);
-    };
-    const answers = [listed(r.os, r.minor)];
-    if (r.sapUnknown) answers.push(listed('sles-sap', r.minor));
-    if (r.maybeTen) answers.push(listed(r.os, 10));
-    return answers.every((a) => a === answers[0]) ? answers[0] : null;
+    if (maybeTen(r)) return null;
+    const answer = listed(r.os, r.major, r.minor);
+    return r.sapUnknown && listed('sles-sap', r.major, r.minor) !== answer ? null : answer;
 }
+function listed(os, major, minor) {
+    const rule = nvme.linux[os];
+    const row = rule.supported.find(([maj]) => maj === major);
+    if (row && row[1] > 0 && minor === null) return null;
+    if (row && rule.versions === 'exact' && minor > row[1]) return null;   // later than the list
+    return onList(os, major, minor);
+}
+
+// A spreadsheet drops the last 0: version 8.1 can be 8.10. Only when the two have different
+// answers. RHEL, Oracle Linux and Rocky Linux 8 and later have a minor version 10.
+const maybeTen = (r) => ['rhel', 'oracle', 'rocky'].includes(r.os) && r.major >= 8 && r.minor === 1 && listed(r.os, r.major, 1) !== listed(r.os, r.major, 10);
 
 // Does the image name another OS version than the one that runs? Only when the image tells it.
 function imageDiffers(r, x) {
@@ -356,12 +362,13 @@ function imageDiffers(r, x) {
 // The NVMe note from the OS that the VM runs. When it is fine and the image names the same
 // OS version, nothing to say; when the image names another one, a fact to know.
 function runningNvmeNote(r, x) {
+    if (r.unread) return check(`Check: the list gives the OS ${r.words} and the version "${r.unread}". This tool cannot read this version. The OS must support NVMe.`);
     const differs = imageDiffers(r, x);
     const runs = runsWords(r.words, differs ? imageWords(x) : '');
     const ok = runningSupportsNvme(r);
     if (ok === true) return differs ? attention(`${runs} This OS version is on the Microsoft list of OS images that support NVMe.`) : fine();
     if (ok === false) return problem(`${runs} This OS version is not on the Microsoft list of OS images that support NVMe. Update the OS to a version on the Microsoft NVMe list, or deploy a new VM from a newer image.`);
-    return check(`Check: ${runs[0].toLowerCase()}${runs.slice(1)}${r.maybeTen ? ` A spreadsheet can change version ${r.major}.10 to ${r.major}.1.` : ''} This tool cannot tell if this OS version supports NVMe. The OS must support NVMe.`);
+    return check(`Check: ${runs[0].toLowerCase()}${runs.slice(1)}${maybeTen(r) ? ` A spreadsheet can change version ${r.major}.10 to ${r.major}.1.` : ''} This tool cannot tell if this OS version supports NVMe. The OS must support NVMe.`);
 }
 
 // ---------------------------------------------------------------------------

@@ -289,8 +289,10 @@ change the move.
 ### The OS that a VM runs
 
 This is not a workload pattern, but `query.kql` reads it from the same place as the
-generation. Azure does not change `storageProfile.imageReference` after an OS upgrade
+generation. `storageProfile.imageReference` can name an older OS version than the VM runs.
+For Windows Server, Microsoft says that it stays the same after an in-place upgrade
 ([In-place upgrade for VMs running Windows Server](https://learn.microsoft.com/azure/virtual-machines/windows-in-place-upgrade)).
+A RHEL 8.4 VM updated to 8.10 also kept its image SKU `84-gen2` (read on 22 December 2026).
 The VM agent reports the OS that runs:
 
 ```kusto

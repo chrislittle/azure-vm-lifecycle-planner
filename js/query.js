@@ -63,8 +63,8 @@ Resources
     instances = anyif(toint(sku.capacity), (isVmss) and tolower(id) == key),
     generation = anyif(tostring(properties.extended.instanceView.hyperVGeneration), (isVm) and tolower(id) == key),
     os = anyif(tostring(vmp.storageProfile.osDisk.osType), (isVm or isVmss) and tolower(id) == key),
-    // The OS that the VM runs now (planner 1.1.0), as the VM agent reports it. Azure does not
-    // change the image of a VM after an OS upgrade. Blank for a stopped (deallocated) VM, for a
+    // The OS that the VM runs now (planner 1.1.0), as the VM agent reports it: the image
+    // can name an older OS version. Blank for a stopped (deallocated) VM, for a
     // VM whose agent does not report, and for a scale set (its model has no instance view).
     runningOsName = anyif(tostring(properties.extended.instanceView.osName), (isVm) and tolower(id) == key),
     runningOsVersion = anyif(tostring(properties.extended.instanceView.osVersion), (isVm) and tolower(id) == key),

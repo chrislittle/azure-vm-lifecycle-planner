@@ -2370,9 +2370,10 @@ The answers are the same as in 1.0.0; only the read dates of the data are new.
 
 ## 1.1.0 (2026-12-22): the OS that a VM runs now
 
-Azure does not change the image of a VM after an OS upgrade (Microsoft's in-place upgrade
-page: "the source image information in the VM properties, including the publisher, offer,
-and plan, remains unchanged"). The tool judged the OS from the image only. So a Windows
+The image of a VM can name an older OS version than the VM runs. For Windows Server,
+Microsoft's in-place upgrade page says so: "the source image information in the VM
+properties, including the publisher, offer, and plan, remains unchanged". For Linux, it is
+measured (see "Live test" below), not from a Microsoft page. The tool judged the OS from the image only. So a Windows
 Server 2016 image that now runs 2022, and a RHEL 8.4 image that now runs 8.10, were "not on
 the list" for v6 and v7; a custom image was always "Check:"; a rolling image (RHEL
 `8-lvm-gen2`) passed though the VM can still run 8.0; and a Generation 1 VM that runs 2022
@@ -2386,22 +2387,26 @@ was told to upgrade Windows Server 2016 first. Agreed with the owner 2026-12-22.
 - **One reader** (`runningOs` in `js/extras.js`), for the NVMe note and `gen1Upgrade`: the
   running OS first, else the image as before, else "Check:". The same Microsoft list
   (`data/nvme-images.js`).
-  - Not read, so the image tells: a name or a version that the tool does not know (also
+  - Not used, so the image tells: blank columns, a name that the tool does not know (also
     `suse`, which can be openSUSE), and an OS of another kind than the "OS" column.
+  - A Linux name that the tool knows, with a version that it cannot read ("8,4", "08. Apr",
+    Ubuntu 22.1): "Check:" with the value, never the image (review, 2026-12-22). A rolling
+    image would pass, and an old image would give a step that the VM perhaps does not need.
   - Read, but the list cannot answer, so "Check:", never the image: a version later than the
     list (Debian 13, RHEL 10), and a major version alone where the list needs the minor
     (RHEL 8). Falling back there would let a rolling image pass.
   - SLES: 15.5 is 15 SP5. The agent can say `sles` for SLES for SAP, whose lowest version is
     15 SP3 (SLES: 15 SP4). A SUSE image tells which one it is. With no such image, only a
     version where the two agree has an answer; 15 SP3 is "Check:".
-  - RHEL, Oracle Linux and Rocky Linux 8.1 is "Check:": a spreadsheet changes 8.10 to 8.1, and
-    the page takes rows from Excel. 8.1 fails the list and 8.10 passes it.
+  - RHEL, Oracle Linux and Rocky Linux 8.1, and Rocky Linux 9.1, are "Check:": a spreadsheet
+    changes 8.10 to 8.1, and the page takes rows from Excel. The note says so only when .1 and
+    .10 have different answers on the list, so not for RHEL 9.1 or 10.1.
   - A client build of 22000 or later is Windows 11, also when the name says Windows 10.
   - Names read in Azure: ubuntu, redhat, sles, debian and Windows Server. The Windows version
     is `10.0.14393.9784`; Microsoft's example has "Microsoft Windows NT" before it, so both are
-    read. For Oracle Linux, AlmaLinux, Rocky
-    Linux, Azure Linux, CentOS and Windows 10 and 11, the code reads the os-release name and
-    the full name; they are not measured.
+    read. Not measured: for Oracle Linux, AlmaLinux, Rocky Linux, Azure Linux and
+    CentOS, the code reads the os-release name and the full name; for Windows 10 and 11, it
+    reads the product name ("Windows 11 Enterprise").
 - **The image and the running OS differ:** the note says which one the tool used. When the
   running OS is on the list, the note is "Good to know" (state `attention`), so a VM that is
   Ready stays Ready. A rolling image, or an image that the tool cannot read, does not name
@@ -2413,15 +2418,18 @@ was told to upgrade Windows Server 2016 first. Agreed with the owner 2026-12-22.
   Microsoft bases them on the Marketplace image.
 - **A list without the two columns gives the same results**, a rolling image included (owner).
   The page has its own message for these two columns: the facts are not under "To check".
+  It is different when only the version is missing: the name alone tells a Windows version.
 - Samples: the rows of `contoso-from-azure.csv` have the two values (blank for a stopped VM,
   an appliance, a service, a scale set and an OS name that is not measured), and three new
   rows: contoso-upg01 (a 2016 image that runs 2022), contoso-upg02 (a RHEL 8.4 image that runs
   8.10) and contoso-gold01 (a custom image that runs Ubuntu 22.04).
 - Tests: `tests/running-os.test.js`.
-- **Live test, part 1 (before an upgrade, 2026-12-22):** a VM of an old version of the RHEL
-  `8-lvm-gen2` image runs 8.0, so the false pass was real. Azure gave the Linux values some
-  minutes after the VM was created, so a new VM can be blank for a short time.
-- **Pending:** the same VMs after an OS upgrade.
+- **Live test (2026-12-22):** a VM of an old version of the RHEL `8-lvm-gen2` image reports
+  `redhat` `8.0`, so the false pass was real. A VM of the RHEL `84-gen2` image reported
+  `redhat` `8.4`, and `redhat` `8.10` after `dnf update`. Its image SKU stayed `84-gen2`.
+  Azure gave the Linux values some minutes after the VM was created, so a new VM can be blank
+  for a short time.
+- **Pending:** the Windows Server 2016 VM after its in-place upgrade to 2022.
 
 ## Next
 

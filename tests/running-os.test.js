@@ -1,6 +1,6 @@
 // Run: node --test
-// 1.1.0: the OS that a VM runs now. Azure does not change the image of a VM after an OS
-// upgrade. The query gives the running OS in two columns: the tool uses it first, then the
+// 1.1.0: the OS that a VM runs now. The image of a VM can name an older OS version than the VM
+// runs. The query gives the running OS in two columns: the tool uses it first, then the
 // image, and says "Check:" when neither tells. Never a guess, and never a pass on its own.
 
 import { test } from 'node:test';
@@ -54,7 +54,7 @@ const CANNOT = 'This tool cannot tell if this OS version supports NVMe. The OS m
 // The answer for a running Linux OS on a custom image: 'pass', 'fail' or 'check'; 'image' when
 // this tool does not read it, so that the image tells.
 const NO_IMAGE = 'Check: the list does not give the OS image. The OS must support NVMe.';
-const answer = (row) => { const [state, text] = nvme(one(row)); return text === NO_IMAGE ? 'image' : { '': 'pass', attention: 'pass', problem: 'fail', check: 'check' }[state]; };
+const answer = (row) => { const [state, text] = nvme(one(row)); return text === NO_IMAGE ? 'image' : text.includes('This tool cannot read this version.') ? 'unread' : { '': 'pass', attention: 'pass', problem: 'fail', check: 'check' }[state]; };
 
 test('running OS: an upgraded VM is judged by the OS that it runs, and the note says so', () => {
     const w = one({ ...WS('2016-datacenter-gensecond'), ...runs('Windows Server 2022 Datacenter', '10.0.20348.0') });
@@ -116,7 +116,7 @@ test('running OS: each name and version against the Microsoft list', () => {
         ['redhat', '8.6', 'pass'], ['redhat', '8.5', 'fail'], ['redhat', '7.9', 'pass'], ['redhat', '7.8', 'fail'], ['redhat', '7.1', 'fail'], ['redhat', '6.10', 'fail'], ['redhat', '10.0', 'check'],
         ['rhel', '9.4', 'pass'], ['Red Hat Enterprise Linux', '8.4', 'fail'],
         // SLES 15 SP4 and later, SLES for SAP 15 SP3 and later. With no SUSE image, "sles" can be both.
-        ['sles', '15.4', 'pass'], ['sles', '15.3', 'check'], ['sles', '15.2', 'fail'], ['sles', '12.5', 'fail'], ['sles', '15-SP5', 'pass'], ['sles', '15', 'check'], ['sles', '16.0', 'check'],
+        ['sles', '15.4', 'pass'], ['sles', '15.3', 'check'], ['sles', '15.2', 'fail'], ['sles', '15.1', 'fail'], ['sles', '12.5', 'fail'], ['sles', '15-SP5', 'pass'], ['sles', '15', 'check'], ['sles', '16.0', 'check'],
         ['SUSE Linux Enterprise Server', '15.5', 'pass'], ['SUSE Linux Enterprise Server for SAP Applications', '15.3', 'pass'],
         ['debian', '10', 'fail'], ['debian', '11', 'pass'], ['debian', '12.5', 'pass'], ['debian', '13', 'check'], ['Debian GNU/Linux', '12', 'pass'],
         ['oracle', '8.5', 'pass'], ['ol', '8.4', 'fail'], ['Oracle Linux Server', '9.3', 'pass'],
@@ -127,7 +127,10 @@ test('running OS: each name and version against the Microsoft list', () => {
         // A spreadsheet changes 8.10 to 8.1: this tool cannot tell which one it is.
         ['redhat', '8.1', 'check'], ['oracle', '8.1', 'check'], ['rocky', '8.1', 'check'], ['redhat', '9.1', 'pass'],
         // Not read: the image tells.
-        ['', '', 'image'], ['redhat', '', 'image'], ['', '8.10', 'image'], ['redhat', 'unknown', 'image'], ['redhat', '8.10-beta', 'image'], ['ubuntu', '22.4', 'image'], ['redhat', '8.99999999999', 'image'],
+        ['', '', 'image'], ['redhat', '', 'image'], ['', '8.10', 'image'], 
+        // A version that this tool cannot read, for a Linux name that it knows: no answer.
+        ['redhat', 'unknown', 'unread'], ['redhat', '8.10-beta', 'unread'], ['redhat', '8.99999999999', 'unread'], ['redhat', '8,4', 'unread'], ['redhat', '08. Apr', 'unread'], ['ubuntu', '22.4', 'unread'], ['ubuntu', '22.1', 'unread'],
+        ['centos', '7,9', 'unread'],
         ['suse', '15.5', 'image'], ['openSUSE Leap', '15.5', 'image'], ['FreeBSD', '14.1', 'image'], ['constructor', '1.0', 'image'], ['Kali GNU/Linux', '2024.4', 'image'],
     ];
     for (const [name, version, want] of cases) assert.equal(answer(runs(name, version)), want, `${name} ${version}`);
@@ -190,12 +193,35 @@ test('running OS: a value that this tool cannot read, or of the other kind than 
     const before = nvme(one(RHEL('84-gen2')));
     assert.equal(before[0], 'problem');
     assert.match(before[1], /^The image RedHat \/ RHEL \/ 84-gen2 is not on the Microsoft list/);
-    for (const r of [runs(''), runs('redhat', ''), runs('n/a', 'n/a'), runs('Windows Server 2022 Datacenter')]) assert.deepEqual(nvme(one({ ...RHEL('84-gen2'), ...r })), before, JSON.stringify(r));
+    for (const r of [runs(''), runs('redhat', ''), runs('', '8.10'), runs('n/a', 'n/a'), runs('suse', '15,5'), runs('Windows Server 2022 Datacenter')]) assert.deepEqual(nvme(one({ ...RHEL('84-gen2'), ...r })), before, JSON.stringify(r));
     const ws = nvme(one(WS('2016-datacenter-gensecond')));
     assert.deepEqual(nvme(one({ ...WS('2016-datacenter-gensecond'), ...runs('ubuntu', '22.04') })), ws);
     // With no OS in the list, the running OS is used.
     assert.equal(nvme(one({ ...RHEL('84-gen2'), 'OS': '', ...runs('redhat', '8.10') }))[0], 'attention');
     assert.equal(runningOs({ runningOsName: 'redhat', runningOsVersion: '8.10' }, 'linux').os, 'rhel', 'the case of the OS does not matter');
+});
+
+test('running OS: a version that the list gives, but that this tool cannot read, is "Check:" and never the answer of the image', () => {
+    const note = (os, v) => ['check', `Check: the list gives the OS ${os} and the version "${v}". This tool cannot read this version. The OS must support NVMe.`];
+    // A rolling image passes, and an old one fails: neither tells the version that runs.
+    for (const sku of ['8-lvm-gen2', '84-gen2']) for (const v of ['8,4', '08. Apr', 'Apr-08']) assert.deepEqual(nvme(one({ ...RHEL(sku), ...runs('redhat', v) })), note('RHEL', v), `${sku} ${v}`);
+    // A spreadsheet changes 22.10 to 22.1. The image 22.04 is on the list, and 22.10 is not.
+    assert.deepEqual(nvme(one({ ...image('Canonical', '0001-com-ubuntu-server-jammy', '22_04-lts-gen2'), ...runs('ubuntu', '22.1') })), note('Ubuntu', '22.1'));
+    // It is a check, so the VM is not "Ready", and the details name the value.
+    assert.equal(F.groupOf(one({ ...RHEL('8-lvm-gen2'), ...runs('redhat', '8,4') })), F.groupOf(one({ 'Image ID': GALLERY })));
+    // Another kind of OS than the OS column is still not used.
+    assert.deepEqual(nvme(one({ ...WS('2022-datacenter-g2'), ...runs('redhat', '8,4') })), ['', '']);
+    // Generation 1: with no OS column, the running OS still tells that it is Linux.
+    assert.equal(gen1Upgrade({ imageId: GALLERY, runningOsName: 'redhat', runningOsVersion: '8,4' }, '').code, 'gen1-linux-custom-image');
+});
+
+test('running OS: the spreadsheet sentence is only for a version where .1 and .10 have different answers', () => {
+    const text = (name, version) => nvme(one({ 'Image ID': GALLERY, ...runs(name, version) }))[1];
+    for (const [name, version] of [['redhat', '8.1'], ['oracle', '8.1'], ['rocky', '8.1'], ['rocky', '9.1']]) assert.match(text(name, version), /A spreadsheet can change version \d\.10 to \d\.1\./, `${name} ${version}`);
+    assert.equal(text('redhat', '10.1'), `Check: this VM runs RHEL 10.1. ${CANNOT}`);
+    assert.equal(text('oracle', '10.1'), `Check: this VM runs Oracle Linux 10.1. ${CANNOT}`);
+    for (const [name, version] of [['redhat', '9.1'], ['oracle', '9.1']]) assert.equal(text(name, version), '', `${name} ${version}`);
+    assert.ok(!/spreadsheet/.test(text('redhat', '7.1')));
 });
 
 test('running OS: a scale set gives no value, so the image tells', () => {
@@ -289,7 +315,19 @@ test('running OS: the page message about missing columns is true for these two c
     assert.equal(hand[0].items[0], `Columns not in your list: ${HEAD.slice(7, -2).join(', ')}.`);
     assert.equal(hand[0].items[1], 'The details of each VM show these facts under "To check".');
     assert.deepEqual(hand[1], old[0]);
-    assert.deepEqual(missingColumnMessages(map(HEAD.slice(0, -1)))[0].items[0], 'Columns not in your list: Running OS version.');
+    // Each combination: what the tool then does.
+    const items = (...gone) => missingColumnMessages(map(HEAD.filter((h) => !gone.includes(h))))[0].items;
+    const image2 = 'this tool reads the OS version from the image of the VM. The image can name an older OS version than the VM runs.';
+    assert.deepEqual(items(...RUNNING), ['Columns not in your list: Running OS name, Running OS version.', `Without these columns, ${image2}`, 'To get these columns, run the query in step 1 while the VMs run. Then load its CSV file.']);
+    assert.deepEqual(items(RUNNING[0]), ['Columns not in your list: Running OS name.', `Without this column, ${image2}`, 'To get this column, run the query in step 1 while the VMs run. Then load its CSV file.']);
+    assert.deepEqual(items(RUNNING[1]), ['Columns not in your list: Running OS version.',
+        'Without this column, this tool reads the OS version of a Linux VM from its image. The image can name an older OS version than the VM runs.',
+        'For a Windows VM, this tool uses "Running OS name".', 'To get this column, run the query in step 1 while the VMs run. Then load its CSV file.']);
+    // The tool does what the message says.
+    const noVersion = HEAD.slice(0, -1), noName = HEAD.filter((h) => h !== RUNNING[0]);
+    assert.equal(nvme(one({ ...WS('2016-datacenter-gensecond'), ...runs('Windows Server 2022 Datacenter') }, noVersion))[0], 'attention');
+    assert.equal(nvme(one({ ...RHEL('84-gen2'), ...runs('redhat', '8.10') }, noVersion))[0], 'problem');
+    assert.equal(nvme(one({ ...RHEL('84-gen2'), ...runs('redhat', '8.10') }, noName))[0], 'problem');
     assert.match(read('js/page.js'), /for \(const x of missingColumnMessages\(list\.map\)\) msgs\.push\(message\('note', x\.title, x\.items\)\);/);
 });
 
@@ -322,10 +360,18 @@ test('running OS: the about file and the README explain it', () => {
     const readme = read('README.md').replace(/\n\s*/g, ' ');
     assert.ok(readme.includes('"Running OS name" and "Running OS version"'));
     assert.ok(!readme.includes('stay the same.'));
+    // The Microsoft page is about Windows Server: no text gives its fact for every OS.
+    for (const f of ['README.md', 'PLAN.md', 'index.html', 'query.kql', 'docs/workload-patterns.md', 'js/files.js', 'js/input.js', 'js/extras.js']) {
+        const flat = read(f).replace(/\s+(?:\/\/ )?/g, ' ');
+        assert.ok(!/Azure does not change (?:the image|`storageProfile)/.test(flat), f);
+    }
+    assert.ok(section.includes('For Windows Server, Microsoft says that the image stays the same after an in-place upgrade:'));
 });
 
 test('running OS: the page says when to run the query, and what an empty running OS means', () => {
     const page = read('index.html');
     assert.ok(page.includes('Run the query while the VMs run: Azure does not give the running OS of a stopped (deallocated) VM.'));
-    assert.ok(page.includes('If <strong>Running OS name</strong> and <strong>Running OS version</strong> are empty, this tool reads the OS from the image.'));
+    // The image can then give a pass, so "not as a pass" is not for these two columns.
+    assert.ok(page.includes('If another column is empty, the details of the VM show that fact under "To check", not as a pass. <strong>Running OS name</strong> and <strong>Running OS version</strong> are different: if they are empty, this tool uses the OS of the image.'));
+    assert.ok(!page.includes('This tool does not show an empty column as a pass.'));
 });
