@@ -513,9 +513,10 @@ report it privately.
 - New issues: the workflow "Triage a new issue" (`.github/workflows/issue-triage.md`) is a
   [GitHub Agentic Workflow](https://github.github.com/gh-aw/). GitHub runs the file
   `issue-triage.lock.yml`, which `gh aw compile` writes from the `.md` file. After a change
-  to the `.md` file, compile again and commit the two files together. A test fails when they
-  do not agree. The agent only reads. It has no shell. A different job checks its output,
-  and then adds one label from a fixed list and at most one comment. The secret
+  to the `.md` file, compile again and commit the two files together. A test fails when the
+  instructions in the two files do not agree, and when a limit changes. The agent only reads. It has no shell. A different job checks its output,
+  and then adds one label from a fixed list and at most one comment. GitHub keeps the files
+  of each run for one day (`aw.json`), because they can contain the text of the issue. The secret
   `COPILOT_GITHUB_TOKEN` is a token with only the permission "Copilot Requests". When the
   token expires, the runs fail and a new issue gets no label from the agent. Do not add a
   secret whose name starts with `GH_AW_`: the workflow would use it in place of its own

@@ -2451,12 +2451,17 @@ An AI agent sorts each new issue: one label, and at most one reply. Asked for by
   environment `azure-read`, so none can sign in to Azure. A threat, or a threat detection
   that fails, stops the label and the reply (the default of gh-aw is only a warning for some
   outputs). For each issue, 50 AI credits for the agent and 50 for the threat detection; 500
-  for each day. `tests/issue-triage.test.js` holds each limit, in the
-  `.md` file and in the lock file.
+  for each day. `tests/issue-triage.test.js` holds the settings of the `.md` file
+  line by line, and the limits in the lock file. One person who opens many issues can use the
+  credits of a day: the next issues then get no label. Accepted: a maintainer reads every
+  issue, and the limit for each user in gh-aw is experimental.
 - **Customer data:** the biggest risk of an issue here is a pasted VM list. The agent asks the
   person to remove it and to delete the old version in the edit history, and it repeats no
   part of it. The issue templates say it before the person writes. The agent cannot remove
-  the data: a maintainer must look at such an issue.
+  the data. A maintainer must look at such an issue, and delete the issue when the data is in
+  the title (GitHub shows the old title) or in an attached file (the file can stay when the
+  link is gone). Also delete the run of the workflow: its files can contain the text of the
+  issue, and other people can download them. GitHub deletes these files after one day.
 - **Answers:** only from the README and docs/workload-patterns.md, never from the knowledge of
   the model. It never says that a result is right or wrong, never gives a size, and never
   turns down a request.

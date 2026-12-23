@@ -5,12 +5,13 @@
 Do not open a public issue for a security problem. Use the private report of GitHub. Only the
 maintainers of this repository can read it.
 
-1. On the main page of this repository, open the **Security** tab.
+1. On the main page of this repository, open the **Security and
+   quality** tab. If you do not see it, open the menu at the end of the row of tabs.
 2. Select **Report a vulnerability**.
 3. Complete the form, and then select **Submit report**.
 
 GitHub gives the steps in
-[Privately reporting a security vulnerability](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability).
+[Privately reporting a security vulnerability](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).
 
 ## What to write
 
