@@ -2435,6 +2435,36 @@ was told to upgrade Windows Server 2016 first. Agreed with the owner 2026-12-22.
   know" for the two upgraded VMs, and the NVMe step for the VM that runs RHEL 8.0. Version 1.0.1
   gave the wrong step for the two upgraded VMs, and no NVMe note for the RHEL 8.0 VM.
 
+## Triage of new issues (2026-12-23)
+
+An AI agent sorts each new issue: one label, and at most one reply. Asked for by the owner
+2026-12-23. The page does not change, so the version does not change.
+
+- **How:** a GitHub Agentic Workflow on Copilot (`.github/workflows/issue-triage.md`, compiled
+  to `issue-triage.lock.yml` by gh aw 1.4.8). The requests go on the Copilot plan of the owner
+  through the secret `COPILOT_GITHUB_TOKEN`.
+- **Anybody can start it** (`roles: all`), and the agent reads the text of a stranger
+  (`min-integrity: none`). The limits that make this safe: it starts only when an issue is
+  opened; the agent has no shell and no file edits, and a token that only reads; the threat
+  detection job reads its output; then one job with only `issues: write` adds one label from a
+  fixed list and at most one comment. Nothing opens or closes an issue. No job uses the
+  environment `azure-read`, so none can sign in to Azure. A threat, or a threat detection
+  that fails, stops the label and the reply (the default of gh-aw is only a warning for some
+  outputs). For each issue, 50 AI credits for the agent and 50 for the threat detection; 500
+  for each day. `tests/issue-triage.test.js` holds each limit, in the
+  `.md` file and in the lock file.
+- **Customer data:** the biggest risk of an issue here is a pasted VM list. The agent asks the
+  person to remove it and to delete the old version in the edit history, and it repeats no
+  part of it. The issue templates say it before the person writes. The agent cannot remove
+  the data: a maintainer must look at such an issue.
+- **Answers:** only from the README and docs/workload-patterns.md, never from the knowledge of
+  the model. It never says that a result is right or wrong, never gives a size, and never
+  turns down a request.
+- An issue that gives the agent an order gets no label and no reply.
+- The issues of the weekly source check do not start it: GitHub starts no workflow for an issue
+  that a workflow token opens.
+- `SECURITY.md` is new. It needs "Private vulnerability reporting" on in the repository.
+
 ## Next
 
 - Before each release: `node tools/set-version.mjs <version>`, then check the screen

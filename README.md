@@ -458,6 +458,21 @@ Open an issue on GitHub. Give the version from the page footer. **Do not put VM 
 subscription IDs or other customer data in an issue.** Give the size and the
 generation only, for example "Standard_D4s_v3, Generation 2".
 
+An AI agent (GitHub Copilot) reads each new issue. It adds a label, and it can reply one
+time. It replies only for one of these reasons:
+
+- The issue tells about a security problem.
+- The issue seems to contain customer data or a secret.
+- Another issue tells about the same problem.
+- This README or [docs/workload-patterns.md](docs/workload-patterns.md) answers the question.
+- A report of a problem does not have the necessary facts.
+
+The agent cannot change the code or close an issue. A maintainer reads every issue and
+replies there. The page of the tool does not use AI, and it sends nothing to the agent.
+
+Do not open an issue for a security problem. [SECURITY.md](SECURITY.md) tells you how to
+report it privately.
+
 ## For developers
 
 - The code is plain JavaScript modules. There is nothing to install.
@@ -495,6 +510,16 @@ generation only, for example "Standard_D4s_v3, Generation 2".
   workflow on again with the GitHub API (job `keep-on`), and makes no commit. GitHub does
   not say that this resets the 60 days. If GitHub still turns the workflow off, it sends
   an email: turn the workflow on again in the Actions tab.
+- New issues: the workflow "Triage a new issue" (`.github/workflows/issue-triage.md`) is a
+  [GitHub Agentic Workflow](https://github.github.com/gh-aw/). GitHub runs the file
+  `issue-triage.lock.yml`, which `gh aw compile` writes from the `.md` file. After a change
+  to the `.md` file, compile again and commit the two files together. A test fails when they
+  do not agree. The agent only reads. It has no shell. A different job checks its output,
+  and then adds one label from a fixed list and at most one comment. The secret
+  `COPILOT_GITHUB_TOKEN` is a token with only the permission "Copilot Requests". When the
+  token expires, the runs fail and a new issue gets no label from the agent. Do not add a
+  secret whose name starts with `GH_AW_`: the workflow would use it in place of its own
+  token with few permissions.
 - README facts: some facts in this README come from the data files. These are the
   version, the size count and its read date, the read dates of the Microsoft pages
   (also the number of v6 and v7 size pages for the disk limits), and the number of storage and backup vendors. Each fact is between two HTML comment
