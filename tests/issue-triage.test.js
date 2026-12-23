@@ -303,7 +303,7 @@ const RULES = [
     'Do not mention a person with `@`. Do not name an issue of another repository.',
     'Never put a commit id in a link.',
     'copy one of these links exactly, with its name and with no other character in the address.',
-    'Never ask for a fact that the issue gives.',
+    'Never ask for a fact that the issue gives: the words "Version 1.1.0" in any place give the version.',
     'Write in English, also when the issue is in another language.',
     '"Thank you for opening this issue. This is an automatic first reply from an AI agent."',
     '"A maintainer reads every issue and replies here. This automatic reply does not replace that reply."',

@@ -192,7 +192,8 @@ Reply only for one of these reasons. Otherwise, do not reply, and call
 5. **A bug report does not have the facts to find the problem.** Only for an
    issue with the label `bug`; never for documentation, a question or a
    request. First, look for each fact below in the title and the body, also in a row
-   of a list. Never ask for a fact that the issue gives. If no fact is missing, do not
+   of a list. Never ask for a fact that the issue gives: the words
+   "Version 1.1.0" in any place give the version. If no fact is missing, do not
    ask. Ask only for the facts that are missing, as a list after the sentence
    "Please add these facts:":
    - "The version. It is at the bottom of the page."
