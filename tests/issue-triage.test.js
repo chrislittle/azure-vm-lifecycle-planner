@@ -284,6 +284,7 @@ const RULES = [
     'Never tell a person that a request is outside the scope of the tool, will not be done or is not needed.',
     'Do not mention a person with `@`.',
     'Never put a commit id in a link.',
+    'copy one of these links exactly, with no other character in the address.',
     'Write in English, also when the issue is in another language.',
     '"Thank you for opening this issue. This is an automatic first reply from an AI agent."',
     '"A maintainer reads every issue and replies here. This automatic reply does not replace that reply."',
@@ -299,9 +300,14 @@ test('issue triage: the labels, the files and the links in the instructions are 
         assert.ok(body.includes(f) && existsSync(new URL(f, root)), f);
     }
     const headings = new Set([...read('README.md').matchAll(/^#{2,3} (.+)$/gm)].map((m) => `#${m[1].toLowerCase().replace(/[^\w -]/g, '').replaceAll(' ', '-')}`));
-    const anchors = [...body.matchAll(/`(#[a-z-]+)`/g)].map((m) => m[1]);
-    assert.ok(anchors.length >= 7);
-    for (const a of anchors) assert.ok(headings.has(a), `README.md has a heading for ${a}`);
+    // The agent copies these links. In a trial, backticks around a link pattern came out in the address.
+    const links = [...body.matchAll(/^ {2}https:\/\/github\.com\/\$\{\{ github\.repository \}\}\/blob\/main\/([\w./-]+)(#[a-z-]+)?$/gm)];
+    assert.equal(links.length, 9);
+    assert.equal(body.match(/blob\/main/g).length, 9, 'no link in another form');
+    for (const [, file, anchor] of links) {
+        assert.ok(existsSync(new URL(file, root)), file);
+        if (anchor) assert.ok(file === 'README.md' && headings.has(anchor), `README.md has a heading for ${anchor}`);
+    }
 });
 
 test('issue templates: each one says that the issue is public, and has a label of the list', () => {

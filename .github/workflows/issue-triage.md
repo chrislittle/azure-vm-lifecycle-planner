@@ -211,11 +211,18 @@ Reply only for one of these reasons. Otherwise, do not reply, and call
 - Do not mention a person with `@`.
 - Give only links to this repository and to `learn.microsoft.com`. Give a
   `learn.microsoft.com` link only when the documentation has the same link.
-- A link to a page of this repository has the form
-  `https://github.com/${{ github.repository }}/blob/main/<path>`. Never put a
-  commit id in a link. For the README, add the part that has the answer, only
-  from this list: `#how-to-use-it`, `#what-the-tool-shows`, `#privacy`,
-  `#how-to-make-sure-that-no-data-leaves-your-browser`,
-  `#what-the-tool-does-not-check`, `#sources`, `#for-developers`.
+- For a page of this repository, copy one of these links exactly, with no other
+  character in the address. Never put a commit id in a link.
+
+  https://github.com/${{ github.repository }}/blob/main/README.md#how-to-use-it
+  https://github.com/${{ github.repository }}/blob/main/README.md#what-the-tool-shows
+  https://github.com/${{ github.repository }}/blob/main/README.md#privacy
+  https://github.com/${{ github.repository }}/blob/main/README.md#how-to-make-sure-that-no-data-leaves-your-browser
+  https://github.com/${{ github.repository }}/blob/main/README.md#what-the-tool-does-not-check
+  https://github.com/${{ github.repository }}/blob/main/README.md#sources
+  https://github.com/${{ github.repository }}/blob/main/README.md#for-developers
+  https://github.com/${{ github.repository }}/blob/main/docs/workload-patterns.md
+  https://github.com/${{ github.repository }}/blob/main/SECURITY.md
+
 - Write in English, also when the issue is in another language.
 - End with these sentences: "A maintainer reads every issue and replies here. This automatic reply does not replace that reply."
