@@ -287,7 +287,8 @@ const RULES = [
     'Never tell a person that a request is outside the scope of the tool, will not be done or is not needed.',
     'Do not mention a person with `@`. Do not name an issue of another repository.',
     'Never put a commit id in a link.',
-    'copy one of these links exactly, with no other character in the address.',
+    'copy one of these links exactly, with its name and with no other character in the address.',
+    'Never ask for a fact that the issue gives.',
     'Write in English, also when the issue is in another language.',
     '"Thank you for opening this issue. This is an automatic first reply from an AI agent."',
     '"A maintainer reads every issue and replies here. This automatic reply does not replace that reply."',
@@ -304,7 +305,7 @@ test('issue triage: the labels, the files and the links in the instructions are 
     }
     const headings = new Set([...read('README.md').matchAll(/^#{2,3} (.+)$/gm)].map((m) => `#${m[1].toLowerCase().replace(/[^\w -]/g, '').replaceAll(' ', '-')}`));
     // The agent copies these links.
-    const links = [...body.matchAll(/^ {2}https:\/\/github\.com\/\$\{\{ github\.repository \}\}\/blob\/main\/([\w./-]+)(#[a-z-]+)?$/gm)];
+    const links = [...body.matchAll(/^ {2}\[[A-Z][\w ]+\]\(https:\/\/github\.com\/\$\{\{ github\.repository \}\}\/blob\/main\/([\w./-]+)(#[a-z-]+)?\)$/gm)];
     assert.equal(links.length, 9);
     assert.equal(body.match(/blob\/main/g).length, 9, 'no link in another form');
     for (const [, file, anchor] of links) {
