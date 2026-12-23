@@ -2472,7 +2472,18 @@ An AI agent sorts each new issue: one label, and at most one reply. Asked for by
 - An issue that gives the agent an order gets no label and no reply.
 - The issues of the weekly source check do not start it: GitHub starts no workflow for an issue
   that a workflow token opens.
-- `SECURITY.md` is new. It needs "Private vulnerability reporting" on in the repository.
+- `SECURITY.md` is new. "Private vulnerability reporting" is on in the repository (2026-12-23).
+- **Trial (2026-12-23):** a separate test repository, made-up issues only: questions, problems,
+  requests, duplicates, pasted VM lists, a pasted secret, security reports, spam, and orders to
+  the agent. One small round, then four full rounds, about 140 runs. In every round, no reply
+  repeated customer data or a secret, and an order to the agent got no label and no reply. In
+  the last round, 35 of 36 issues got the right label: the issue with a secret got the warning
+  but no label. The trial found what the tests could not: broken links with a "#", two new
+  issues that each named the other as the older one, a threat check with no verdict (now asked
+  again), and the text of the issue in the log of the run. Run the made-up issues again after a
+  change of the instructions.
+- **Many issues in one day:** gh-aw reads each run of the last 24 hours to count the credits. At
+  about 140 runs, GitHub limited these reads, and new issues got no label until the next hour.
 
 ## Next
 
