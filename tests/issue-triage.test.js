@@ -88,7 +88,6 @@ network: defaults
 safe-outputs:
   footer: false
   allowed-domains: [learn.microsoft.com]
-  allowed-github-references: [repo]
   report-issues: false
   report-failure-as-issue: false
   report-missing-tool: false
@@ -105,7 +104,7 @@ safe-outputs:
     pull-requests: false`;
 test('issue triage: the settings are exactly these, and the lock file is compiled from them', () => {
     assert.equal(front.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#')).join('\n'), SETTINGS);
-    assert.equal(header('metadata').frontmatter_hash, '12343bf7557e46e9cf53b18683cdfd1adba4c799d3687db58ab8bf061ac0d602');
+    assert.equal(header('metadata').frontmatter_hash, '156e14414261cd7f78b15e55fb0bd5617ff771e37b1908da02990463db9830d6');
     assert.equal(header('metadata').agent_id, 'copilot');
 });
 
@@ -168,7 +167,7 @@ test('issue triage: the agent has no shell and no file edits', () => {
 
 test('issue triage: it writes one label from the list and one comment', () => {
     const labels = [`allowed: [${LABELS.join(', ')}]`, 'max: 1', 'pull-requests: false'];
-    assert.deepEqual(block(front, 'safe-outputs'), ['add-comment:', 'add-labels:', 'allowed-domains: [learn.microsoft.com]', 'allowed-github-references: [repo]', 'footer: false',
+    assert.deepEqual(block(front, 'safe-outputs'), ['add-comment:', 'add-labels:', 'allowed-domains: [learn.microsoft.com]', 'footer: false',
         'report-failure-as-issue: false', 'report-issues: false', 'report-missing-tool: false', 'threat-detection:']);
     assert.deepEqual(block(front, 'safe-outputs/add-labels'), labels);
     assert.deepEqual(block(front, 'safe-outputs/add-comment'), ['max: 1', 'pull-requests: false']);
@@ -193,7 +192,8 @@ test('issue triage: the agent reaches no site that can take data, and a reply ke
     const links = [...lock.matchAll(/^\s+GH_AW_ALLOWED_DOMAINS: "(.*)"\s*$/gm)].map((m) => m[1]);
     assert.ok(links.length >= 3);
     for (const l of links) assert.deepEqual(l.split(','), [...nets[0], 'github.com', 'learn.microsoft.com', 'localhost'].sort());
-    assert.match(lock, /^\s+GH_AW_ALLOWED_GITHUB_REFS: "repo"\s*$/m);
+    // With this setting, gh-aw 1.4.8 puts backticks in each link that has a "#" (found in a trial).
+    assert.doesNotMatch(lock, /GH_AW_ALLOWED_GITHUB_REFS/);
 });
 
 test('issue triage: nothing opens a new issue', () => {
@@ -282,7 +282,7 @@ const RULES = [
     'Do not say that a result of the tool is right or wrong.',
     'Do not tell a person which size to use, or that a VM is ready to move.',
     'Never tell a person that a request is outside the scope of the tool, will not be done or is not needed.',
-    'Do not mention a person with `@`.',
+    'Do not mention a person with `@`. Do not name an issue of another repository.',
     'Never put a commit id in a link.',
     'copy one of these links exactly, with no other character in the address.',
     'Write in English, also when the issue is in another language.',
@@ -300,7 +300,7 @@ test('issue triage: the labels, the files and the links in the instructions are 
         assert.ok(body.includes(f) && existsSync(new URL(f, root)), f);
     }
     const headings = new Set([...read('README.md').matchAll(/^#{2,3} (.+)$/gm)].map((m) => `#${m[1].toLowerCase().replace(/[^\w -]/g, '').replaceAll(' ', '-')}`));
-    // The agent copies these links. In a trial, backticks around a link pattern came out in the address.
+    // The agent copies these links.
     const links = [...body.matchAll(/^ {2}https:\/\/github\.com\/\$\{\{ github\.repository \}\}\/blob\/main\/([\w./-]+)(#[a-z-]+)?$/gm)];
     assert.equal(links.length, 9);
     assert.equal(body.match(/blob\/main/g).length, 9, 'no link in another form');
