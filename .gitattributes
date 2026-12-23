@@ -1,0 +1,6 @@
+# "gh aw compile" writes the lock file from the .md file with the same name.
+# GitHub shows it as generated.
+.github/workflows/*.lock.yml linguist-generated=true text eol=lf
+.github/workflows/*.md text eol=lf
+
+.github/workflows/*.lock.yml linguist-generated=true

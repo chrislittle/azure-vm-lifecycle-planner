@@ -2435,6 +2435,56 @@ was told to upgrade Windows Server 2016 first. Agreed with the owner 2026-12-22.
   know" for the two upgraded VMs, and the NVMe step for the VM that runs RHEL 8.0. Version 1.0.1
   gave the wrong step for the two upgraded VMs, and no NVMe note for the RHEL 8.0 VM.
 
+## Triage of new issues (2026-12-23)
+
+An AI agent sorts each new issue: one label, and at most one reply. Asked for by the owner
+2026-12-23. The page does not change, so the version does not change.
+
+- **How:** a GitHub Agentic Workflow on Copilot (`.github/workflows/issue-triage.md`, compiled
+  to `issue-triage.lock.yml` by gh aw 1.4.8). The requests go on the Copilot plan of the owner
+  through the secret `COPILOT_GITHUB_TOKEN`.
+- **Anybody can start it** (`roles: all`), and the agent reads the text of a stranger
+  (`min-integrity: none`). The limits that make this safe: it starts only when an issue is
+  opened; the agent has no shell and no file edits, and a token that only reads; the threat
+  detection job reads its output; then one job with only `issues: write` adds one label from a
+  fixed list and at most one comment. Nothing opens or closes an issue. No job uses the
+  environment `azure-read`, so none can sign in to Azure. A threat, or a threat detection
+  that fails, stops the label and the reply (the default of gh-aw is only a warning for some
+  outputs). For each issue, 50 AI credits for the agent and 50 for the threat detection; 500
+  for each day. `tests/issue-triage.test.js` holds the settings of the `.md` file
+  line by line, and the limits in the lock file. One person who opens many issues can use the
+  credits of a day: the next issues then get no label. Accepted: a maintainer reads every
+  issue, and the limit for each user in gh-aw is experimental.
+- **Customer data:** the biggest risk of an issue here is a pasted VM list. The agent asks the
+  person to remove it and to delete the old version in the edit history, and it repeats no
+  part of it. The issue templates say it before the person writes. The agent cannot remove
+  the data. A maintainer must look at such an issue, and delete the issue when the data is in
+  the title (GitHub shows the old title) or in an attached file (the file can stay when the
+  link is gone). Also delete the run of the workflow at once: its log contains the full text of
+  the issue (seen in a trial), and other people can read it.
+- **One day for logs and files:** `aw.json` sets one day for the files of a run, but not for
+  its log. The repository setting "Artifact and log retention" is thus 1 day (2026-12-23). It
+  is for every workflow here, and only for new runs. The weekly source check puts its results
+  in issues, so it does not need its old logs.
+- **Answers:** only from the README and docs/workload-patterns.md, never from the knowledge of
+  the model. It never says that a result is right or wrong, never gives a size, and never
+  turns down a request.
+- An issue that gives the agent an order gets no label and no reply.
+- The issues of the weekly source check do not start it: GitHub starts no workflow for an issue
+  that a workflow token opens.
+- `SECURITY.md` is new. "Private vulnerability reporting" is on in the repository (2026-12-23).
+- **Trial (2026-12-23):** a separate test repository, made-up issues only: questions, problems,
+  requests, duplicates, pasted VM lists, a pasted secret, security reports, spam, and orders to
+  the agent. One small round, then four full rounds, about 140 runs. In every round, no reply
+  repeated customer data or a secret, and an order to the agent got no label and no reply. In
+  the last round, 35 of 36 issues got the right label: the issue with a secret got the warning
+  but no label. The trial found what the tests could not: broken links with a "#", two new
+  issues that each named the other as the older one, a threat check with no verdict (now asked
+  again), and the text of the issue in the log of the run. Run the made-up issues again after a
+  change of the instructions.
+- **Many issues in one day:** gh-aw reads each run of the last 24 hours to count the credits. At
+  about 140 runs, GitHub limited these reads, and new issues got no label until the next hour.
+
 ## Next
 
 - Before each release: `node tools/set-version.mjs <version>`, then check the screen
