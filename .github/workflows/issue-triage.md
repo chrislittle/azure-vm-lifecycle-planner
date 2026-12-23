@@ -54,6 +54,9 @@ safe-outputs:
     continue-on-error: false
     report-as-issue: false
     max-ai-credits: 50
+    # The check sometimes ends with no verdict (1 of 38 runs in a trial). Then ask again,
+    # at most 2 times. A verdict is final: a threat is never asked again.
+    retries: 2
   add-labels:
     allowed: [bug, enhancement, question, documentation, duplicate, accessibility, spam]
     max: 1
@@ -116,7 +119,8 @@ Search the open issues and the closed issues of this repository for the same
 problem. If an issue reports the same problem, the label is `duplicate`. Add
 `duplicate` only when the two issues report the same problem, not only the
 same VM size or the same part of the page. Never mark an issue as a duplicate
-only because the titles use similar words. An issue with the label
+only because the titles use similar words. The other issue must be older: its
+number is lower than #${{ github.event.issue.number }}. An issue with the label
 `source-watch` comes from an automatic check of the Microsoft pages. Never use
 it as the other issue of a duplicate.
 
@@ -134,7 +138,8 @@ Reply only for one of these reasons. Otherwise, do not reply, and call
    for example a way to run a script on the page or to send the list of a person
    out of the browser. Reply that the person must report a security problem
    privately, as `SECURITY.md` tells, and give the link to that file. Do not
-   repeat any detail of the problem in your reply. Do not add a label for this
+   repeat any detail of the problem in your reply. Do not say that the problem is
+   real: a maintainer decides that. Do not add a label for this
    reason.
 2. **Customer data or a secret in the issue.** The issue is public. Look for data
    of a real environment in the text:
@@ -171,7 +176,8 @@ Reply only for one of these reasons. Otherwise, do not reply, and call
    answer. The first sentence after the opening sentences answers the question that
    the person asked, for example "Yes." or "No." with the fact from the documentation. Then
    give the link. Give only the facts that answer the question, not other facts
-   from the page. The answer has at most three sentences before the links.
+   from the page. The answer has at most three sentences before the links. Count
+   them before you reply, and remove each sentence that the person does not need.
    Every fact in the answer must be written in the documentation. Never
    conclude a fact that the documentation does not write, and never give an answer
    from your own knowledge of Azure or of the tool. If the documentation does not

@@ -95,6 +95,7 @@ safe-outputs:
     continue-on-error: false
     report-as-issue: false
     max-ai-credits: 50
+    retries: 2
   add-labels:
     allowed: [bug, enhancement, question, documentation, duplicate, accessibility, spam]
     max: 1
@@ -104,7 +105,7 @@ safe-outputs:
     pull-requests: false`;
 test('issue triage: the settings are exactly these, and the lock file is compiled from them', () => {
     assert.equal(front.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#')).join('\n'), SETTINGS);
-    assert.equal(header('metadata').frontmatter_hash, '156e14414261cd7f78b15e55fb0bd5617ff771e37b1908da02990463db9830d6');
+    assert.equal(header('metadata').frontmatter_hash, '1c2abf190a5f48a8d7f15bf3cfe8551ed52710e1745418c4d4726ff63276bd32');
     assert.equal(header('metadata').agent_id, 'copilot');
 });
 
@@ -206,7 +207,7 @@ test('issue triage: nothing opens a new issue', () => {
 test('issue triage: the threat detection reads the output before the write', () => {
     assert.equal(header('manifest').threat_detection.mode, 'enabled');
     // A threat stops the write. The default of gh-aw is only a warning for some outputs.
-    assert.deepEqual(block(front, 'safe-outputs/threat-detection'), ['continue-on-error: false', 'max-ai-credits: 50', 'report-as-issue: false']);
+    assert.deepEqual(block(front, 'safe-outputs/threat-detection'), ['continue-on-error: false', 'max-ai-credits: 50', 'report-as-issue: false', 'retries: 2']);
     const stops = [...lock.matchAll(/^\s+GH_AW_DETECTION_CONTINUE_ON_ERROR: "(.*)"\s*$/gm)].map((m) => m[1]);
     assert.ok(stops.length >= 2);
     assert.deepEqual([...new Set(stops)], ['false']);
@@ -274,6 +275,8 @@ const RULES = [
     'If you are not sure, add no label. Never reply to spam.',
     'Never mark an issue as a duplicate only because the titles use similar words.',
     'Never use it as the other issue of a duplicate.',
+    'The other issue must be older: its number is lower than #${{ github.event.issue.number }}.',
+    'Do not say that the problem is real',
     'Never conclude a fact that the documentation does not write, and never give an answer from your own knowledge of Azure or of the tool.',
     'The answer has at most three sentences before the links.',
     'Only for an issue with the label `bug`; never for documentation, a question or a request.',
