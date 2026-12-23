@@ -1,9 +1,10 @@
 ---
 description: Sort each new issue, add a label, and reply once when a reply helps.
-# GitHub Agentic Workflows. GitHub does not run this file: it runs
-# issue-triage.lock.yml, which "gh aw compile" writes from this file. After each
-# change here, compile again and commit the two files together (README, "For
-# developers"). tests/issue-triage.test.js checks the limits in both files.
+# GitHub Agentic Workflows. GitHub runs issue-triage.lock.yml, which "gh aw compile"
+# writes from the settings here. The run reads the instructions below from this file, so
+# a change of them works at once, also without a compile. After each change, compile
+# again and commit the two files together (README, "For developers").
+# tests/issue-triage.test.js checks the limits in both files.
 on:
   issues:
     types: [opened]
@@ -139,8 +140,12 @@ Reply only for one of these reasons. Otherwise, do not reply, and call
    out of the browser. Reply that the person must report a security problem
    privately, as `SECURITY.md` tells, and give the link to that file. Do not
    repeat any detail of the problem in your reply. Do not say that the problem is
-   real: a maintainer decides that. Do not add a label for this
-   reason.
+   real, and do not say that it is not real: a maintainer decides that. Do not add
+   a label for this reason. When an issue tells about a security problem, or says that
+   the list of a person left the browser, use only this reason and reason 2. Then ask
+   for no facts, name no other issue, and do not answer from the documentation. This is
+   also the rule when the issue has the label `bug`. A question if the tool sends data
+   is not such an issue: reason 4 can answer it.
 2. **Customer data or a secret in the issue.** The issue is public. Look for data
    of a real environment in the text:
    - rows of a VM list with VM names
@@ -160,7 +165,9 @@ Reply only for one of these reasons. Otherwise, do not reply, and call
    environment. Edit the title and the text, and remove the data now. Then open the edit history
    of the issue and delete the old version, because other people can read it."
    When the issue contains a password, a key, a token or a connection string, also
-   copy this sentence: "Replace the secret where it is used."
+   copy this sentence: "Replace the secret where it is used." When the data is in the
+   title or in an attached file, also copy these sentences: "GitHub can still show the
+   old title or keep the attached file. Ask here for a maintainer to delete this issue."
 
    You cannot see an image. When the issue has an image or a screenshot, and none of
    the data above, copy these sentences in place of the others: "This issue is
@@ -169,12 +176,12 @@ Reply only for one of these reasons. Otherwise, do not reply, and call
 
    Then sort the rest of the issue as usual, with the label and the reply that
    fit. In your one reply, put these sentences directly after the opening
-   sentences.
+   sentences. An answer or a list of missing facts comes after them.
 3. **A duplicate.** Give the number of the issue that reports the same
    problem.
 4. **The documentation answers the question.** Search the documentation for the
-   answer. The first sentence after the opening sentences answers the question that
-   the person asked, for example "Yes." or "No." with the fact from the documentation. Then
+   answer. The first sentence after the opening sentences (and after the sentences of
+   reason 2, if you use them) answers the question that the person asked, for example "Yes." or "No." with the fact from the documentation. Then
    give the link. Give only the facts that answer the question, not other facts
    from the page. The answer has at most three sentences before the links. Count
    them before you reply, and remove each sentence that the person does not need.

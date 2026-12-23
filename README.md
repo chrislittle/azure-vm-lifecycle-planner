@@ -512,7 +512,8 @@ report it privately.
   an email: turn the workflow on again in the Actions tab.
 - New issues: the workflow "Triage a new issue" (`.github/workflows/issue-triage.md`) is a
   [GitHub Agentic Workflow](https://github.github.com/gh-aw/). GitHub runs the file
-  `issue-triage.lock.yml`, which `gh aw compile` writes from the `.md` file. After a change
+  `issue-triage.lock.yml`, which `gh aw compile` writes from the settings in the `.md` file. The
+  run reads the instructions from the `.md` file itself. After a change
   to the `.md` file, compile again and commit the two files together. A test fails when the
   instructions in the two files do not agree, and when a limit changes. The agent only reads. It has no shell. A different job checks its output,
   and then adds one label from a fixed list and at most one comment. GitHub keeps the files

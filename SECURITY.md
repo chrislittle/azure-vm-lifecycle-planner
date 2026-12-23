@@ -2,8 +2,8 @@
 
 ## Report a security problem privately
 
-Do not open a public issue for a security problem. Use the private report of GitHub. Only the
-maintainers of this repository can read it.
+Do not open a public issue for a security problem. Use the private report of GitHub. Only you and
+the maintainers of this repository can read it.
 
 1. On the main page of this repository, open the **Security and
    quality** tab. If you do not see it, open the menu at the end of the row of tabs.

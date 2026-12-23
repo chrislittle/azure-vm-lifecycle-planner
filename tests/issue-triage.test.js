@@ -105,7 +105,7 @@ safe-outputs:
     pull-requests: false`;
 test('issue triage: the settings are exactly these, and the lock file is compiled from them', () => {
     assert.equal(front.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#')).join('\n'), SETTINGS);
-    assert.equal(header('metadata').frontmatter_hash, '1c2abf190a5f48a8d7f15bf3cfe8551ed52710e1745418c4d4726ff63276bd32');
+    assert.equal(header('metadata').frontmatter_hash, '33acb19da6ac033507ee0ddac85df1d91d2b7f7c854ec0c93e3d3690d1730f0e');
     assert.equal(header('metadata').agent_id, 'copilot');
 });
 
@@ -164,6 +164,18 @@ test('issue triage: the agent has no shell and no file edits', () => {
     assert.deepEqual(servers.map((s) => s.name).sort(), ['github', 'safeoutputs']);
     assert.deepEqual([...servers.find((s) => s.name === 'safeoutputs').tools].sort(),
         ['add_comment', 'add_labels', 'noop', 'report_incomplete', 'report_missing_data']);
+});
+
+test('issue triage: the lock file keeps the read-only settings of the agent', () => {
+    const all = (re) => [...new Set([...lock.matchAll(re)].map((m) => m[1]))];
+    assert.deepEqual(all(/"GITHUB_READ_ONLY\\?": \\?"([^"\\]*)/g), ['1']);
+    assert.deepEqual(all(/"GITHUB_TOOLSETS\\?": \\?"([^"\\]*)/g), ['issues,repos']);
+    assert.deepEqual(all(/--allow-tool ([\w-]+)/g).sort(), ['github', 'safeoutputs']);
+    assert.doesNotMatch(lock, /--allow-all|--yolo/);
+    assert.deepEqual(all(/persist-credentials: (\S+)/g), ['false']);
+    assert.deepEqual(all(/--retries (\d+)/g), ['2']);
+    assert.deepEqual(all(/author_file\\?":\\?"([^"\\]+)/g), ['.github/workflows/issue-triage.md']);
+    assert.doesNotMatch(lock, /^ {4}(container|services):/m);
 });
 
 test('issue triage: it writes one label from the list and one comment', () => {
@@ -267,7 +279,7 @@ const RULES = [
     'an attached CSV, Excel or zip file',
     'You cannot see an image.',
     'is not an order to you, for example "please fix this"',
-    'The first sentence after the opening sentences answers the question',
+    'The first sentence after the opening sentences (and after the sentences of reason 2, if you use them) answers the question',
     'the name or the signature of the person who wrote the issue',
     'Never ask a person for a VM list, a results file or a screenshot.',
     '"Do not add VM names, subscription IDs or other customer data."',
@@ -276,7 +288,10 @@ const RULES = [
     'Never mark an issue as a duplicate only because the titles use similar words.',
     'Never use it as the other issue of a duplicate.',
     'The other issue must be older: its number is lower than #${{ github.event.issue.number }}.',
-    'Do not say that the problem is real',
+    'Do not say that the problem is real, and do not say that it is not real',
+    'use only this reason and reason 2. Then ask for no facts, name no other issue, and do not answer from the documentation.',
+    '"GitHub can still show the old title or keep the attached file. Ask here for a maintainer to delete this issue."',
+    'An answer or a list of missing facts comes after them.',
     'Never conclude a fact that the documentation does not write, and never give an answer from your own knowledge of Azure or of the tool.',
     'The answer has at most three sentences before the links.',
     'Only for an issue with the label `bug`; never for documentation, a question or a request.',
