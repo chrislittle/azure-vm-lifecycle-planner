@@ -516,7 +516,8 @@ report it privately.
   to the `.md` file, compile again and commit the two files together. A test fails when the
   instructions in the two files do not agree, and when a limit changes. The agent only reads. It has no shell. A different job checks its output,
   and then adds one label from a fixed list and at most one comment. GitHub keeps the files
-  of each run for one day (`aw.json`), because they can contain the text of the issue. The secret
+  of each run for one day (`aw.json`), because they can contain the text of the issue. The log
+  contains this text too: set "Artifact and log retention" of the repository to 1 day. The secret
   `COPILOT_GITHUB_TOKEN` is a token with only the permission "Copilot Requests". When the
   token expires, the runs fail and a new issue gets no label from the agent. Do not add a
   secret whose name starts with `GH_AW_`: the workflow would use it in place of its own

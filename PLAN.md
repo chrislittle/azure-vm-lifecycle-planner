@@ -2460,8 +2460,12 @@ An AI agent sorts each new issue: one label, and at most one reply. Asked for by
   part of it. The issue templates say it before the person writes. The agent cannot remove
   the data. A maintainer must look at such an issue, and delete the issue when the data is in
   the title (GitHub shows the old title) or in an attached file (the file can stay when the
-  link is gone). Also delete the run of the workflow: its files can contain the text of the
-  issue, and other people can download them. GitHub deletes these files after one day.
+  link is gone). Also delete the run of the workflow at once: its log contains the full text of
+  the issue (seen in a trial), and other people can read it.
+- **One day for logs and files:** `aw.json` sets one day for the files of a run, but not for
+  its log. The repository setting "Artifact and log retention" is thus 1 day (2026-12-23). It
+  is for every workflow here, and only for new runs. The weekly source check puts its results
+  in issues, so it does not need its old logs.
 - **Answers:** only from the README and docs/workload-patterns.md, never from the knowledge of
   the model. It never says that a result is right or wrong, never gives a size, and never
   turns down a request.
